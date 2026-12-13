@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>雾灯 · 墨鲤分镜练习</title>
+<style>
+:root{color-scheme:light;--ink:#142e44;--muted:#52677a;--accent:#106968;--line:#d8e2e5;--paper:#f5f8f9;font:16px/1.6 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}button,input,textarea{color:inherit;font:inherit}button,summary{cursor:pointer}button{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:1px solid #cddade;background:white;border-radius:9px;font-size:14px;font-weight:600;padding:9px 15px}button:hover{background:#ebf5f3;border-color:#7daca8}button:focus-visible,summary:focus-visible{outline:3px solid #38adaf;outline-offset:3px}.primary{background:#106968;color:#fff;border-color:#106968}.primary:hover{background:#0c5153}button svg{width:16px;height:16px}
+header{background:#fff;border-bottom:1px solid var(--line)}.wrap{width:min(1180px,92vw);margin:0 auto}header .wrap,.brand,.tools,.intro,.meta,.timebox,.scale,.bottom{display:flex;align-items:center;gap:12px}header .wrap{min-height:76px;justify-content:space-between}.brand{font-weight:800;font-size:20px;letter-spacing:1px}.brand svg{width:34px}.brand span{border-left:1px solid var(--line);padding-left:15px;font-weight:500;letter-spacing:0;color:var(--muted);font-size:14px}.tools{gap:9px;flex-wrap:wrap}.reset{border:none;background:transparent;color:var(--muted)}
+main{padding:28px 0 22px}.intro{align-items:flex-end;justify-content:space-between;margin:0 0 16px;gap:20px}.intro p{color:var(--muted);font-size:15px}.intro small,.no{font:700 12px/1.6 ui-monospace,monospace;color:var(--accent);letter-spacing:1px}h1{font:700 36px/1.35 "Songti SC","SimSun",serif;letter-spacing:2px;margin:4px 0 7px}.total{white-space:nowrap;font-size:13px;color:var(--muted);text-align:right}.total b{font-size:32px;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums;margin:0 4px}
+details{border:1px solid var(--line);border-radius:12px;background:white;margin-bottom:20px}
+summary{padding:12px 18px;color:var(--accent);font-weight:650;list-style-position:inside;font-size:14px}summary span{margin-left:15px;font-weight:400;color:var(--muted)}.source{padding:16px 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--line)}.source h2{margin-bottom:8px}.source p{font-size:15px;line-height:1.85;white-space:pre-wrap}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{min-width:0;border-radius:16px;border:1px solid var(--line);background:white;box-shadow:0 5px 14px #173b4a06;overflow:hidden}.shot{position:relative;background:#0c3043;aspect-ratio:16/8;overflow:hidden}.shot>svg{display:block;width:100%;height:100%}.stamp{position:absolute;left:13px;top:12px;background:#081b2ace;color:white;font:600 12px/1.5 ui-monospace,monospace;border-radius:5px;padding:3px 8px;letter-spacing:.4px}
+.fieldset{padding:16px 17px 14px}.meta{justify-content:space-between;gap:6px;margin-bottom:11px}.no{background:#e6f5f1;border-radius:6px;padding:4px 7px;flex-shrink:0;font-size:12px}h2{font-size:17px;line-height:1.5}.scale{gap:9px}.timebox{gap:4px;font-size:13px;color:var(--muted);white-space:nowrap}.timebox input{width:54px;height:32px;text-align:center;color:var(--ink);padding:0 0 0 5px;font-size:15px;font-weight:650}
+input,textarea{border:1px solid var(--line);border-radius:7px;background:#f8fafb;outline:none}input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px #93d6c84d;background:white}textarea{resize:vertical;display:block;width:100%;margin:4px 0 9px;padding:8px 10px;font-size:14px;line-height:1.6;min-height:43px}textarea:last-child{margin-bottom:2px}.field{color:var(--muted);font-size:12px;font-weight:600}.err{border-color:#bf452a;background:#fff4ee}#status{min-height:26px;margin-top:10px;color:var(--accent);font-size:14px}#status[role=alert]{color:#983012}.timeline{display:flex;gap:3px;margin-top:22px;height:9px;border-radius:6px;overflow:hidden}.timeline span{min-width:3px;border-radius:3px;background:#238789}.timeline span:nth-child(2){background:#4375a2}.timeline span:nth-child(3){background:#e8a44b}
+.bottom{justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted)}.bottom strong{color:var(--ink)}
+@media(max-width:1070px){.wrap{width:94vw}.board{gap:10px}.fieldset{padding:12px}h2{font-size:15px}.scale{gap:5px}}
+@media(max-width:940px){.wrap{width:min(620px,91vw)}header .wrap{flex-wrap:wrap;padding:15px 0;gap:10px}.intro{align-items:flex-start;gap:8px;flex-wrap:wrap}.total b{font-size:22px}h1{font-size:30px}.board,.source{grid-template-columns:1fr;gap:17px}.card{border-radius:13px}.fieldset{padding:17px}h2{font-size:17px}main{padding-top:18px}summary span{display:block;margin:6px 0 0}.tools{gap:7px}button{font-size:13px;padding:8px 11px}textarea{font-size:16px}.brand{font-size:18px}.brand svg{width:27px}.bottom{gap:4px}}
+@media(max-width:380px){.tools{gap:3px}button{padding:7px}h2{font-size:15px}.fieldset{padding:12px}}
+@media print{.wrap{width:100%}.tools,details,#status{display:none}.board{display:block}.card{margin:14px 0;break-inside:avoid}.shot{float:left;width:38%}.fieldset{margin-left:39%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#106968"/><path fill="#f7fffe" d="M6 23Q18 5 33 15Q26 30 15 24L8 30L10 23Z"/><path fill="#85ded1" d="M16 30Q28 31 34 19L38 23Q32 37 16 30"/><circle cx="26" cy="17" r="1.8" fill="#106968"/></svg>墨鲤<span>离线分镜练习</span></div>
+<div class="tools"><button class="reset" id="reset">还原示例</button><button id="sub">导出字幕</button><button class="primary" id="save"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10M6 8l4 4 4-4M3 12v4h14v-4"/></svg>导出分镜稿</button></div>
+</div></header>
+<main class="wrap">
+<section class="intro"><div><small>故事练习　/　01</small><h1>雾灯</h1><p>把一段小说拆成三个镜头。试着改一处对白，再调整镜头时长。</p></div>
+<div class="total" aria-live="polite">3 个镜头　·　共 <b id="total">15</b> 秒</div></section>
+<details><summary>展开原文和分集剧本<span>“阿澈，灯留着。爸还没靠岸。”</span></summary><div class="source"><article><h2>小说原文</h2><p id="story"></p></article><article><h2>分集剧本</h2><p id="script"></p></article></div></details>
+<div id="board" class="board"></div><div class="timeline" aria-hidden="true"><span></span><span></span><span></span></div>
+<div id="status" role="status"></div><div class="bottom"><span><strong>本页不联网。</strong> 修改只保留在当前页面，关闭前请导出。</span><span>分镜稿为 Markdown 文本，字幕为 SRT 文件。示意画面固定，不生成视频。</span></div>
+<noscript>请在开启 JavaScript 的浏览器中打开本地 HTML 文件。也可以直接阅读 docs/quickstart.md 中的示例。</noscript></main>
+<template id="item">
+<article class="card">
+<div class="shot"><div class="stamp"></div></div>
+<div class="fieldset"><div class="meta"><div class="scale"><span class="no"></span><h2></h2></div><label class="timebox"><input type="number" inputmode="numeric" required min="1" max="60" step="1">秒</label></div>
+<label class="field">画面</label><textarea rows="2" data-key="frame" maxlength="900"></textarea>
+<label class="field">声音</label><textarea rows="1" data-key="sound" maxlength="480"></textarea>
+<label class="field">对白字幕</label><textarea rows="1" data-key="line" maxlength="220" placeholder="留空表示无对白"></textarea>
+</div></article></template>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2=".12" y2="1"><stop stop-color="#124969"/><stop offset=".49" stop-color="#41899a"/><stop offset=".86" stop-color="#9bc5bd"/><stop offset="1" stop-color="#ffda98"/></linearGradient>
+<linearGradient id="water" x2=".1" y2="1"><stop stop-color="#5698a1"/><stop offset="1" stop-color="#0c394f"/></linearGradient>
+<linearGradient id="coat" x2=".68" y2=".16"><stop stop-color="#a3411a"/><stop offset="1" stop-color="#ffba51"/></linearGradient>
+<linearGradient id="desk" x2="0" y2="1"><stop stop-color="#4b584c"/><stop offset="1" stop-color="#0c2934"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#fffbd4" stop-opacity=".7"/><stop offset="1" stop-color="#ffedbf" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fffce1"/><stop offset=".18" stop-color="#ffd277" stop-opacity=".9"/><stop offset="1" stop-color="#ff8543" stop-opacity="0"/></radialGradient>
+<pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 2h5" stroke="#436069" stroke-width="2"/></pattern>
+<pattern id="ripples" width="139" height="27" patternUnits="userSpaceOnUse"><path d="M5 4h31m-21 2h38m18 13h34m-16 2h7m26-15h15m-83 7h15M2 24h10" stroke="#bce9dd" opacity=".34" stroke-linecap="round" stroke-width="1.1"/></pattern>
+<symbol id="harbor" viewBox="0 0 480 240">
+<path fill="url(#sky)" d="M0 0H480V146H0Z"/>
+<circle cx="365" cy="78" r="63" fill="#addbd8" opacity=".11"/><circle cx="365" cy="78" r="46" fill="#fff6db" opacity=".17"/><circle cx="365" cy="78" r="31" fill="#fff2cc"/>
+<path d="M0 94q76-8 170-2l29 3-199 4m209-12q56-6 120 0l44 3-158 3m116 13q102-12 149-8v9H331" fill="#c0e0d7" opacity=".7"/>
+<path d="M0 115l47-9 51 17 56-2 69 12 48-6 63 6 36-12 42 6 68-34v53H0Z" fill="#448099" opacity=".65"/>
+<path d="M0 111l42 22 26-7 56 8 34-4 55 9h202l41-16 24 2v23H0Z" fill="#265a72"/>
+<path d="M0 139h480v101H0Z" fill="url(#water)"/><path fill="url(#ripples)" d="M0 143h480v97H0Z"/>
+<path d="M0 141h480M318 145h97m-63 3h31m-36 4h28m-62 12h37m-16 9h42m-4 10h23m-79 17h76m-25 12h30" stroke="#f4e6bc" stroke-linecap="round" stroke-width="1.4" opacity=".65"/>
+<path d="M169 65q7-3 12 3 4-8 12-9m22-19q6-2 10 2 3-5 8-6M291 85q6-2 9 3 4-7 10-6" stroke="#153e52" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+<g fill="#eef9ed"><circle cx="137" cy="42" r="1"/><circle cx="267" cy="31" r="1.4"/><circle cx="399" cy="22" r="1"/><circle cx="101" cy="75" r="1.5"/></g>
+</symbol>
+<symbol id="scene0" viewBox="0 0 480 240">
+<use href="#harbor"/><path d="M0 0h67v162H0zm179 0h11v162h-11zm224 0h77v170h-77z" fill="#133648"/>
+<path stroke="#cfbc94" opacity=".6" stroke-width="2" d="M67 0v164M190 0v158M403 0v165"/>
+<path d="M0 158h480v82H0z" fill="url(#desk)"/><path d="M0 157h480" stroke="#0b2d41" stroke-width="14"/>
+<path d="M0 185l480-12M0 217l480-22M160 240l320-18" stroke="#b48d62" opacity=".45" stroke-width="2"/>
+<path d="M122 211l219-5 37 9-194 20Z" fill="#13222b" opacity=".65"/>
+<g transform="translate(116 86) rotate(-4 122 65)">
+<path d="M42 16L72 -88" stroke="#132a39" stroke-width="5"/><path d="M43 14l10-38" stroke="#365967" stroke-width="8"/>
+<path d="M182 12V1h31v12" stroke="#0e2633" fill="#4f6360" stroke-width="3"/>
+<path d="M56 20V0q0-9 9-9h73q10 0 10 10v18" stroke="#142f3f" stroke-width="8" fill="none"/>
+<rect x="0" y="10" width="246" height="110" rx="12" fill="#0d2939"/><rect x="12" y="7" width="237" height="109" rx="11" fill="#274658" stroke="#b5b393" stroke-width="3"/>
+<rect x="23" y="19" width="104" height="85" rx="7" fill="#0c2835"/><rect x="27" y="24" width="96" height="76" fill="url(#lines)"/>
+<rect x="138" y="19" width="100" height="37" rx="5" fill="#101f26"/><rect x="143" y="24" width="90" height="27" rx="3" fill="#f4a34d"/>
+<path d="M144 37H233m-78-10v10m10-7v7m10-7v7m10-10v10m10-7v7m10-7v7m10-10v10m10-7v7" stroke="#885027" stroke-width="2"/>
+<path d="M191 24v26" stroke="#fffeca" stroke-width="2.5"/><path d="M148 45h20m21 0h32" stroke="#ffe6a4" stroke-width="2"/>
+<circle fill="url(#glow)" cx="151" cy="79" r="40"/><circle cx="151" cy="79" r="5" fill="#fff5bc"/>
+<g fill="#112a37" stroke="#97a39c" stroke-width="3"><circle cx="184" cy="81" r="12"/><circle cx="219" cy="81" r="15"/></g><path d="M184 70v9m35 2 8-9" stroke="#f7b360" stroke-width="3"/>
+</g>
+<path d="M29 241l9-83h15l9 83M44 165v-53" fill="#0a2635" stroke="#0a2635" stroke-width="8"/>
+<circle cx="47" cy="117" r="66" fill="url(#glow)"/><path d="M0 123L31 64H64L94 118Q60 138 0 123" fill="#153347"/><path d="M0 122Q49 114 94 118Q57 137 0 122" fill="#ffe2a0"/>
+<path d="M414 239V102q26-13 66-8v146Z" fill="#0b2430"/><rect x="423" y="115" width="49" height="76" rx="5" fill="#586867"/><path d="M431 125h32v52h-32z" fill="#c7ad80"/><path d="M431 125h32l-6 21h-25z" fill="#ffdfa7"/>
+</symbol>
+<symbol id="scene1" viewBox="0 0 480 240">
+<use href="#harbor"/><path d="M0 0h83v240H0zm125 0h13v240h-13zm281 0h10v240h-10zM0 189h480v51H0z" fill="#112d40"/><path d="M139 0v184M417 0v184M0 188h480" stroke="#d6d59e" stroke-width="2"/>
+<path fill="#182f40" d="M51 240q1-45 47-68l65-34 17-43 58 1-8 46 36 22 33 76Z"/>
+<path d="M165 120l16-68 59-10 19 24 3 16 10 15-11 3q0 8-5 11l-3 14q-11 7-26 3l2 21-52 6z" fill="#eda66a"/>
+<path d="M232 123l-14-7 9 21 1-9 14 1m-2-53 13-5 8 5z" fill="#aa5840"/><path d="M252 83l7-2-4 5z" fill="#122534"/>
+<path d="M156 106Q133 73 150 51L137 54q8-15 27-19-1-10-9-13 20 0 33 4 31-23 73 1l15 11-22-3q35 11 9 32l-3-9q-13 19-43 22l9-11q-8 2-23 14l-1 18-10-9-10 6 1 27z" fill="#102d40"/>
+<path d="M158 44q37-33 80-14l-28 1 15 9-34 2-14 11 8-13z" fill="#25556a"/>
+<path d="M205 91q-9-18-16-7-7 18 13 23" fill="#cf7750"/>
+<path d="M35 240q6-36 25-49l38-27q1-36 46-45l42 6 54 16 18 49 56 50Z" fill="url(#coat)"/>
+<path d="M55 204q36-21 79-19l-38-12 36-25 93 19-30-25-53-18-42 11-21 26-35 36z" fill="#ffd67f" opacity=".78"/>
+<path d="M99 240q5-58 61-50 50 5 59 50m-75-93 93 19-30-16-70-15" fill="#8a411d" opacity=".68"/>
+<path d="M259 169l24-20 17 21-12 30-12 13-33-26Z" fill="#cb6846"/>
+<path d="M260 192l49-67" stroke="#102535" stroke-width="22" stroke-linecap="round"/><path d="M297 140l25-39" stroke="#102535" stroke-width="36" stroke-linecap="round"/><path d="M306 96l25 16" stroke="#f7bb5d" stroke-width="4"/>
+<path d="M279 152l12-12q6-4 12 3l11 10q6 5 3 12l-18 23-18-11-13-19z" fill="#f2af72"/><path d="M258 240l-28-39 36-33 46 28-8 44" fill="url(#coat)"/>
+<path d="M235 198l32-31 46 28-6 9-42-22-24 25" fill="#984022"/>
+<path d="M332 126l18-4m-13 16 28 6m-40 1 18 14" stroke="#fff5ce" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="scene2" viewBox="0 0 480 240">
+<use href="#harbor"/>
+<path d="M165 134l313-26v30L165 143" fill="#a3ccc6" opacity=".37"/>
+<g fill="#0c3148"><path d="M282 151l14-3 87-1-15 10h-71zm34-4 4-14 31-2 3 14zm8-15v-5h21v5z"/><path d="M331 144v-34m0 7 21 19" stroke="#143947" stroke-width="2"/></g>
+<path d="M323 136h6v5h-6zm10 0h6v5h-6zm10 0h5v5h-5z" fill="#ffcb74"/>
+<circle cx="353" cy="139" r="39" fill="url(#glow)"/><circle cx="353" cy="139" r="5" fill="#fffdeb"/>
+<path d="M348 161h14m-24 6h20m-15 7h21m-18 10h9m-14 14h9" stroke="#f2d191" stroke-width="2"/>
+<path d="M0 200l237-10 20 7-257 29z" fill="#213943"/><path d="M0 223l255-27v9L0 246z" fill="#0a2233"/>
+<path d="M32 191v49m69-56v56m115-64v64" stroke="#152d38" stroke-width="13"/>
+<path d="M0 165q14 24 32 11 30 20 69-6 60 37 115-5" fill="none" stroke="#142e3d" stroke-width="3"/>
+<path d="M33 156v49m67-50v53m117-60v50" stroke="#163041" stroke-width="10"/>
+<path d="M167 118l7-8 8 3-2 12-5 2 5 16 14-10 4 4-16 18-2 13 2 28h-7l-5-25-6 25h-7l6-36-5-16z" fill="#0a2639"/>
+<path d="M163 129l15-2 6 12 9-7 5 5-15 13-4 17-22-3z" fill="#ee9a40"/>
+<path d="M192 133l12-4" stroke="#153247" stroke-width="6"/><path d="M203 130l132-18v52z" fill="url(#beam)"/><circle cx="203" cy="130" r="4" fill="#ffedb5"/>
+</symbol>
+</defs></svg>
+<script>
+'use strict';
+const example={
+  "title": "雾灯",
+  "ch": "第一章　两短一长",
+  "genre": "海边悬疑",
+  "premise": "守夜人收到失踪三年的父亲的呼叫。雾里有船在回应，登记簿上却没有这班船。",
+  "cast": "阿澈｜渡口守夜人，准备熄灯下班。\n父亲｜三年前出海失踪，只闻其声。\n约定｜两短一长，只有父子懂的灯号。",
+  "story": "末班渡船刚走，阿澈收起跳板，回值班室关灯。\n\n手指搭上开关，墙角的电台响了。\n\n“阿澈，灯留着。爸还没靠岸。”\n\n电流声里夹着一声咳嗽。父亲每次抢着说话，都要先呛这一口。三年前，搜救队把他的救生衣送回来，阿澈就没再听过了。\n\n他抓起手电，朝雾里打出两短一长。\n\n水面黑了几秒。\n\n然后，那边也闪了两短一长。",
+  "script": "1-1 渡口值班室 夜 内\n人物：阿澈、父亲（电台声）\n道具：电台、手电\n△ 阿澈的指尖停在灯的开关上。电台亮了。\n父亲（电台里）：阿澈，灯留着。爸还没靠岸。\n阿澈OS：三年了。\n\n1-2 渡口 夜 外\n人物：阿澈\n道具：手电\n△ 阿澈朝雾里打出两短一长。水面回了同样的灯号。\n阿澈（压低声音）：爸？",
+  "shots": [
+    {
+      "s": 4,
+      "name": "停在开关上的手",
+      "scale": "特写",
+      "frame": "手指还没按下开关，墙角的电台先亮了。",
+      "sound": "拉远的汽笛，接电流声。",
+      "line": ""
+    },
+    {
+      "s": 5,
+      "name": "熟悉的声音",
+      "scale": "近景",
+      "frame": "电台响起，阿澈攥紧手电，猛地看向窗外。",
+      "sound": "父亲的声音带一点杂音。",
+      "line": "阿澈，灯留着。爸还没靠岸。"
+    },
+    {
+      "s": 6,
+      "name": "雾里的回信",
+      "scale": "远景",
+      "frame": "阿澈闪两短一长。停一拍，海上回了相同的灯号。",
+      "sound": "风声压低，给最后一个字留白。",
+      "line": "爸？"
+    }
+  ]
+};
+const byId=id=>document.getElementById(id);
+const cards=[];
+const seconds=val=>String(val).padStart(2,'0');
+const clock=n=>seconds(Math.floor(n/60))+':'+seconds(n%60);
+const stamp=n=>'00:'+clock(n)+',000';
+function status(msg,error=false){
+  byId('status').setAttribute('role',error?'alert':'status');
+  byId('status').textContent=msg;
+}
+function mount(){
+  byId('story').textContent=example.story;
+  byId('script').textContent=example.script;
+  example.shots.forEach((shot,i)=>{
+    const card=byId('item').content.firstElementChild.cloneNode(true);
+    card.querySelector('.no').textContent=shot.scale;
+    card.querySelector('h2').textContent=shot.name;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 480 240');
+    svg.setAttribute('aria-hidden','true');
+    const scene=document.createElementNS(svg.namespaceURI,'use');
+    scene.setAttribute('href','#scene'+i);
+    svg.append(scene);
+    card.querySelector('.shot').prepend(svg);
+    const duration=card.querySelector('input');
+    duration.setAttribute('aria-label','镜头'+(i+1)+'时长，1 至 60 秒');
+    const fields=Array.from(card.querySelectorAll('textarea'));
+    for(const field of fields){
+      field.id=field.dataset.key+'-'+i;
+      field.previousElementSibling.htmlFor=field.id;
+      field.setAttribute('aria-label','镜头'+(i+1)+' '+field.previousElementSibling.textContent);
+    }
+    byId('board').append(card);
+    cards.push({duration,fields,label:card.querySelector('.stamp')});
+  });
+}
+function reset(){
+  cards.forEach(({duration,fields},i)=>{
+    duration.value=example.shots[i].s;
+    for(const el of fields)el.value=example.shots[i][el.dataset.key];
+  });
+  compute();
+}
+function compute(){
+  let t=0,bad=false;
+  const rows=cards.map(({duration,fields,label},i)=>{
+    const valid=duration.validity.valid;
+    duration.classList.toggle('err',!valid);
+    duration.setAttribute('aria-invalid',String(!valid));
+    bad ||= !valid;
+    const start=t;
+    const len=valid?duration.valueAsNumber:0;
+    t+=len;
+    label.textContent=seconds(i+1)+'   '+(bad?'--:--':clock(start)+' – '+clock(t));
+    document.querySelectorAll('.timeline span')[i].style.flex=String(len);
+    const row={...example.shots[i],start,end:t,s:len};
+    for(const f of fields)row[f.dataset.key]=f.value.trim();
+    return row;
+  });
+  byId('total').textContent=bad?'—':t;
+  status(bad?'请把每个镜头的时长设为 1 到 60 的整数。':'',bad);
+  return bad?null:rows;
+}
+function download(name,body,type){
+  const link=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}));
+  link.download=name;
+  link.href=url;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  status('已请求保存 '+name+'，请查看浏览器下载记录。');
+}
+function exportFile(subtitles){
+  const rows=compute();
+  if(!rows){document.querySelector('input:invalid')?.focus();return;}
+  if(subtitles){
+    const cues=rows.filter(r=>r.line);
+    if(!cues.length){status('三个镜头都没有对白。请先写一句台词，或直接导出分镜稿。',true);return;}
+    const srt=cues.map((r,i)=>[i+1,stamp(r.start)+' --> '+stamp(r.end),
+      r.line.replace(/\n\s*\n/g,'\n')].join('\r\n')).join('\r\n\r\n');
+    download('雾灯-字幕.srt',srt.replace(/\r?\n/g,'\r\n')+'\r\n\r\n','text/plain');
+  }else{
+    const quote=s=>String(s||'无').replace(/[\\`*_[\]<>!#|]/g,'\\$&').replace(/\n/g,'  \n  ');
+    const entries=rows.map((r,i)=>['## '+seconds(i+1)+' · '+r.scale+' · '+r.name,
+       clock(r.start)+' – '+clock(r.end)+'（'+r.s+' 秒）',
+       '- 画面　'+quote(r.frame)+'\n- 声音　'+quote(r.sound)+'\n- 对白　'+quote(r.line)].join('\n\n'));
+    download('雾灯-分镜稿.md','# 雾灯 · 分镜稿\n\n3 个镜头，共 '+rows[2].end+' 秒。\n\n'+entries.join('\n\n')+'\n','text/markdown');
+  }
+}
+mount();
+reset();
+byId('board').addEventListener('input',compute);
+byId('sub').addEventListener('click',()=>exportFile(true));
+byId('save').addEventListener('click',()=>exportFile(false));
+byId('reset').addEventListener('click',()=>{
+  if(confirm('还原会清除本页修改，确定恢复《雾灯》的三个初始镜头吗？'))reset();
+});
+</script>
+</body>
+</html>

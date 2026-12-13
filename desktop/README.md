@@ -1,21 +1,12 @@
-# 墨鲤桌面端
+[墨鲤首页](../README.md) / 桌面端
 
-墨鲤是一款用 Electron 开发的创作工具。此源码快照对应桌面端 2.6.2，包含文字创作、情报榜单、音视频工具、智能助手及账户接口的代码。
+# 墨鲤桌面端 · Electron
 
-## 目录
-
-| 路径 | 内容 |
-| --- | --- |
-| `app/main.cjs`、`app/server.cjs` | Electron 入口与本地 HTTP 服务 |
-| `app/core/` | 工作区、创作工作流、模型适配、工具和数据存取 |
-| `app/ui/` | 界面、图标和互动素材 |
-| `scripts/`、`build/` | 开发命令、Windows 构建配置和内容检查 |
-| `tests/` | 使用合成数据的本地测试 |
-| `vendor/README.md` | 可选媒体组件说明 |
+当前目录对应桌面端源码 2.6.2。桌面端在本机管理创作资料，通过本地服务连接编辑器、媒体工具和模型适配器。想先看创作流程，请打开[《雾灯》离线练习](../docs/quickstart.md)。
 
 ## 本地检查
 
-建议使用 Node.js 24 和 npm，在空目录中解压。Windows 开发脚本将缓存、临时目录和构建产物放在源码目录外，默认使用同级目录，请在非系统盘运行。以下命令在本文件所在目录执行。
+使用 Node.js 24 和 npm。在 Windows 上，把仓库放在 C 盘及系统盘以外的可写盘符。终端进入本文件所在的 `desktop` 目录。
 
 ```sh
 npm ci --ignore-scripts
@@ -23,29 +14,39 @@ npm run check:structure
 npm test
 ```
 
-安装 Electron 运行时后可以启动图形界面。安装命令需要联网。
+检查通过时，最后的测试汇总应显示 `fail 0`。这一步不要求账号、模型密钥或 Electron 运行时。
+
+## 打开桌面界面
+
+继续在 `desktop` 里执行。第一条命令会联网下载 Electron。
 
 ```sh
 npm run postinstall
 npm start
 ```
 
-源码版的桌面资料默认保存在系统应用数据下的 `Moli-Source-Profile`。如需切换目录，在启动前设置独立的 `SJ_DATA_DIR` 绝对路径。请使用新的空目录，保留现有安装版的工作区。单独运行 `npm run serve` 需要手动设置该变量。
+桌面端会保留登录和权益校验。公开包不附带会员服务、账号或模型额度。只需研究界面时，可从 [app/ui](app/ui) 入手。
 
-## 配套服务
+## 资料和配置放在哪里？
 
-请连接自行部署的兼容服务。源码保留登录与权益核验功能，不包含会员后端、价格表或交易入口。离线测试无需账号。
+| 设置 | 默认行为 | 何时修改 |
+| --- | --- | --- |
+| `SJ_DATA_DIR` | 图形版默认使用系统应用数据目录下的 `Moli-Source-Profile` | 想隔离调试数据时，启动前指定仓库外的独立空目录，使用绝对路径。 |
+| `REIGNIX_ARTIFACT_ROOT` | 缓存、临时数据和构建产物默认写到 `desktop` 同级的 `desktop-artifacts` | 另选可写目录时，使用绝对路径，保持与源码目录互不包含。 |
+| `REIGNIX_SERVER_ORIGIN` | 默认地址以 `.invalid` 为域名后缀，无法访问线上服务 | 连接自建的兼容账号服务时，提供完整 HTTPS 根地址，包含部署路径，勿附加账号、密码或查询参数。 |
 
-| 配置 | 作用 |
+以上为进程环境变量。默认登录地址及校验见 [membership-origin.cjs](app/core/membership-origin.cjs)。单独运行 `npm run serve` 时必须先设置 `SJ_DATA_DIR`。服务默认选择空闲端口，以终端输出的 `baseUrl` 为准。请勿让两个进程同时操作同一份创作资料。
+
+## 我想改一个功能
+
+| 想定位的行为 | 从哪里看 |
 | --- | --- |
-| `REIGNIX_SERVER_ORIGIN` | 自有会员服务的完整 HTTPS 根地址，包含服务路径，例如 `https://membership.invalid/reignix/`。示例域名不可用。 |
-| `MOLI_CREDIT_API_BASE`、`MOLI_ASSISTANT_URL`、`MOLI_SETTINGS_URL` | 自建模型服务、托管助手和套餐展示接口。 |
+| 启动、窗口与本地请求 | [Electron 入口](app/main.cjs) · [独立服务](app/server.cjs) · [请求处理](app/core/http.cjs) |
+| 写作台如何处理章节 | [编辑界面](app/ui/writing-ui.js) · [写作逻辑](app/core/writing.cjs) |
+| 剧本如何成为分镜 | [分镜界面](app/ui/video-plan.js) · [剧本与视频](app/core/screenplay-video.cjs) |
+| 音视频与剪辑 | [剪辑界面](app/ui/video-edit-ui.js) · [媒体处理](app/core/video-processing.cjs) · [可选依赖](vendor/README.md) |
+| 开发与测试 | [命令定义](scripts/development.cjs) · [路径规则](scripts/project-paths.cjs) · [测试用例](tests) |
 
-代码保留登录和授权校验。联网功能须自行部署相应服务、创建有效账号并配置模型，源码不附带账号、额度或服务授权。未提供更新验签公钥时，客户端不接受更新。维护者须自行管理签名密钥和信任配置。
+仓库没有捆绑 FFmpeg、FFprobe、转写模型或生产更新签名。需要媒体处理时先读[组件说明](vendor/README.md)。运行源码、打包安装程序和发布签名更新是三个独立步骤。
 
-创作模块读取随包的公开指南与技能。实际用户资料、私有写作内容、生产后台、历史发布包、签名和运维脚本均不在此目录。账户信息由所连接的服务提供。
-
-## 提交前
-
-请保持配置、素材备份和用户工作区位于仓库外。依赖包和第三方组件的许可证及声明各自适用。仓库未指定新的项目授权条款。
-
+[开发指南](../docs/development.md)　·　[贡献前检查](../CONTRIBUTING.md)　·　[MIT 许可](../LICENSE)　·　[第三方声明](app/resources/research/THIRD_PARTY_NOTICES.md)

@@ -1,0 +1,47 @@
+name: 反馈使用问题
+description: 告诉我们在哪一步遇到了问题，方便重现和修复。
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用示例内容重现。不要提供账号密码、密钥、未发表作品或完整日志。
+        安全问题请先阅读 [安全反馈说明](https://github.com/3209648339-source/WebNovel-Video-Workflow/blob/main/SECURITY.md)。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 在哪里遇到了问题？
+      options:
+        - 离线分镜练习
+        - 桌面端
+        - 网页端
+        - 云工作区或存储
+        - 安装或教程
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: 运行环境和版本
+      description: 写下系统、浏览器或应用版本。看不到版本号时可写下载日期。
+      placeholder: Windows 11，Chrome，从 main 下载的 ZIP
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 出问题前做了哪些操作？
+      placeholder: |
+        1. 打开《雾灯》离线练习
+        2. 修改第一镜时长
+        3. 点击导出字幕
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 你希望看到什么，实际发生了什么？
+      description: 可附去掉个人信息的截图或最短错误提示。
+    validations:
+      required: true
