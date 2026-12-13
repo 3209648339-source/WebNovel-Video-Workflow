@@ -1,0 +1,50 @@
+{
+  "schema": "shengjiang.market-profile.v1",
+  "id": "JP",
+  "label": "日本",
+  "version": "jp-research-20261101.1",
+  "bodyLanguage": "ja",
+  "languageVariant": "ja-JP",
+  "countUnit": "characters",
+  "displayCountUnit": "文字",
+  "status": "research_candidate",
+  "productionAllowed": false,
+  "styleValidation": "not_trialed",
+  "nativeHumanReviewClaimed": false,
+  "defaultChapterRange": null,
+  "explicitLengthRequired": true,
+  "inheritsMarket": null,
+  "guideByKind": {},
+  "skillByKind": {},
+  "evidenceIds": [
+    "JP-BUNKA-KEIGO",
+    "JP-JPF-REGISTER",
+    "JP-KAKUYOMU-COUNTER",
+    "JP-KAKUYOMU-NOTATION",
+    "JP-NAROU-DRAFT",
+    "KDP-LANGUAGES",
+    "KDP-DIRECTION"
+  ],
+  "supportedResearchScope": [
+    "敬语与称谓依关系和场合变化",
+    "平台文字数、注音与投稿状态基础规则",
+    "日语出版语言与阅读方向"
+  ],
+  "candidateDirections": [
+    "本文・章題は日本語で書く。語り手、視点、時制、文体は作品ごとに決め、中国語やインドネシア語の文体条件を移さない。",
+    "話し手と聞き手の関係、場面、立場、発話の目的に合わせて呼称と敬語を選ぶ。常に敬語、常に省略、常に受身という一律の型にしない。",
+    "舞台の時代、地域、所属集団を先に定める。登場人物の国籍、作品の対象市場、本文言語を混同しない。"
+  ],
+  "limits": [
+    "尚未完成日本目标平台榜单采样、长篇生命周期深拆、读者反馈或原创试写。",
+    "日语含汉字，不能照搬ID的见汉字即拦截规则。",
+    "文字数采用目标平台说明；不迁入CN每章2000—3500或ID空白分词。",
+    "文化教育资料只支持语言选择条件，不证明所有日本读者的小说喜好。"
+  ],
+  "promotionRequirements": [
+    "目标平台与题材语料实际阅读",
+    "文化与人物语域专项核验",
+    "独立原创试写与问题修复",
+    "用户审阅、运行验收及显式启用决定"
+  ]
+}

@@ -1,0 +1,400 @@
+/* REIGNIX uses the installed regular KaiTi face for reading and controls. */
+:root {
+  --reignix-kaiti: KaiTi, '楷体', STKaiti, '华文楷体', 'Microsoft YaHei UI', sans-serif;
+  --reignix-text: #000;
+  --reignix-body-size: 24px;
+  --reignix-reading-size: 26.67px;
+  --reignix-control-size: 21.33px;
+  --reignix-caption-size: 18.67px;
+}
+
+html[data-ui-theme='garden'] body.garden-scene,
+body.desktop-companion {
+  color: var(--reignix-text);
+  font-family: var(--reignix-kaiti);
+  font-weight: 400;
+  font-synthesis: none;
+}
+html[data-ui-theme='garden'] body.garden-scene {
+  --text: #000;
+  --muted: #000;
+  font-size: var(--reignix-body-size);
+}
+
+/* Named text elements, rather than a universal rule, leave visual assets alone. */
+html[data-ui-theme='garden']
+  body.garden-scene
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    li,
+    dt,
+    dd,
+    label,
+    summary,
+    th,
+    td,
+    small,
+    strong,
+    b,
+    em,
+    a,
+    span,
+    button,
+    input,
+    select,
+    textarea,
+    .breadcrumbs,
+    .version,
+    .save-status,
+    .nav-section,
+    .muted,
+    .hint,
+    .empty,
+    .editor-help,
+    .assistant-message > div,
+    .assistant-events,
+    .companion-voice-feedback,
+    [role='status'],
+    [role='alert']
+  ):not(
+    :where(
+      .nav-icon,
+      .feature-icon,
+      [aria-hidden='true'],
+      pre,
+      code,
+      kbd,
+      samp,
+      .code,
+      pre *,
+      code *,
+      kbd *,
+      samp *,
+      .code *,
+      svg *,
+      .video-preview *,
+      .canvas-stage *,
+      .sc-stage *,
+      .sc-viewport *,
+      .sj-canvas-stage *,
+      .sj-article-preview__paper *,
+      .sj-reading-paper *
+    )
+  ) {
+  font-family: var(--reignix-kaiti) !important;
+  font-weight: 400 !important;
+  color: #000 !important;
+  font-synthesis: none;
+}
+
+html[data-ui-theme='garden']
+  body.garden-scene
+  :is(button, input, select, textarea, label, summary) {
+  font-size: var(--reignix-control-size);
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  :is(p, li, td, th, dt, dd):not(
+    :where(
+      pre *,
+      code *,
+      kbd *,
+      samp *,
+      .code *,
+      .video-preview *,
+      .sj-article-preview__paper *,
+      .sj-reading-paper *
+    )
+  ) {
+  font-size: var(--reignix-body-size);
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  :is(small, .muted, .hint, .editor-help):not(
+    :where(
+      pre *,
+      code *,
+      kbd *,
+      samp *,
+      .code *,
+      .video-preview *,
+      .sj-article-preview__paper *,
+      .sj-reading-paper *
+    )
+  ) {
+  font-size: var(--reignix-caption-size);
+}
+html[data-ui-theme='garden'] body.garden-scene input::placeholder,
+html[data-ui-theme='garden'] body.garden-scene textarea::placeholder {
+  color: #000 !important;
+  opacity: 1;
+}
+html[data-ui-theme='garden'] body.garden-scene :is(input, textarea, select) {
+  line-height: 1.55;
+}
+
+/* Preserve status borders/dots and active-state colour, using lighter action fills. */
+html[data-ui-theme='garden']
+  body.garden-scene
+  :is(
+    .primary,
+    .wr-primary,
+    .mg-primary,
+    .ci-primary,
+    .companion-voice-toolbar [aria-pressed='true'],
+    .assistant-tabs button[aria-selected='true'],
+    .assistant-knowledge-tabs button.active
+  ) {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-border) !important;
+  color: #000 !important;
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  :is(.primary, .wr-primary, .mg-primary, .ci-primary):hover:not(:disabled) {
+  background: var(--accent-hover) !important;
+}
+html[data-ui-theme='garden'] body.garden-scene .brand-mark {
+  font-family: var(--reignix-kaiti);
+  font-weight: 400;
+  background: var(--accent-soft);
+  color: #000;
+}
+
+/* Compact shell controls keep enough room for the unchanged navigation. */
+html[data-ui-theme='garden'] body.garden-scene .brand strong {
+  font-size: var(--reignix-reading-size);
+  letter-spacing: 0;
+}
+html[data-ui-theme='garden'] body.garden-scene .brand small {
+  font-size: 12px;
+  white-space: normal;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+html[data-ui-theme='garden'] body.garden-scene .sidebar nav :is(button, summary) {
+  font-size: var(--reignix-control-size);
+  line-height: 1.45;
+}
+html[data-ui-theme='garden'] body.garden-scene .sidebar nav .nav-section {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+html[data-ui-theme='garden'] body.garden-scene .breadcrumbs {
+  font-size: var(--reignix-control-size);
+}
+html[data-ui-theme='garden'] body.garden-scene .top-actions button {
+  font-size: 14px;
+}
+html[data-ui-theme='garden'] body.garden-scene .sidebar-bottom #garden-comfort-toggle {
+  font-size: 12px;
+}
+html[data-ui-theme='garden'] body.garden-scene .sidebar-bottom :is(#check-updates, .version) {
+  font-size: 13px;
+}
+html[data-ui-theme='garden'] body.garden-scene .shell > footer {
+  font-size: 13px;
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  .shell
+  .projectbar
+  :is(label, #project-meta, #rename-project) {
+  font-size: 14px;
+}
+html[data-ui-theme='garden'] body.garden-scene .shell .projectbar #project-select {
+  font-size: var(--reignix-control-size);
+}
+
+/* Reading occupies the flexible region; six tabs and composer remain compact. */
+html[data-ui-theme='garden']
+  body.garden-scene
+  #assistant-rail
+  :is(
+    .assistant-message,
+    .assistant-message > div,
+    .assistant-composer,
+    #assistant-input,
+    .assistant-selectors label,
+    .assistant-selectors small,
+    .assistant-knowledge-tabs button
+  ) {
+  color: #000 !important;
+}
+html[data-ui-theme='garden'] body.garden-scene #assistant-rail .assistant-head strong {
+  font-size: 18px;
+}
+html[data-ui-theme='garden'] body.garden-scene #assistant-rail .assistant-tabs button {
+  font-size: 14px;
+  line-height: 1.35;
+}
+html[data-ui-theme='garden'] body.garden-scene #assistant-settings > summary {
+  font-size: 14px;
+  line-height: 1.5;
+}
+html[data-ui-theme='garden'] body.garden-scene #assistant-settings .assistant-selectors label {
+  font-size: 14px;
+  grid-template-columns: 60px minmax(0, 1fr);
+}
+html[data-ui-theme='garden'] body.garden-scene #assistant-settings .assistant-selectors select {
+  font-size: var(--reignix-control-size);
+}
+html[data-ui-theme='garden'] body.garden-scene #assistant-rail .assistant-message > div {
+  font-size: var(--reignix-reading-size);
+  line-height: 1.8;
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  #assistant-rail
+  .assistant-message
+  :is(p, li, blockquote) {
+  font-size: var(--reignix-reading-size);
+  line-height: 1.8;
+}
+html[data-ui-theme='garden'] body.garden-scene #assistant-rail #assistant-input {
+  font-size: 18px;
+  line-height: 1.55;
+  min-height: 66px;
+  height: 76px;
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  #assistant-rail
+  :is(.assistant-events, #assistant-status, .companion-voice-feedback) {
+  font-size: 14px;
+  line-height: 1.5;
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  #assistant-rail
+  :is(.assistant-composer .actions button, .companion-voice-toolbar button, #assistant-latest) {
+  font-size: 14px;
+  line-height: 1.4;
+}
+html[data-ui-theme='garden'] body.garden-scene #assistant-rail .companion-stage-actions button {
+  font-size: 13px !important;
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  #assistant-rail
+  .companion-voice-toolbar
+  #companion-voice-call {
+  font-size: var(--reignix-control-size);
+}
+
+html[data-ui-theme='garden']
+  body.garden-scene
+  :is(.document-editor, .writing-preview, .writing-reading-view, .wr-manuscript-editor) {
+  font-family: var(--reignix-kaiti);
+  font-weight: 400;
+  color: #000;
+  font-size: var(--reignix-reading-size);
+  line-height: 1.9;
+}
+
+/* Voice settings and call overlays are ordinary readable light surfaces. */
+html[data-ui-theme='garden']
+  body.garden-scene
+  :is(.companion-voice-dialog, .companion-call-dialog) {
+  color: #000;
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  :is(.companion-voice-dialog, .companion-call-dialog)
+  h2 {
+  font-size: 24px;
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  .companion-voice-dialog
+  :is(label, summary, [data-voice-status]) {
+  font-size: var(--reignix-control-size);
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  .companion-voice-dialog
+  :is(.voice-description, small) {
+  font-size: 14px;
+  opacity: 1;
+}
+html[data-ui-theme='garden'] body.garden-scene .companion-call-dialog [data-call-transcript] {
+  font-size: var(--reignix-reading-size);
+  line-height: 1.75;
+}
+html[data-ui-theme='garden'] body.garden-scene .companion-call-dialog [data-call-status] {
+  font-size: var(--reignix-reading-size);
+}
+html[data-ui-theme='garden'] body.garden-scene .companion-call-dialog .call-explanation {
+  font-size: var(--reignix-control-size);
+}
+html[data-ui-theme='garden'] body.garden-scene .companion-call-dialog .call-actions button {
+  font-size: var(--reignix-control-size);
+}
+html[data-ui-theme='garden']
+  body.garden-scene
+  .companion-call-dialog
+  .call-actions
+  [data-call-hangup] {
+  background: #f2c6cb;
+  border-color: #bd8290;
+  color: #000;
+}
+
+/* Same 300 × 310 pet window and 144 × 153 character, with crisp high-contrast KaiTi on Cyber Prism dark glass. */
+body.desktop-companion {
+  color: #f4fbff;
+  font-family: var(--reignix-kaiti);
+  font-weight: 400;
+}
+body.desktop-companion :is(span, strong, p, button) {
+  font-family: var(--reignix-kaiti);
+  color: #f2f8ff;
+}
+body.desktop-companion .companion-eyebrow {
+  font-size: 13.5px;
+  line-height: 1.25;
+  letter-spacing: 0.6px;
+  color: #a5f3fc;
+}
+body.desktop-companion .pet-bubble strong {
+  font-size: 20px;
+  line-height: 1.3;
+  margin-top: 1px;
+  color: #f6fbff;
+}
+body.desktop-companion .pet-bubble p {
+  font-size: 14.5px;
+  line-height: 1.34;
+  margin: 2px 0 6px;
+  color: #cce4ff;
+  text-wrap: balance;
+}
+body.desktop-companion .pet-actions {
+  gap: 3px;
+}
+body.desktop-companion .pet-actions button {
+  font-size: 13.5px;
+  line-height: 1.35;
+  padding: 4px 6px;
+}
+body.desktop-companion .pet-actions #pet-restore {
+  color: #041322;
+}
+body.desktop-companion .pet-hint {
+  font-size: 14px;
+  line-height: 1.3;
+  color: #e0f2fe;
+}
+
+@media (max-height: 650px) {
+  html[data-ui-theme='garden'] body.garden-scene #assistant-rail #assistant-input {
+    height: 66px;
+    min-height: 58px;
+  }
+}

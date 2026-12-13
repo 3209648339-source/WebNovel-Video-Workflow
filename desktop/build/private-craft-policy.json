@@ -1,0 +1,28 @@
+{
+  "sourceRoot": "app/core",
+  "privateDirectories": ["writing-guides", "writing-skills"],
+  "files": [
+    "writing-guides/article.md",
+    "writing-guides/id-long-fiction.md",
+    "writing-guides/id-short-fiction.md",
+    "writing-guides/long-fiction.md",
+    "writing-guides/short-fiction.md",
+    "writing-skills/article-craft/SKILL.md",
+    "writing-skills/article-craft/references/essay.md",
+    "writing-skills/article-craft/references/planning-writing.md",
+    "writing-skills/article-craft/references/revision-review.md",
+    "writing-skills/fiction-craft/SKILL.md",
+    "writing-skills/fiction-craft/references/long-fiction.md",
+    "writing-skills/fiction-craft/references/reading-and-proofreading.md",
+    "writing-skills/fiction-craft/references/short-fiction.md",
+    "writing-skills/id-fiction-craft/SKILL.md",
+    "writing-skills/id-fiction-craft/references/reading-and-proofreading.md",
+    "writing-skills/id-fiction-craft/references/short-fiction.md",
+    "writing-skills/id-longform-craft/SKILL.md",
+    "writing-skills/id-longform-craft/references/long-fiction.md",
+    "writing-skills/id-longform-craft/references/reading-and-proofreading.md",
+    "writing-skills/longform-craft/SKILL.md",
+    "writing-skills/longform-craft/references/long-fiction.md",
+    "writing-skills/longform-craft/references/reading-and-proofreading.md"
+  ]
+}

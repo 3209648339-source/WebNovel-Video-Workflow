@@ -1,0 +1,340 @@
+.companion-voice-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.companion-voice-toolbar button {
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.companion-voice-toolbar [aria-pressed='true'] {
+  color: #fff;
+  background: #9f4963;
+  border-color: #9f4963;
+}
+.companion-voice-feedback {
+  font-size: 11px;
+  line-height: 1.55;
+  opacity: 0.8;
+  margin: 6px 0 0;
+}
+.voice-error {
+  color: #d76376 !important;
+  opacity: 1 !important;
+}
+.companion-voice-pending {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid #7a819e55;
+  border-radius: 10px;
+}
+.companion-voice-pending textarea {
+  width: 100%;
+  min-height: 65px;
+  box-sizing: border-box;
+}
+.companion-voice-pending button {
+  margin: 5px 6px 0 0;
+}
+.companion-voice-dialog {
+  box-sizing: border-box;
+  width: min(550px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid #9099ba66;
+  border-radius: 18px;
+  background: var(--panel, #17202c);
+  color: var(--text, #e8edf5);
+  box-shadow: 0 22px 80px #0005;
+}
+.companion-voice-dialog::backdrop {
+  background: #0b102a80;
+}
+.companion-voice-dialog header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.companion-voice-dialog h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.companion-voice-dialog label {
+  display: block;
+  margin: 13px 0 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.companion-voice-dialog label[hidden] {
+  display: none;
+}
+.companion-voice-dialog input:not([type='checkbox']),
+.companion-voice-dialog select,
+.companion-voice-dialog textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px 11px;
+  background: #7688b112;
+  color: inherit;
+  border: 1px solid #8992aa66;
+  border-radius: 8px;
+  font: inherit;
+}
+.companion-voice-dialog select option {
+  background: var(--panel, #17202c);
+  color: var(--text, #e8edf5);
+}
+.companion-voice-dialog textarea {
+  resize: vertical;
+  min-height: 95px;
+}
+.companion-voice-dialog .voice-clear {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.companion-voice-dialog .voice-description,
+.companion-voice-dialog small {
+  font-size: 12px;
+  line-height: 1.65;
+  opacity: 0.75;
+}
+.companion-voice-dialog [data-voice-status] {
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 21px;
+}
+.voice-settings-actions,
+.voice-play-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.companion-voice-dialog hr {
+  border: 0;
+  border-top: 1px solid #8992aa44;
+  margin: 20px 0;
+}
+.companion-voice-dialog button {
+  cursor: pointer;
+}
+.companion-voice-dialog :focus-visible,
+.companion-voice-toolbar :focus-visible {
+  outline: 2px solid #9bbfff;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .companion-voice-dialog {
+    padding: 15px;
+  }
+  .companion-voice-toolbar button {
+    padding: 6px;
+    font-size: 11px;
+  }
+}
+
+.voice-quota {
+  padding: 12px;
+  border: 1px solid #7da69e55;
+  border-radius: 12px;
+  background: #cfe6e526;
+  margin: 14px 0;
+}
+.voice-quota strong,
+.voice-quota small {
+  display: block;
+}
+.voice-quota button {
+  margin-top: 8px;
+}
+.companion-voice-dialog details {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #8992aa44;
+  border-radius: 12px;
+}
+.companion-voice-dialog details summary {
+  cursor: pointer;
+}
+.voice-provider-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.voice-provider-links a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.companion-voice-dialog .voice-clear[hidden] {
+  display: none;
+}
+.companion-voice-dialog.voice-settings-inline {
+  position: static;
+  inset: auto;
+  display: block;
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+}
+.companion-voice-feedback[hidden] {
+  display: none;
+}
+.companion-voice-toolbar #companion-voice-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 15px 8px 12px;
+  border: 1px solid #b8d5c8;
+  border-radius: 20px;
+  background: var(--panel2);
+  color: #111;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  box-shadow: 0 2px 5px #24483c0a;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.companion-voice-toolbar #companion-voice-call:hover {
+  background: var(--panel);
+  border-color: var(--accent-border);
+  box-shadow: 0 3px 8px #24483c14;
+}
+.companion-voice-toolbar #companion-voice-call:active {
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+.companion-voice-toolbar #companion-voice-call:focus-visible {
+  outline: 2px solid #356957;
+  outline-offset: 3px;
+}
+.companion-voice-toolbar #companion-voice-call .voice-call-icon {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: #315d4d;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.companion-voice-toolbar #companion-voice-call span {
+  white-space: nowrap;
+}
+.companion-call-dialog {
+  box-sizing: border-box;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 30px;
+  border: 1px solid #a3c4c4;
+  border-radius: 26px;
+  background: var(--panel);
+  color: #111;
+  box-shadow: 0 24px 100px #102c4940;
+  text-align: center;
+}
+.companion-call-dialog::backdrop {
+  background: #1d273361;
+}
+.companion-call-dialog h2 {
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+.companion-call-dialog .call-orb {
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+  margin: 18px auto 26px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  font-size: 28px;
+  color: #204743;
+  box-shadow: 0 0 0 13px #dbece880;
+}
+.companion-call-dialog[data-phase='listening'] .call-orb,
+.companion-call-dialog[data-phase='speaking'] .call-orb {
+  animation: voice-call-breathe 1.8s ease-in-out infinite;
+}
+.companion-call-dialog [data-call-status] {
+  display: block;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.companion-call-dialog [data-call-transcript] {
+  max-height: 170px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  line-height: 1.7;
+  font-size: 15px;
+  margin: 18px 0;
+  color: #111;
+}
+.companion-call-dialog .call-explanation {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 18px 0;
+  color: #333;
+}
+.companion-call-dialog .call-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.companion-call-dialog .call-actions button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid #aac9c2;
+  border-radius: 24px;
+  background: var(--panel2);
+  color: #111;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.companion-call-dialog .call-actions [data-call-hangup] {
+  background: #963e4b;
+  border-color: #963e4b;
+  color: white;
+}
+.companion-call-dialog button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.companion-call-dialog button:focus-visible {
+  outline: 3px solid #4e7caf;
+  outline-offset: 3px;
+}
+@keyframes voice-call-breathe {
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 19px #dbece840;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .companion-call-dialog .call-orb {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,196 @@
+.assistant-market {
+  min-inline-size: 0;
+  padding: 9px 10px;
+  margin-block: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.assistant-market-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+
+.assistant-market-head strong {
+  font-size: 13px;
+}
+.assistant-market-date {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.assistant-market-head button {
+  margin-inline-start: auto;
+}
+.assistant-market-head button[aria-pressed='true'] {
+  background: var(--accent-soft, var(--panel2));
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.assistant-market .assistant-market-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  margin: 7px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.assistant-market-stage {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1px;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 4px 1px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.assistant-market-stage:hover,
+.assistant-market-stage[aria-pressed='true'] {
+  background: var(--accent-soft, var(--panel2));
+}
+
+.assistant-market-stage[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.assistant-market-stage:focus-visible,
+.assistant-market-evidence summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.assistant-market-stage small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.assistant-market-stage-progress {
+  inline-size: min(75%, 84px);
+  block-size: 2px;
+  margin-block-start: 2px;
+  background: currentColor;
+  color: var(--accent);
+  transform: scaleX(var(--checked, 0));
+  transform-origin: left;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.assistant-market-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  margin-block: 2px 3px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+
+.assistant-market-stages [data-status='running'] .assistant-market-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.assistant-market-stages [data-status='done'] .assistant-market-dot {
+  border-color: var(--good, var(--accent));
+  background: var(--good, var(--accent));
+}
+
+.assistant-market-stages [data-status='blocked'] .assistant-market-dot,
+.assistant-market-stages [data-status='partial'] .assistant-market-dot {
+  border-color: var(--porcelain-warning, var(--accent));
+  background: var(--porcelain-warning, var(--accent));
+}
+
+.assistant-market-stages [data-status='failed'] .assistant-market-dot,
+.assistant-market-stages [data-status='stopped'] .assistant-market-dot {
+  border-color: var(--danger);
+  background: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-market-stage-progress {
+    transition: none;
+  }
+}
+
+.assistant-market-current {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 5px 0 2px;
+  line-height: 1.45;
+}
+.assistant-market-work-marker {
+  display: none;
+  flex: 0 0 7px;
+  block-size: 7px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: var(--accent);
+}
+.assistant-market-current.is-working .assistant-market-work-marker {
+  display: inline-block;
+}
+.assistant-market-evidence summary {
+  padding-block: 4px;
+  cursor: pointer;
+  color: var(--accent);
+}
+.assistant-market-evidence-body {
+  max-block-size: min(42vh, 340px);
+  overflow: auto;
+  padding: 3px 3px 6px;
+  scrollbar-gutter: stable;
+}
+
+.assistant-market-feedback {
+  margin-block: 4px;
+  color: var(--muted);
+}
+.assistant-market-feedback:empty {
+  display: none;
+}
+.assistant-market-sources,
+.assistant-market-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assistant-market-sources li,
+.assistant-market-rows li {
+  display: grid;
+  gap: 2px;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.assistant-market-sources small,
+.assistant-market-rows small {
+  color: var(--muted);
+}
+.assistant-market-sources button {
+  justify-self: start;
+}
+.assistant-market-rows p {
+  margin-block: 2px;
+}
+.assistant-market-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.assistant-market-rows + button {
+  margin-block-start: 6px;
+}

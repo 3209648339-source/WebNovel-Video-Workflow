@@ -1,0 +1,14 @@
+REIGNIX Jianying interchange format adapter
+
+JSON field conventions and material metadata adapted from pyJianYingDraft:
+https://github.com/GuanYixuan/pyJianYingDraft
+https://github.com/aoguai/pyJianYingDraft
+Pinned reference: 69cee12ae3f7442416df16acdf368ae574764811
+Copyright 2024 Gary Guan
+Copyright 2026 aoguai
+Licensed under the Apache License, Version 2.0; see LICENSE in this directory.
+
+Modified by REIGNIX: independent JavaScript serializer; local-path validation;
+REIGNIX timeline mapping; microsecond conversion; non-destructive track mapping;
+plain-text editable subtitles; portable draft metadata. No upstream executable,
+codec, UI automation, service code, or media resources are distributed here.

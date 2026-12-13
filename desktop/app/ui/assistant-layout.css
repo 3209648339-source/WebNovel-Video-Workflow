@@ -1,0 +1,778 @@
+/* The conversation owns the flexible height; chrome never scrolls the whole rail. */
+#assistant-rail {
+  overflow: hidden;
+  min-height: 0;
+  contain: layout;
+}
+#assistant-rail > .assistant-head {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  min-height: 40px;
+  gap: 8px;
+}
+#assistant-rail .assistant-head strong {
+  font-size: 15px;
+}
+#assistant-rail .assistant-head small {
+  display: none;
+}
+#assistant-fold {
+  order: 2;
+}
+#assistant-latest {
+  margin-left: auto;
+  white-space: nowrap;
+  padding: 4px 7px;
+  font-size: 11px;
+}
+#assistant-rail > .companion-stage {
+  flex: 0 0 36px;
+  min-height: 36px;
+  margin: 3px 10px;
+  border-radius: 12px;
+}
+#assistant-rail .companion-stage canvas {
+  height: 70px;
+  width: 70px;
+  top: -9px;
+  right: 4px;
+}
+#assistant-rail .companion-stage-copy {
+  padding: 2px 9px;
+  gap: 0;
+  width: calc(100% - 68px);
+}
+#assistant-rail .companion-stage-copy > :is(strong, .companion-eyebrow, [role='status']) {
+  display: none;
+}
+#assistant-rail .companion-stage-actions {
+  align-items: center;
+  min-height: 30px;
+}
+#assistant-rail .companion-feedback {
+  font-size: 10px;
+  line-height: 12px;
+  max-width: calc(100% - 75px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#assistant-rail > .companion-stage:has(.companion-feedback:not(:empty)) {
+  flex-basis: 55px;
+  min-height: 55px;
+}
+#assistant-rail > .assistant-tabs {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border);
+}
+#assistant-rail .assistant-tabs button {
+  min-width: 0;
+  padding: 6px 1px;
+  font-size: 12px;
+  line-height: 1.3;
+  border-radius: 7px;
+  min-height: 29px;
+}
+#assistant-settings {
+  flex: 0 0 auto;
+  position: relative;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  z-index: 4;
+}
+#assistant-settings > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 18px;
+  list-style: none;
+}
+#assistant-settings > summary::after {
+  content: '⌄';
+  flex: 0 0 auto;
+}
+#assistant-settings[open] > summary::after {
+  content: '⌃';
+}
+#assistant-context-summary {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+#assistant-settings > .assistant-selectors {
+  position: relative;
+  top: auto;
+  left: 0;
+  right: 0;
+  max-height: min(240px, 25vh);
+  overflow: auto;
+  padding: 12px;
+  box-shadow: 0 12px 25px #24465230;
+  border: 1px solid var(--border);
+  border-radius: 0 0 12px 12px;
+}
+#assistant-settings .assistant-selectors label {
+  display: grid;
+  grid-template-columns: 55px minmax(0, 1fr);
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+#assistant-settings .assistant-selectors select {
+  width: 100%;
+  padding: 7px;
+  font-size: 12px;
+}
+#assistant-rail .assistant-transcript {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+#assistant-rail .assistant-messages {
+  flex: none;
+  min-height: 0;
+  overflow: visible;
+  padding: 14px 12px 4px;
+}
+#assistant-rail .assistant-message {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+}
+#assistant-rail .assistant-message > div {
+  font-size: 14px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+#assistant-rail .assistant-events {
+  flex: none;
+  max-height: none;
+  overflow: visible;
+  padding: 0 12px;
+  font-size: 12px;
+}
+#assistant-rail #assistant-knowledge {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 12px;
+}
+#assistant-rail > .assistant-composer {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 8px 10px;
+}
+#assistant-rail #assistant-status {
+  margin-bottom: 5px;
+  max-height: 80px;
+  overflow-y: auto;
+  line-height: 16px;
+  font-size: 11px;
+}
+.assistant-run-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 6px 12px;
+  margin-block: 4px 8px;
+  font-size: 12px;
+}
+.assistant-run-controls details { min-width: 0; }
+.assistant-run-controls summary { cursor: pointer; }
+.assistant-run-controls .assistant-run-history { flex: 0 0 100%; }
+.assistant-run-controls ol,
+.assistant-run-controls .assistant-run-history > div {
+  max-block-size: 180px;
+  overflow: auto;
+}
+.assistant-run-controls ol { margin-block: 6px; padding-inline-start: 20px; }
+.assistant-run-controls li { padding-block: 3px; overflow-wrap: anywhere; }
+.assistant-run-controls li button { margin-inline-start: 6px; }
+.assistant-disclosure-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+.assistant-disclosure-summary::-webkit-details-marker { display: none; }
+.assistant-disclosure-summary:hover { background: var(--accent-soft); }
+.assistant-disclosure-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.assistant-disclosure-action {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+details:not([open]) > summary .assistant-disclosure-action > :last-child,
+details[open] > summary .assistant-disclosure-action > :first-child { display: none; }
+.assistant-run-history time { font-variant-numeric: tabular-nums; }
+#assistant-rail #assistant-input {
+  height: 62px;
+  min-height: 54px;
+  max-height: 120px;
+  resize: vertical;
+  font-size: 14px;
+  padding: 9px 10px;
+  line-height: 1.5;
+}
+#assistant-rail .assistant-composer .actions {
+  margin-top: 5px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#assistant-rail .assistant-composer .actions button {
+  padding: 5px 7px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+button.assistant-enter-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+button.assistant-enter-send::before {
+  content: '';
+  inline-size: 18px;
+  block-size: 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: radial-gradient(circle, currentColor 62%, transparent 70%) left 2px center / 6px 6px no-repeat;
+}
+button.assistant-enter-send[aria-pressed='true']::before {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  background-image: radial-gradient(circle, var(--on-accent) 62%, transparent 70%);
+  background-position: right 2px center;
+}
+#assistant-rail .assistant-attachment-list {
+  max-height: 40px;
+  overflow: auto;
+}
+#assistant-rail .companion-voice-feedback {
+  font-size: 11px;
+  line-height: 15px;
+  margin: 2px 0;
+  max-height: 30px;
+  overflow: auto;
+}
+@media (max-height: 650px) {
+  #assistant-rail > .companion-stage {
+    flex-basis: 36px;
+    min-height: 36px;
+    margin-block: 3px;
+  }
+  #assistant-rail .companion-stage-copy {
+    padding-block: 2px;
+  }
+  #assistant-rail #assistant-input {
+    height: 54px;
+    min-height: 46px;
+    max-height: 80px;
+  }
+  #assistant-rail > .assistant-head {
+    min-height: 36px;
+    padding-block: 5px;
+  }
+}
+#assistant-rail #assistant-fold {
+  height: 28px;
+  min-height: 28px;
+  padding: 2px 9px;
+  line-height: 20px;
+}
+#assistant-rail .companion-voice-toolbar {
+  margin-top: 4px;
+  gap: 5px;
+}
+#assistant-rail .companion-voice-toolbar button {
+  padding: 4px 7px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#assistant-rail .companion-voice-pending {
+  max-height: 170px;
+  overflow: auto;
+}
+
+#assistant-rail .assistant-session-bar {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 5px;
+  padding: 5px 10px;
+  background: var(--panel2);
+  align-items: center;
+}
+#assistant-rail .assistant-session-bar select {
+  min-width: 0;
+  flex: 1;
+  width: 0;
+  font-size: 14px;
+  padding: 6px 8px;
+  line-height: 1.4;
+  border-radius: 9px;
+  color: #000;
+  font-weight: 700;
+}
+#assistant-rail .assistant-session-bar button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 6px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  border-radius: 9px;
+  color: #000;
+  font-weight: 700;
+}
+.assistant-session-dialog {
+  width: min(540px, calc(100vw - 32px));
+}
+.assistant-session-dialog [data-session-list] {
+  display: grid;
+  gap: 8px;
+  max-height: min(50vh, 420px);
+  padding: 4px;
+  margin: 8px 0;
+  overflow: auto;
+}
+.assistant-session-dialog .assistant-session-entry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.assistant-session-entry > div:first-child {
+  min-width: 0;
+  flex: 1 1 140px;
+  overflow-wrap: anywhere;
+}
+.assistant-session-entry small {
+  display: block;
+}
+.assistant-session-entry .actions {
+  flex-wrap: wrap;
+}
+#assistant-rail .assistant-session-bar .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+#assistant-rail .assistant-welcome .brand-character {
+  object-fit: contain;
+  background: none;
+  box-shadow: none;
+}
+
+#assistant-rail .assistant-task-card {
+  margin: 4px 0 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+}
+#assistant-rail .assistant-task-card > summary {
+  padding-inline: 10px 6px;
+  font-weight: 600;
+}
+#assistant-rail .assistant-task-card > div {
+  padding: 0 10px 10px;
+}
+#assistant-rail .assistant-task-card p {
+  margin: 7px 0 10px;
+  line-height: 1.65;
+}
+#assistant-rail .assistant-task-card button {
+  margin: 3px 5px 3px 0;
+}
+#assistant-rail .assistant-task-card details {
+  margin: 7px 0;
+}
+.assistant-artifact-dialog {
+  width: min(900px, 92vw);
+  max-height: 88vh;
+  padding: 24px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+.assistant-artifact-dialog::backdrop {
+  background: #1d273361;
+}
+.assistant-artifact-dialog .assistant-artifact-content {
+  font-family: KaiTi, STKaiti, serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 61vh;
+  overflow: auto;
+  padding: 12px 20px;
+  background: var(--panel);
+  border-radius: 12px;
+}
+.assistant-artifact-dialog > .actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.assistant-artifact-dialog button {
+  font-family: KaiTi, STKaiti, serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Per-account tool permissions sit beside attachments, without changing the composer. */
+.assistant-composer {
+  position: relative;
+}
+.assistant-composer .assistant-permission-pill {
+  anchor-name: --assistant-permission-trigger;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 6px 9px;
+  white-space: nowrap;
+  border: 1px solid rgba(54, 98, 88, 0.25);
+  background: var(--panel2);
+  border-radius: 18px;
+  color: #000;
+  font-weight: 700;
+}
+.assistant-permission-pill[data-mode='full'] {
+  background: #fce8d9;
+  border-color: #c58c68;
+}
+#assistant-permission-popover {
+  position: fixed;
+  position-anchor: --assistant-permission-trigger;
+  position-area: top span-right;
+  position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+  inset: auto;
+  align-self: end;
+  justify-self: start;
+  margin: 6px 8px 6px 0;
+  width: min(272px, calc(90vw - 16px));
+  max-height: min(320px, calc(100dvh - 24px));
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(var(--panel), var(--panel)), var(--bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 32%);
+  color: var(--text);
+  font-size: clamp(12px, calc(var(--cp-size-compact, 16px) - 4px), 13px);
+  line-height: 1.35;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#assistant-permission-popover > strong {
+  display: block;
+  padding: 4px 8px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.2;
+}
+#assistant-permission-popover .assistant-permission-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14px;
+  column-gap: 6px;
+  align-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  text-align: left;
+}
+#assistant-permission-popover .assistant-permission-choice[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+#assistant-permission-popover .assistant-permission-choice:hover {
+  background: var(--accent-soft);
+}
+#assistant-permission-popover .assistant-permission-choice > strong {
+  grid-column: 1;
+  font-size: clamp(13px, calc(var(--cp-size-compact, 16px) - 2px), 16px);
+  font-weight: 650;
+  line-height: 1.2;
+}
+#assistant-permission-popover .assistant-permission-choice > small {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+#assistant-permission-popover .assistant-permission-check {
+  grid-area: 1 / 2 / span 2;
+  place-self: center;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+#assistant-permission-popover details {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+#assistant-permission-popover summary {
+  padding: 5px 8px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+}
+#assistant-permission-popover summary:hover {
+  color: var(--text);
+}
+#assistant-permission-popover :is(button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+#assistant-permission-popover details p {
+  margin: 2px 8px 6px;
+  font-size: inherit;
+  line-height: 1.5;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.assistant-permission-intro {
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.assistant-permission-intro p {
+  margin: 0 0 5px;
+}
+.assistant-permission-intro button {
+  padding: 3px 10px;
+}
+.assistant-full-access-dialog {
+  width: min(560px, 90vw);
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  color: var(--text);
+  background: var(--panel);
+}
+.assistant-full-access-dialog h2 {
+  font-size: 25px;
+  margin-top: 0;
+}
+.assistant-full-access-dialog p {
+  font-size: 19px;
+  line-height: 1.85;
+}
+.assistant-full-access-dialog .muted {
+  font-size: 16px;
+}
+.assistant-full-access-dialog .actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.assistant-approval-card {
+  margin: 12px 0;
+  padding: 15px;
+  border: 1px solid #c8ad82;
+  border-radius: 18px;
+  background: #fff9ed;
+  color: #000;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.assistant-approval-card p {
+  margin: 7px 0;
+}
+.assistant-approval-target {
+  overflow-wrap: anywhere;
+}
+.assistant-approval-card details {
+  font-size: 15px;
+}
+.assistant-approval-card pre {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px;
+  background: #fff;
+  border-radius: 10px;
+}
+.assistant-approval-card .actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Observable task plan for the built-in operator. The transcript keeps its
+   flexible height; the plan is compact and scrolls with the rail. */
+.assistant-plan {
+  flex: 0 0 auto;
+  max-height: 34%;
+  overflow: auto;
+  margin: 0 10px 6px;
+  padding: 8px 9px;
+  border: 1px solid var(--accent-border, var(--border));
+  border-radius: 10px;
+  background: var(--accent-soft, var(--panel2));
+}
+.assistant-plan[hidden] {
+  display: none;
+}
+.assistant-plan-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.assistant-plan-head strong {
+  font-size: 12px;
+}
+.assistant-plan-head small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.assistant-plan ol {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.assistant-plan li {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.assistant-plan li > span:last-of-type {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.assistant-plan li strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.assistant-plan li small {
+  color: var(--muted);
+  font-size: 10.5px;
+  overflow-wrap: anywhere;
+}
+.assistant-plan li em {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.assistant-plan-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.assistant-plan li[data-plan-status='running'] .assistant-plan-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.assistant-plan li[data-plan-status='done'] .assistant-plan-dot {
+  background: var(--good, #3f9f72);
+}
+.assistant-plan li[data-plan-status='failed'] .assistant-plan-dot {
+  background: var(--danger, #c25555);
+}
+.assistant-plan li[data-plan-status='running'] em {
+  color: var(--accent);
+}
+
+/* Reasoning level selector: chat is fastest, low/high/max deepen the model. */
+.assistant-reasoning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+.assistant-reasoning > span {
+  margin-right: 2px;
+  white-space: nowrap;
+}
+.assistant-reasoning button {
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 10.5px;
+}
+.assistant-reasoning button.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.assistant-reasoning small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.3;
+}

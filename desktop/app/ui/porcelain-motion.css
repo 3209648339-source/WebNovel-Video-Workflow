@@ -1,0 +1,86 @@
+.reignix-desktop {
+  --porcelain-dialog-time: 200ms;
+  --porcelain-exit-time: 145ms;
+  --porcelain-dialog-distance: 8px;
+  --porcelain-dialog-scale: 0.985;
+  --porcelain-panel-exit: 12px;
+  --porcelain-ease: cubic-bezier(0.18, 0.86, 0.28, 1);
+}
+
+.reignix-desktop[data-porcelain-motion='full'] :is(button, summary):not(:disabled):active {
+  scale: 0.985;
+}
+
+.reignix-desktop[data-porcelain-motion] dialog:not(.wr-start-page) {
+  opacity: 0;
+  translate: 0 var(--porcelain-dialog-distance);
+  scale: var(--porcelain-dialog-scale);
+  transition:
+    opacity var(--porcelain-exit-time) var(--porcelain-ease),
+    translate var(--porcelain-exit-time) var(--porcelain-ease),
+    scale var(--porcelain-exit-time) var(--porcelain-ease),
+    display var(--porcelain-exit-time) allow-discrete,
+    overlay var(--porcelain-exit-time) allow-discrete;
+}
+
+.reignix-desktop[data-porcelain-motion] dialog[open]:not(.wr-start-page) {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  transition-duration: var(--porcelain-dialog-time);
+}
+
+.reignix-desktop[data-porcelain-motion] dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--porcelain-exit-time) ease-out,
+    display var(--porcelain-exit-time) allow-discrete,
+    overlay var(--porcelain-exit-time) allow-discrete;
+}
+
+.reignix-desktop[data-porcelain-motion] dialog[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--porcelain-dialog-time);
+}
+
+@starting-style {
+  .reignix-desktop[data-porcelain-motion] dialog[open]:not(.wr-start-page) {
+    opacity: 0;
+    translate: 0 var(--porcelain-dialog-distance);
+    scale: var(--porcelain-dialog-scale);
+  }
+  .reignix-desktop[data-porcelain-motion] dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.reignix-desktop[data-porcelain-motion].assistant-collapsed #assistant-rail {
+  opacity: 0;
+  translate: var(--porcelain-panel-exit) 0;
+  pointer-events: none;
+  transition:
+    opacity var(--porcelain-exit-time) ease-out,
+    translate var(--porcelain-exit-time) ease-out,
+    display var(--porcelain-exit-time) allow-discrete;
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .reignix-desktop {
+    --porcelain-dialog-time: 75ms;
+    --porcelain-exit-time: 60ms;
+    --porcelain-dialog-distance: 0px;
+    --porcelain-dialog-scale: 1;
+    --porcelain-panel-exit: 0px;
+  }
+
+  .reignix-desktop[data-porcelain-motion] dialog:not(.wr-start-page) {
+    transition:
+      opacity var(--porcelain-exit-time) ease-out,
+      display var(--porcelain-exit-time) allow-discrete,
+      overlay var(--porcelain-exit-time) allow-discrete !important;
+  }
+
+  .reignix-desktop[data-porcelain-motion] dialog[open]:not(.wr-start-page) {
+    transition-duration: var(--porcelain-dialog-time) !important;
+  }
+}

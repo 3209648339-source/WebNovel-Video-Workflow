@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>REIGNIX · 大肥鱼 · 创作搭档</title>
+    <link rel="stylesheet" href="companion-ui.css" />
+    <link rel="stylesheet" href="kaiti-typography.css" />
+    <link rel="stylesheet" href="reignix-brand.css" />
+  </head>
+  <body class="desktop-companion pet-panel">
+    <main id="pet-shell">
+      <section id="pet-bubble" class="pet-bubble" aria-label="创作搭档状态">
+        <div class="pet-bubble-head">
+          <span class="companion-eyebrow"
+            ><span class="brand-wordmark">REIGNIX</span> · 创作搭档</span
+          >
+          <button
+            id="pet-collapse"
+            type="button"
+            class="pet-collapse-btn"
+            aria-expanded="true"
+            aria-controls="pet-bubble-body"
+            title="收起对话框"
+            aria-label="收起对话框"
+          >
+            —
+          </button>
+        </div>
+        <div id="pet-bubble-body" class="pet-bubble-body">
+          <strong id="pet-status" role="status">正在载入角色…</strong>
+          <p id="pet-description">点击下方按钮，回到刚才的对话。</p>
+          <div class="pet-actions">
+            <button id="pet-restore" type="button">打开对话</button
+            ><button
+              id="pet-voice"
+              type="button"
+              title="开始与大肥鱼语音通话"
+              aria-label="开始语音通话"
+            >
+              语音通话</button
+            ><button id="pet-motion" type="button" aria-pressed="true" title="减少角色动态">
+              静止</button
+            ><button id="pet-hide" type="button" title="隐藏桌宠；可从主窗口再次收起助手找回">
+              隐藏
+            </button>
+          </div>
+        </div>
+      </section>
+      <div
+        id="pet-character"
+        tabindex="0"
+        role="button"
+        aria-label="拖动调整位置，双击或按回车返回创作助手"
+      >
+        <canvas id="pet-canvas" aria-label="大肥鱼桌面创作搭档"></canvas>
+      </div>
+      <canvas
+        id="pet-sprite"
+        tabindex="0"
+        role="button"
+        aria-label="大肥鱼桌面搭档：拖动可抛掷，点它有回应，右键有菜单，双击返回对话"
+        hidden
+      ></canvas>
+      <div id="pet-chatter" role="status" aria-live="polite" hidden></div>
+      <section
+        id="pet-actions-card"
+        class="pet-actions-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pet-actions-title"
+        aria-describedby="pet-actions-hint"
+        hidden
+      >
+        <header class="pet-actions-head">
+          <h2 id="pet-actions-title">做个动作 · 大肥鱼</h2>
+          <button
+            id="pet-actions-close"
+            type="button"
+            class="pet-actions-close"
+            aria-label="关闭动作卡片"
+            title="关闭（Esc）"
+          >
+            ×
+          </button>
+        </header>
+        <div id="pet-actions-groups" class="pet-actions-groups"></div>
+        <p id="pet-actions-hint" class="pet-actions-hint">Esc 或点击空白处关闭</p>
+      </section>
+      <span class="pet-hint">拖动移动 · 双击返回</span>
+      <p id="pet-error" role="alert" hidden></p>
+    </main>
+    <script type="module" src="companion-ui.js"></script>
+  </body>
+</html>

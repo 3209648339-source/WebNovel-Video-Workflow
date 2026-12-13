@@ -1,0 +1,341 @@
+/* 珍珠云幕材质与桌面窗口层次。 */
+.reignix-desktop {
+  color-scheme: light;
+  --desktop-title-height: env(titlebar-area-height, 44px);
+  --desktop-rail: #e5e9f1;
+  --desktop-title: #f5f7fb;
+  --on-accent: #fff;
+  --desktop-ink: var(--on-accent);
+  --bg: #eef0f5;
+  --panel: #f9fafc;
+  --panel2: #edf1f7;
+  --border: #b1bdd0;
+  --muted: #536079;
+  --text: #242c3e;
+  --accent: #39578e;
+  --accent2: #476391;
+  --accent-soft: #e1e7f5;
+  --accent-hover: #d5e0f2;
+  --accent-border: #8598b7;
+  --good: #296846;
+  --danger: #9b384a;
+  --opal-rim: inset 0 1px 0 #fff, inset 0 -1px 0 #475e7d15;
+  --opal-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --opal-main-padding: 24px;
+}
+
+.desktop-titlebar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 24;
+  height: var(--desktop-title-height);
+  border-bottom: 1px solid var(--border);
+  background: var(--desktop-title);
+  -webkit-app-region: drag;
+}
+
+.desktop-titlebar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: env(titlebar-area-width, 100%);
+  height: 100%;
+  margin-left: env(titlebar-area-x, 0px);
+  padding-inline: 19px 14px;
+}
+
+.desktop-identity,
+.desktop-release {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.desktop-identity strong {
+  font:
+    700 14px 'Segoe UI',
+    sans-serif;
+  letter-spacing: 2px;
+}
+
+.desktop-release {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.desktop-release #check-updates {
+  min-height: 30px;
+  padding: 4px 10px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  -webkit-app-region: no-drag;
+}
+
+.desktop-release #check-updates:hover {
+  background: var(--accent-soft);
+}
+
+.desktop-release .version {
+  font-variant-numeric: tabular-nums;
+}
+
+body.reignix-desktop.garden-scene {
+  --garden-sidebar: 184px;
+  --garden-assistant-default: 360px;
+}
+
+.reignix-desktop.garden-scene :is(.sidebar, .shell, #assistant-rail) {
+  top: var(--desktop-title-height);
+}
+
+.reignix-desktop.garden-scene .sidebar {
+  width: calc(var(--garden-sidebar) - 14px);
+  margin: 10px 0 10px 7px;
+  padding: 10px 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--desktop-rail);
+  box-shadow:
+    var(--opal-rim),
+    0 5px 12px -9px #34446468;
+}
+
+.reignix-desktop .sidebar :is(nav, .sidebar-account) button[data-route] {
+  border-radius: 8px;
+}
+
+.reignix-desktop .sidebar :is(nav, .sidebar-account) button[data-route]:hover {
+  color: var(--text);
+  background: var(--panel);
+}
+
+.reignix-desktop .sidebar :is(nav, .sidebar-account) button[data-route].active {
+  color: var(--accent);
+  background: var(--panel);
+  border-color: var(--accent-border);
+  box-shadow:
+    inset 1px 0 var(--accent),
+    var(--opal-rim),
+    0 3px 9px -5px #2e48758c;
+}
+
+.reignix-desktop.garden-scene .sidebar-bottom {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.reignix-desktop .sidebar-account button:not(.active) {
+  background: transparent;
+  border-color: transparent;
+}
+
+.reignix-desktop.garden-scene .shell > .topbar {
+  z-index: 6;
+  min-height: 48px;
+  padding-block: 7px;
+  background: var(--desktop-title);
+  box-shadow:
+    var(--opal-rim),
+    0 5px 15px -14px #35466a90;
+}
+
+.reignix-desktop.garden-scene:not(.garden-focus) #main {
+  background: var(--bg);
+}
+
+/* Let the home content scroll under its glass toolbar. Other workspaces keep
+   their project bars, notices and sticky controls in the normal flow. */
+.reignix-desktop.garden-scene:not(.garden-focus)
+  .shell:not(:has(> #notice:not([hidden])))
+  > #main:has(> .studio-home) {
+  margin-top: calc(-1 * var(--opal-toolbar-height, 0px));
+  padding-top: calc(var(--opal-main-padding) + var(--opal-toolbar-height, 0px));
+  scroll-padding-top: calc(10px + var(--opal-toolbar-height, 0px));
+}
+
+.reignix-desktop.garden-scene :is(.shell, #assistant-rail, #modal) .primary,
+.reignix-desktop :is(.mg-settings .mg-primary, .mg-dialog .mg-primary),
+html[data-ui-theme='garden'] .reignix-desktop .update-actions .primary:not(:disabled),
+.reignix-desktop .assistant-tabs button[aria-selected='true'] {
+  color: var(--desktop-ink);
+  background: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.reignix-desktop.garden-scene :is(.shell, #assistant-rail, #modal) .primary:hover:not(:disabled),
+.reignix-desktop
+  :is(.mg-settings .mg-primary, .update-actions .primary, .mg-dialog .mg-primary):hover:not(
+    :disabled
+  ) {
+  color: var(--desktop-ink);
+  background: #304c80;
+}
+
+.reignix-desktop #assistant-rail {
+  background: var(--desktop-title) !important;
+  box-shadow: -8px 0 28px #34446422;
+}
+
+.reignix-desktop #assistant-rail :is(.companion-stage, .companion-stage-actions button) {
+  background: var(--panel2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.reignix-desktop #assistant-rail .assistant-session-bar select,
+.reignix-desktop #assistant-rail .assistant-permission-pill,
+.reignix-desktop #assistant-rail #companion-voice-call {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.reignix-desktop #assistant-rail .assistant-permission-pill[data-mode='full'] {
+  color: #754921;
+  background: #f7eadc;
+  border-color: #a97c54;
+}
+
+.reignix-desktop #assistant-rail #companion-voice-call .voice-call-icon {
+  stroke: currentColor;
+}
+
+.reignix-desktop
+  :is(
+    .provider-form .provider-step,
+    .provider-form .provider-vendor-help,
+    .provider-form .provider-draft-status,
+    .hint,
+    .console-status:not(.is-online, .is-disabled)
+  ) {
+  background: var(--panel2);
+  border-color: var(--border);
+}
+
+.reignix-desktop :is(.status-error, .modal-error, .mg-error, .vf-error, .voice-error) {
+  color: var(--danger) !important;
+}
+
+.reignix-desktop :is(.save-status, .ct-task-status) {
+  color: var(--good) !important;
+}
+
+.reignix-desktop :is(.save-status.dirty, .cf-warnings) {
+  color: #7f561d !important;
+}
+
+.reignix-desktop .update-mark {
+  color: var(--accent);
+}
+
+.reignix-desktop .console-status.is-online {
+  color: var(--good);
+  background: #e4f0e8;
+}
+
+.reignix-desktop .console-status.is-disabled {
+  color: var(--danger);
+  background: #f5e7eb;
+}
+
+.reignix-desktop .console-section-head :is(h2, h3),
+.reignix-desktop .console-summary strong {
+  color: var(--text);
+}
+
+.reignix-desktop.assistant-unavailable :is(#assistant-toggle, #assistant-rail, #assistant-restore) {
+  display: none;
+}
+
+.reignix-desktop.garden-scene.assistant-unavailable .shell {
+  right: 0;
+}
+
+/* 阅读区的纸面和标注有独立的色值。 */
+.reignix-desktop :is(.sj-reading-paper, .sj-article-preview__paper) {
+  color-scheme: light;
+  --muted: #535c67;
+  --text: #25272b;
+  --panel2: #f2f4f6;
+}
+
+.reignix-desktop.garden-focus .desktop-titlebar-content {
+  visibility: hidden;
+}
+
+.reignix-desktop.garden-focus #garden-focus-exit {
+  top: calc(var(--desktop-title-height) + 12px);
+}
+
+.opal-glint {
+  position: relative;
+  isolation: isolate;
+}
+
+.opal-glint:not(.home-composer)::before,
+.home-composer.opal-glint::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 85px 1.6px at var(--opal-light-x, 50%) 0, #fff, #fff0),
+    radial-gradient(
+      ellipse 122px 52px at var(--opal-light-x, 50%) var(--opal-light-y, 0),
+      #fff,
+      #fff0
+    );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 190ms var(--opal-ease);
+  content: '';
+}
+
+.opal-glint[data-lit]:not(.home-composer)::before,
+.home-composer.opal-glint[data-lit]::after {
+  opacity: 0.78;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .reignix-desktop.garden-scene .sidebar {
+    background: rgb(229 233 241 / var(--opal-solid-alpha, 0.78));
+    backdrop-filter: var(--opal-no-blur, blur(17px) saturate(112%));
+  }
+
+  .reignix-desktop.garden-scene .shell > .topbar {
+    background: rgb(245 247 251 / var(--opal-solid-alpha, 0.69));
+    backdrop-filter: var(--opal-no-blur, blur(14px) saturate(115%));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .reignix-desktop {
+    --opal-solid-alpha: 1;
+    --opal-no-blur: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce),
+  (prefers-reduced-transparency: reduce),
+  (forced-colors: active) {
+  .opal-glint::before,
+  .home-composer.opal-glint::after {
+    opacity: 0 !important;
+    transition: none;
+  }
+}
+
+@media (max-width: 1250px) {
+  body.reignix-desktop.garden-scene {
+    --garden-sidebar: 168px;
+    --garden-assistant-default: 380px;
+    --opal-main-padding: 20px;
+  }
+}
+
+@media (max-width: 800px) {
+  .reignix-desktop {
+    --opal-main-padding: 14px;
+  }
+}

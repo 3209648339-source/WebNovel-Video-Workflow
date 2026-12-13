@@ -1,0 +1,94 @@
+{
+  "name": "moli-desktop",
+  "version": "2.6.2",
+  "tutorialDocumentUrl": "",
+  "releaseChannel": "source",
+  "private": true,
+  "description": "墨鲤 · 故事与影像创作工作站",
+  "author": "墨鲤 contributors",
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "node scripts/development.cjs start",
+    "serve": "node scripts/development.cjs serve",
+    "test": "node scripts/development.cjs test",
+    "build:dir": "node scripts/development.cjs build:dir",
+    "build": "node scripts/development.cjs build",
+    "deps:install": "node scripts/development.cjs deps",
+    "postinstall": "node scripts/development.cjs postinstall",
+    "check:structure": "node scripts/check-structure.cjs",
+    "format": "prettier --write \"app/**/*.cjs\" \"app/ui/*.{js,css,html}\" \"services/**/*.{cjs,js,css,html}\" \"scripts/**/*.cjs\" \"build/*.cjs\" \"tests/**/*.cjs\"",
+    "format:check": "prettier --check \"app/**/*.cjs\" \"app/ui/*.{js,css,html}\" \"services/**/*.{cjs,js,css,html}\" \"scripts/**/*.cjs\" \"build/*.cjs\" \"tests/**/*.cjs\""
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "@electron/fuses": "1.8.0",
+    "electron": "44.10.2",
+    "electron-builder": "26.18.0",
+    "prettier": "3.6.2",
+    "resedit": "1.7.2"
+  },
+  "overrides": {
+    "minimatch@>=7 <11.0.1": "11.0.1"
+  },
+  "build": {
+    "electronDist": "node_modules/electron/dist",
+    "appId": "org.example.moli.desktop",
+    "productName": "墨鲤",
+    "files": [
+      "app/**/*",
+      "package.json",
+      "!app/ui/assets/admin-contact.png",
+      "!app/core/home-announcements.json",
+      "!app/core/writing-guides",
+      "!app/core/writing-guides/**/*",
+      "!app/core/writing-skills",
+      "!app/core/writing-skills/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor",
+        "to": "vendor",
+        "filter": [
+          "**/*",
+          "!README.md"
+        ]
+      }
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/@gorules/zen-engine-*/**/*.node"
+    ],
+    "afterAllArtifactBuild": "build/verify-hardening.cjs",
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "enableCookieEncryption": true,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "app/ui/assets/icon.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "include": "build/installer.nsh",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "墨鲤",
+      "uninstallDisplayName": "墨鲤",
+      "artifactName": "REIGNIX-${version}-Setup.${ext}"
+    }
+  },
+  "dependencies": {
+    "@gorules/zen-engine": "2.1.11",
+    "sax": "1.6.1",
+    "unzipper": "0.12.5"
+  },
+  "updateVersion": "3.9.2"
+}

@@ -1,0 +1,134 @@
+.studio-onboarding {
+  margin: 22px 0 30px;
+  padding: 24px;
+}
+.studio-onboarding h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+.studio-onboarding .section-heading p {
+  margin: 0;
+}
+.onboarding-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 22px 0;
+  padding: 0;
+}
+.onboarding-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.onboarding-steps li > b {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft, #a78bb830);
+  color: var(--text, #eff0f8);
+  font-size: 14px;
+}
+.onboarding-steps strong,
+.onboarding-steps span {
+  display: block;
+  line-height: 1.6;
+}
+.onboarding-steps span {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted, #a9b1c5);
+}
+.home-model-readiness {
+  padding: 16px 18px;
+  margin: 16px 0 20px;
+  border: 1px solid var(--border, #333d55);
+  border-radius: 12px;
+  background: var(--panel-soft, #151c2b70);
+  line-height: 1.7;
+}
+.home-model-readiness p {
+  margin: 6px 0;
+  font-size: 13px;
+  color: var(--muted, #a9b1c5);
+}
+.home-model-readiness details {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.home-model-readiness ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+.home-model-readiness li {
+  margin: 10px 0;
+}
+.home-model-readiness li span {
+  display: block;
+  color: var(--muted, #a9b1c5);
+  overflow-wrap: anywhere;
+}
+.pending-writing-draft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 24px;
+  border-color: var(--accent, #ae85bf);
+}
+.pending-writing-draft h3 {
+  margin: 10px 0 8px;
+}
+.pending-writing-draft p {
+  margin: 0;
+  max-width: 720px;
+  line-height: 1.8;
+  color: var(--muted, #a9b1c5);
+}
+.pending-writing-draft .actions {
+  flex-shrink: 0;
+  max-width: 300px;
+  justify-content: flex-end;
+}
+.writing-results-section {
+  margin-bottom: 28px;
+}
+.writing-result-card {
+  margin-bottom: 14px;
+}
+.writing-result-card p {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.writing-result-card small {
+  color: var(--muted, #a9b1c5);
+}
+.writing-result-card .actions {
+  margin-top: 14px;
+}
+.internal-assistant-entry {
+  margin-bottom: 24px;
+}
+.internal-assistant-entry p {
+  max-width: 900px;
+  line-height: 1.9;
+  color: var(--muted, #a9b1c5);
+}
+@media (max-width: 1250px) {
+  .onboarding-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pending-writing-draft {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .pending-writing-draft .actions {
+    max-width: none;
+    justify-content: flex-start;
+  }
+}

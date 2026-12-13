@@ -1,0 +1,155 @@
+{
+  "character": "dafeiyu",
+  "name": "大肥鱼",
+  "version": 2,
+  "renderer": "live-puppet",
+  "fps": 12,
+  "frameCount": 48,
+  "baseSize": [384, 216],
+  "note": "REIGNIX 桌宠 2.1：基于原创高精立绘 companion-assets/dafeiyu-expressions.png 的 60fps 活体微表情、骨骼微动与 14 套动作道具特效集。",
+  "source": "app/ui/companion-assets/dafeiyu-expressions.png",
+  "actions": [
+    {
+      "id": "idle",
+      "name": "待机呼吸",
+      "category": "idle",
+      "loop": true,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "drag",
+      "name": "被拖拽悬空",
+      "category": "drag",
+      "loop": true,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "click/shy",
+      "name": "害羞惊讶",
+      "category": "click",
+      "loop": false,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "click/wave",
+      "name": "开心挥手",
+      "category": "click",
+      "loop": false,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "click/jump",
+      "name": "开心跳跃",
+      "category": "click",
+      "loop": false,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "move/crab",
+      "name": "螃蟹步",
+      "category": "move",
+      "loop": true,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "move/float",
+      "name": "漂浮踏步",
+      "category": "move",
+      "loop": true,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "move/run",
+      "name": "小跑",
+      "category": "move",
+      "loop": true,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "turn",
+      "name": "左右看",
+      "category": "random",
+      "loop": false,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "random/lion",
+      "name": "舞狮",
+      "category": "random",
+      "loop": false,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "random/rice",
+      "name": "吃白饭",
+      "category": "random",
+      "loop": false,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "random/typing",
+      "name": "敲电脑",
+      "category": "random",
+      "loop": false,
+      "loopStart": 0.5,
+      "loopEnd": 3.5,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "random/balloon",
+      "name": "吹气球",
+      "category": "random",
+      "loop": false,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    },
+    {
+      "id": "random/firework",
+      "name": "放烟花",
+      "category": "random",
+      "loop": false,
+      "scale": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "frameCount": 48
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+.membership-lock-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 24px;
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.membership-lock-banner[hidden] {
+  display: none;
+}
+.membership-lock-banner button {
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+.membership-action-locked {
+  opacity: 0.58;
+  cursor: not-allowed !important;
+}
+.membership-action-locked:is(button, a)::after {
+  content: ' 🔒';
+  font-size: 0.8em;
+}
+.membership-readonly textarea[readonly],
+.membership-readonly input[readonly] {
+  cursor: text;
+}
+.membership-readonly #canvas-container {
+  cursor: not-allowed;
+}
+#membership-lock-dialog {
+  width: min(470px, calc(100vw - 32px));
+  padding: 28px;
+  border: 1px solid var(--border, #45405a);
+  border-radius: 18px;
+  background: var(--panel, #1b2133);
+  color: var(--text, #f0edf4);
+}
+#membership-lock-dialog::backdrop {
+  background: #1d273361;
+}
+#membership-lock-dialog p {
+  line-height: 1.75;
+  color: var(--muted, #c0b8ca);
+}
+#membership-lock-dialog img {
+  display: block;
+  width: 190px;
+  height: auto;
+  margin: 18px auto;
+}
+#membership-lock-dialog button {
+  margin: 0;
+}
+#membership-lock-dialog .membership-actions {
+  gap: 10px;
+}
+.membership-lock-feedback {
+  color: #80542e !important;
+}
+@media (max-width: 850px) {
+  .membership-lock-banner {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .membership-lock-banner button {
+    white-space: normal;
+  }
+}
+
+#membership-account-dialog {
+  width: min(1000px, calc(100vw - 32px));
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid var(--border, #45405a);
+  border-radius: 16px;
+  background: var(--panel, #1b2133);
+  color: var(--text, #f0edf4);
+  padding: 18px;
+}
+#membership-account-dialog::backdrop {
+  background: #1d273361;
+}

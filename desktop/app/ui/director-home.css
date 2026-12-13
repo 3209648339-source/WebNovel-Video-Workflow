@@ -1,0 +1,260 @@
+/* Selected director's desk. All styling outside the homepage is confined to
+   the disclosure controls on the native assistant. */
+#assistant-rail[data-director-compact] .director-rail-settings {
+  margin-inline-start: auto;
+  min-height: 27px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.director-rail-settings::after {
+  content: '⌄';
+  margin-left: 5px;
+  display: inline-block;
+  transition: transform 150ms ease-out;
+}
+.director-rail-settings[aria-expanded=true]::after { transform: rotate(180deg); }
+#assistant-rail[data-director-compact=true] > :is(.companion-stage, .assistant-tabs, #rail-team-controls, .assistant-session-bar, #assistant-settings, .assistant-selectors),
+#assistant-rail[data-director-compact=true] > .assistant-reasoning > small {
+  display: none !important;
+}
+#assistant-rail[data-director-compact=true] .assistant-reasoning {
+  padding-block: 6px;
+  flex: 0 0 auto;
+}
+#assistant-rail[data-director-compact] .assistant-head > div:first-child { min-width: 0; }
+
+body.director-home #main > .studio-home {
+  width: 100%;
+  max-width: 1460px;
+  margin-inline: auto;
+  text-align: left;
+  --director-ink: #213b32;
+  --director-leaf: #215b49;
+}
+.reignix-desktop.director-home.garden-scene:not(.garden-focus) #main {
+  background: radial-gradient(ellipse at 5% 10%, #b6d4c080, transparent 62%),
+              radial-gradient(ellipse at 95% 70%, #e5c8ab63, transparent 55%), #e9eee8;
+}
+.director-home #main .home-creation-hero { padding: 0; }
+.director-masthead {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(155px, 22dvh, 246px);
+  padding: clamp(16px, 2.4dvh, 32px) clamp(18px, 3.4cqi, 48px);
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+  border-bottom: 3px solid #d97740;
+  background: linear-gradient(115deg,#18362f,#2c5846 64%,#ad754b);
+  color: #fffaf0;
+  box-shadow: 0 9px 31px -22px #233c30a8;
+}
+.director-masthead::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 53%;
+  background: url('assets/director-cover.webp') center 47% / cover no-repeat;
+  clip-path: polygon(8% 0,100% 0,100% 100%,0 100%);
+}
+.director-mast-copy {
+  position: relative;
+  width: 54%;
+  min-width: 0;
+}
+.director-mast-copy time {
+  color: #ffd0a6;
+  font-weight: 650;
+  font-size: clamp(12px,1.5cqi,16px);
+}
+.director-home .home-creation-hero .director-mast-copy h1 {
+  margin: 12px 0 5px;
+  font-family: "Microsoft YaHei UI",sans-serif;
+  font-size: clamp(26px,4.3cqi,56px);
+  line-height: 1.22;
+  font-weight: 730;
+  letter-spacing: -.025em;
+  color: #fffbec;
+  text-wrap: balance;
+}
+.director-home .director-mast-copy .home-creation-intro {
+  margin: 0 0 16px;
+  font-size: clamp(13px,1.65cqi,18px);
+  color: #e1eddf;
+}
+.director-home #main button.director-begin {
+  min-height: 26px;
+  padding: 3px 0;
+  background: transparent;
+  color: #fff6db;
+  border: 0;
+  border-bottom: 1px solid #b7cbb6;
+  border-radius: 0;
+  font-weight: 600;
+}
+.director-home #main button.director-begin:hover { color: #ffd0a6; border-color: currentColor; }
+
+.director-conversation {
+  display: flex;
+  position: relative;
+  min-height: 0;
+  flex-direction: column;
+  padding: clamp(12px,1.65cqi,24px);
+  color: var(--director-ink);
+  border: 1px solid #bdcdbeb3;
+  border-top: 0;
+  border-radius: 0 0 15px 15px;
+  background: linear-gradient(135deg,#fffff7ed,#f5f9f1d9);
+  box-shadow: inset 0 1px #fffdf5, 0 16px 34px -22px #475d46a1;
+}
+.director-chat-head {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  flex: none;
+}
+.director-home #main .director-chat-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--director-ink);
+  font: 680 clamp(17px,2cqi,24px)/1.5 "Microsoft YaHei UI",sans-serif;
+}
+.director-chat-title img { width: 31px; height: 35px; object-fit: contain; }
+.director-chat-head > .home-team-options {
+  justify-self: end;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  color: #435f50;
+}
+.director-chat-head > .home-team-options[open] {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  margin-block: 5px 8px;
+}
+.director-conversation .home-team-options summary { margin-left: auto; }
+
+
+.director-home.reignix-desktop #main .studio-home .home-composer {
+  margin-top: 12px;
+  padding: 7px 10px 9px;
+  border-radius: 10px;
+  background: #ffffffa6;
+  border: 1px solid #bacabd;
+  box-shadow: inset 0 1px #fff;
+  color: var(--director-ink);
+}
+.director-home.reignix-desktop #main .home-composer::before { background: transparent; }
+.director-home.reignix-desktop #main .home-composer:focus-within {
+  transform: none;
+  border-color: #648978;
+  box-shadow: 0 0 0 2px #20614a18;
+}
+.director-conversation #home-creation-prompt {
+  width: 100%; min-height: clamp(76px,11vh,137px); margin: 0;
+  background: transparent;
+  font: 400 clamp(15px,1.6cqi,21px)/1.6 "Microsoft YaHei UI",sans-serif;
+  color: #213b32;
+}
+.director-conversation #home-creation-prompt::placeholder { color: #637668; }
+.director-conversation .home-composer-tools { gap: 4px 8px; }
+.director-home #main .home-composer-tools button {
+  min-width: 44px; min-height: 44px; padding-inline: 9px; color: #335241; border-radius: 7px;
+}
+.director-home #main .home-composer-tools .home-composer-send { min-width: 64px; font-weight: 700; }
+.director-home #main .home-composer-tools .home-composer-send:not(:disabled) {
+  color: white; background: var(--director-leaf); border-color: #28523e;
+}
+.home-composer-submit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+  min-width: 0;
+}
+.home-composer-submit .home-composer-send { margin-inline-start: 0; }
+.director-conversation .director-home-level {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 32px; margin: 0; color: #49614e; font-size: 12px;
+}
+.director-conversation .director-home-level select {
+  min-width: 0; width: auto; height: 30px; padding: 2px 4px;
+  border: 1px solid #bbcdc0; border-radius: 7px;
+  background: #f4f8f1; color: #254b37;
+}
+
+/* The app shell resolves #main as a flex scrollport. Use its content
+   box so native notices and toolbar wrapping also reduce the chat budget. */
+.director-home #main > .studio-home { height: 100%; }
+.director-home #main .home-creation-hero {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr);
+}
+.director-conversation .home-composer {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.director-conversation #home-creation-prompt {
+  flex: 1 1 auto;
+  min-height: 78px;
+  resize: none;
+}
+.director-conversation .home-composer-tools,
+.director-conversation [data-team-files] { flex: none; }
+.director-home #main .director-conversation .home-team-options[open] {
+  max-height: min(200px,27dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.director-home #main .director-conversation #home-team-history:not([hidden]) {
+  flex: 1 1 0;
+  min-height: 42px;
+  max-height: none;
+  margin-block: 8px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.director-conversation:has(#home-team-history:not([hidden])) .home-composer {
+  flex: none;
+}
+.director-conversation:has(#home-team-history:not([hidden])) #home-creation-prompt {
+  flex: none; height: clamp(53px,8dvh,88px); min-height: 0;
+}
+.director-home #main .home-creation-hero:has(#home-team-history:not([hidden])) .director-masthead {
+  min-height: clamp(83px,12dvh,125px);
+  padding-block: 12px;
+}
+.director-home #main .home-creation-hero:has(#home-team-history:not([hidden])) .director-mast-copy h1 {
+  margin: 3px 0; font-size: clamp(24px,3.2cqi,38px);
+}
+.director-home #main .home-creation-hero:has(#home-team-history:not([hidden])) .director-mast-copy :is(.home-creation-intro,.director-begin) {
+  display: none;
+}
+@container (max-width: 560px) {
+  .director-masthead { min-height: 162px; padding: 17px; }
+  .director-masthead::after { left: 60%; }
+  .director-mast-copy { width: 63%; }
+  .director-conversation { padding: 10px; }
+  .director-conversation .home-composer-tools { gap: 3px; }
+  .director-home #main .home-composer-tools button { padding-inline: 4px; font-size: 12px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .director-mast-copy { animation: director-unfold 230ms ease-out; }
+  .director-conversation .home-team-options[open] > :not(summary) { animation: director-unfold 160ms ease-out; }
+  #assistant-rail[data-director-compact=false] > :is(.assistant-tabs,#rail-team-controls) { animation: director-unfold 150ms ease-out; }
+}
+@keyframes director-unfold { from { transform: translateY(3px); opacity: .72; } }
+@media (prefers-reduced-motion:reduce) {
+  .director-rail-settings::after { transition: none; }
+}

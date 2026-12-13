@@ -1,0 +1,116 @@
+/* A light over the existing porcelain workspace. Layout, icons, labels, status
+   colors, and every native button continue to come from the application. */
+@media (forced-colors: none) {
+  body:where(.reignix-desktop)[data-rx-department] {
+    --rx-ink: #275b88;
+    --rx-light: #8bbde3;
+    --rx-reflect: #bfd7ed;
+  }
+  body[data-rx-department="research"] { --rx-ink: #236876; --rx-light: #89c9d2; --rx-reflect: #bcdbef; }
+  body[data-rx-department="writing"] { --rx-ink: #685879; --rx-light: #c4b5d6; --rx-reflect: #d9cfe4; }
+  body[data-rx-department="library"] { --rx-ink: #88543b; --rx-light: #dbba9b; --rx-reflect: #d3dfd5; }
+  body[data-rx-department="script"] { --rx-ink: #80546e; --rx-light: #d6acc3; --rx-reflect: #c6c3dc; }
+  body[data-rx-department="production"] { --rx-ink: #60588d; --rx-light: #b5b0de; --rx-reflect: #b0d0e5; }
+  body[data-rx-department="editing"] { --rx-ink: #316b69; --rx-light: #94cabb; --rx-reflect: #a4c7dc; }
+  body[data-rx-department="collection"] { --rx-ink: #38647a; --rx-light: #aac7d1; --rx-reflect: #e2d2b4; }
+  body.reignix-desktop[data-rx-department]:not(.garden-focus) {
+    --rx-tint: color-mix(in srgb, var(--rx-light) 35%, #f1f7ff);
+    --rx-rim: color-mix(in srgb, var(--rx-ink) 48%, #e8f3fd);
+    --rx-panel: color-mix(in srgb, #fbfdff 83%, transparent);
+    --porcelain-focus: var(--rx-ink);
+    --porcelain-active-marker: inset 3px 0 0 var(--rx-ink), inset 0 1px 0 #ffffffbd;
+    --accent-soft: var(--rx-tint);
+    --accent-border: var(--rx-rim);
+    --porcelain-canvas:
+      radial-gradient(ellipse at 96% -2%, color-mix(in srgb, var(--rx-light) 73%, transparent), transparent 51%),
+      radial-gradient(ellipse at 9% 99%, color-mix(in srgb, var(--rx-reflect) 68%, transparent), transparent 60%),
+      linear-gradient(114deg, #f6f9fe, #e9f1f9 65%, #e2ecf6);
+    --porcelain-rail:
+      linear-gradient(155deg, #f1f8ffed 0%, #e5effcd4 50%, color-mix(in srgb, var(--rx-reflect) 60%, #edf5ff));
+    --porcelain-lift: inset 0 1px 0 #ffffffde, 0 8px 21px -16px #264b735e;
+    --porcelain-soft-shadow: 0 17px 34px -24px #36577966;
+  }
+  .reignix-desktop[data-rx-department][data-desktop-theme].garden-scene:not(.garden-focus) .sidebar {
+    background: var(--porcelain-rail);
+    border-color: #acbfd6;
+  }
+  .reignix-desktop[data-rx-department][data-desktop-theme].garden-scene:not(.garden-focus) .shell > .topbar {
+    background: linear-gradient(102deg, #fafdfff0, #ecf5fedb 70%, color-mix(in srgb, var(--rx-tint) 88%, transparent));
+    border-color: #b5c8db;
+    box-shadow: inset 0 1px #ffffffed, 0 4px 10px -8px #284d7499;
+  }
+  .reignix-desktop[data-rx-department]:not(.garden-focus) :is(#nav, .sidebar-account) button[data-route].active {
+    color: var(--rx-ink);
+    background: linear-gradient(102deg, var(--rx-tint), #f5fafe);
+    border-color: var(--rx-rim);
+    box-shadow: var(--porcelain-active-marker);
+  }
+  .reignix-desktop[data-rx-department]:not(.garden-focus) #main
+    :is(.panel, .feature, .lib-column, .lfw-card, .lfw-metric, .lfw-detail, .lfw-master, .video-edit-tool, .batch-preview) {
+    background-color: var(--rx-panel);
+    border-color: color-mix(in srgb, var(--rx-rim) 53%, #e8eff9);
+    box-shadow: var(--porcelain-lift);
+  }
+  .reignix-desktop[data-rx-department]:not(.garden-focus) #main
+    :is(.document-editor, .lfw-chapter-body, .lib-reader, textarea) {
+    background-color: #fbfdff;
+  }
+  .reignix-desktop[data-rx-department]:not(.garden-focus)
+    :is(#workspace-tabs, #main, .top-actions) :is(.active, .is-active, [aria-selected="true"], [aria-pressed="true"]):is(button, .id-scene):not(.primary, .is-done) {
+    color: var(--rx-ink);
+    background: var(--rx-tint);
+    border-color: var(--rx-rim);
+    box-shadow: var(--porcelain-active-marker);
+  }
+  .reignix-desktop[data-rx-department]:not(.garden-focus) #main
+    :is(.lfw-stage.is-current, button[aria-current="step"]):not(.is-done) {
+    background: var(--rx-tint);
+    border-color: var(--rx-rim);
+    box-shadow: inset 0 -3px var(--rx-ink);
+  }
+  .reignix-desktop[data-rx-department]:not(.garden-focus) #main
+    :is(.lfw-stage.is-done, .lib-badge.is-stable) {
+    color: #205b46; background-color: #def0e8; border-color: #87af9d;
+  }
+  .reignix-desktop[data-rx-department]:not(.garden-focus)
+    :is(#main, .topbar, #workspace-tabs, #modal, #assistant-rail)
+    :is(button, summary, a, textarea, input, select):focus-visible {
+    outline: 2px solid var(--moli-edge-focus, var(--rx-ink)); outline-offset: 2px;
+  }
+  .reignix-desktop[data-rx-department]:not(.garden-focus)
+    :is(#main, #modal, #assistant-rail) :is(input, textarea, select):focus-visible:not([type="range"]) {
+    border-color: var(--rx-ink);
+  }
+  .reignix-desktop[data-rx-department]:not(.garden-focus) :is(#main, #nav, #modal) details[open] > summary {
+    color: var(--rx-ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .reignix-desktop[data-rx-department]:not(.garden-focus)
+      :is(#main, #modal, #workspace-tabs) :is(button, summary):hover:not(:disabled, .primary, .danger, .wr-danger, .is-active, [aria-pressed="true"], [aria-selected="true"]) {
+      border-color: var(--moli-edge-line, var(--rx-rim));
+      box-shadow: var(--moli-edge-shadow, inset 0 1px #ffffffb3);
+    }
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    @media (prefers-reduced-transparency: no-preference) {
+      .reignix-desktop[data-rx-department][data-desktop-theme].garden-scene:not(.garden-focus) .shell > .topbar {
+        backdrop-filter: blur(12px) saturate(110%);
+      }
+      .reignix-desktop[data-rx-department] dialog::backdrop { backdrop-filter: blur(2px); }
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    body.reignix-desktop[data-rx-department]:not(.garden-focus) { --rx-panel: #f9fcff; }
+    .reignix-desktop[data-rx-department][data-desktop-theme].garden-scene:not(.garden-focus) :is(.sidebar, .shell > .topbar) {
+      background: #eff6fc;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .reignix-desktop[data-rx-department] :is(#main, .sidebar, .topbar, #workspace-tabs, #modal)
+    :is(button, summary, select, input, textarea) {
+    transition-property: background-color, color, border-color, box-shadow, scale;
+    transition-duration: 140ms;
+    transition-timing-function: cubic-bezier(.2,.78,.28,1);
+  }
+}

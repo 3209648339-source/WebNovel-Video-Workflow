@@ -1,0 +1,150 @@
+.sidebar-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sidebar-bottom .version {
+  float: none;
+  white-space: nowrap;
+}
+#check-updates {
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+#check-updates:hover {
+  color: var(--accent);
+}
+#check-updates.has-update {
+  color: var(--accent);
+}
+#check-updates.has-update .online-dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px #f29ab580;
+}
+.update-dialog {
+  width: min(520px, calc(100vw - 40px));
+  max-height: calc(100vh - 60px);
+  overflow: auto;
+  border: 1px solid #65577c;
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 28px;
+  box-shadow: 0 24px 100px #0009;
+}
+.update-dialog::backdrop {
+  background: #1d273361;
+}
+.update-dialog h2 {
+  margin: 12px 0 6px;
+}
+.update-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  border-radius: 12px;
+  font-size: 25px;
+}
+.update-version {
+  font-size: 13px;
+  color: var(--accent);
+}
+.update-message {
+  margin: 16px 0 12px;
+}
+.update-notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  max-height: 220px;
+  overflow: auto;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.update-progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+.update-help {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 18px 0;
+}
+.update-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.update-actions button {
+  min-width: 100px;
+}
+.update-dialog .update-schedule {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid #799d8c;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: inherit;
+  line-height: 1.6;
+}
+.update-dialog .update-schedule[hidden] {
+  display: none;
+}
+.update-dialog .update-actions {
+  flex-wrap: wrap;
+}
+.update-dialog .update-actions button {
+  min-height: 42px;
+}
+.update-dialog .update-message {
+  overflow-wrap: anywhere;
+}
+.update-dialog:focus {
+  outline: none;
+}
+@media (max-width: 480px) {
+  .update-dialog {
+    padding: 20px;
+  }
+  .update-dialog .update-actions button {
+    flex: 1;
+  }
+}
+.update-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.update-dialog .update-mark,
+.update-dialog h2,
+.update-dialog .update-actions {
+  flex-shrink: 0;
+}
+.update-dialog .update-content {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.update-dialog .update-actions {
+  margin-top: 16px;
+}
+.update-dialog .update-notes {
+  color: inherit;
+}
+html[data-ui-theme='garden'] .update-dialog .update-notes {
+  color: #000;
+  font-family: var(--reignix-kaiti);
+  font-weight: 400;
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "shengjiang.market-profile.v1",
+  "id": "US",
+  "label": "美国",
+  "version": "us-research-20261101.1",
+  "bodyLanguage": "en",
+  "languageVariant": "en-US",
+  "countUnit": "words",
+  "displayCountUnit": "words",
+  "status": "research_candidate",
+  "productionAllowed": false,
+  "styleValidation": "not_trialed",
+  "nativeHumanReviewClaimed": false,
+  "defaultChapterRange": null,
+  "explicitLengthRequired": true,
+  "inheritsMarket": null,
+  "guideByKind": {},
+  "skillByKind": {},
+  "evidenceIds": [
+    "US-PURDUE-QUOTES",
+    "US-PURDUE-DIALOGUE",
+    "US-CENSUS-LANGUAGE",
+    "KDP-LANGUAGES",
+    "KDP-AI"
+  ],
+  "supportedResearchScope": [
+    "美式英语常见对白标点",
+    "按具体人物与地域建立语言背景",
+    "平台语言和AI内容申报基础规则"
+  ],
+  "candidateDirections": [
+    "Write original English prose for the explicitly chosen readership and genre. Choose viewpoint, tense, voice and register for this project; do not import a Chinese or Indonesian genre template.",
+    "Track the speaker, addressee, relationship and reason for each utterance. Conventional dialogue paragraphs follow changes of speaker, not a fixed sentence or character quota.",
+    "Research state, city, period, community, household and occupation when they affect action. Do not infer citizenship, language ability or beliefs from a name."
+  ],
+  "limits": [
+    "尚未完成美国目标平台榜单采样、连载生命周期深拆、真实读者反馈或原创试写。",
+    "英语作品不等同美国本土作品，平台支持语言不代表可自动投稿或必定过审。",
+    "不将一般标点指导称为全国读者偏好或成熟本土风格。"
+  ],
+  "promotionRequirements": [
+    "目标平台与题材语料实际阅读",
+    "文化与人物语域专项核验",
+    "独立原创试写与问题修复",
+    "用户审阅、运行验收及显式启用决定"
+  ]
+}

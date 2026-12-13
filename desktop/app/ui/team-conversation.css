@@ -1,0 +1,105 @@
+[data-team-controls] {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+[data-team-controls] label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+}
+[data-team-controls] select {
+  max-width: 200px;
+  min-width: 74px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+#rail-team-controls {
+  padding: 4px 8px;
+  justify-content: start;
+}
+#rail-team-controls label {
+  flex: 1;
+  min-width: 64px;
+}
+#rail-team-controls select {
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+}
+.team-round {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+}
+.team-round summary {
+  cursor: pointer;
+  padding: 5px 6px;
+  text-wrap: nowrap;
+}
+.team-round > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 5px 6px;
+}
+.team-round p {
+  width: 100%;
+  margin: 0;
+}
+[data-team-controls] .team-round label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  min-width: 0;
+  color: var(--ink);
+}
+.team-round label input {
+  width: auto;
+  margin: 0;
+}
+#home-team-history {
+  width: 100%;
+  max-height: clamp(150px, 25vh, 350px);
+  overflow: auto;
+  text-align: left;
+  scrollbar-gutter: stable;
+}
+#home-team-history .assistant-message {
+  margin: 5px auto;
+  max-width: 100%;
+  width: 100%;
+}
+#home-team-history .assistant-message > div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.team-file {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 2px;
+  align-items: center;
+  margin: 2px;
+}
+.team-file button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#home-team-status {
+  font-size: 13px;
+  color: var(--muted);
+}
+#home-team-status:empty {
+  display: none;
+}

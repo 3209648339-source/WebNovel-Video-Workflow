@@ -1,0 +1,6 @@
+.director-home
+  .top-actions
+  :is([data-route='exports'], #import-project, #new-project),
+.director-home #assistant-restore {
+  display: none;
+}

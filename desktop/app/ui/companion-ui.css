@@ -1,0 +1,610 @@
+.companion-stage {
+  position: relative;
+  flex: 0 0 140px;
+  min-height: 140px;
+  margin: 0 14px 10px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 229, 255, 0.34);
+  border-radius: 20px;
+  background: rgba(14, 24, 48, 0.88);
+  isolation: isolate;
+}
+.companion-stage[hidden] {
+  display: none;
+}
+.companion-stage canvas {
+  position: absolute;
+  right: -4px;
+  top: 0;
+  width: 43%;
+  height: 100%;
+}
+.companion-stage-copy {
+  position: relative;
+  width: 65%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 17px 14px;
+  z-index: 1;
+  pointer-events: none;
+}
+.companion-eyebrow {
+  font:
+    600 12px/1.3 'KaiTi',
+    '楷体',
+    'STKaiti',
+    '华文楷体',
+    'Microsoft YaHei UI',
+    serif;
+  letter-spacing: 0.8px;
+  color: #a5f3fc;
+}
+.companion-stage-copy strong {
+  max-width: 190px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #f4fbff;
+}
+.companion-stage-copy > span[role='status'] {
+  font-size: 12.5px;
+  color: #c2daf6;
+  line-height: 1.5;
+}
+.companion-stage-actions {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+.companion-stage-actions button {
+  padding: 5px 8px !important;
+  border-radius: 9px !important;
+  font-size: 13.5px !important;
+  min-height: 27px;
+  background: rgba(20, 35, 68, 0.92) !important;
+  border-color: rgba(132, 174, 232, 0.34) !important;
+  color: #f3f9ff !important;
+}
+.companion-feedback {
+  position: absolute;
+  inset: auto 8px 3px;
+  font-size: 11px;
+  color: #fde68a;
+  z-index: 2;
+  pointer-events: none;
+}
+.companion-feedback:empty {
+  display: none;
+}
+.companion-stage[data-phase='error'] {
+  border-color: rgba(251, 113, 133, 0.58);
+}
+.companion-stage[data-phase='working'] {
+  border-color: rgba(0, 229, 255, 0.6);
+}
+body.desktop-companion {
+  color-scheme: dark;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  background: transparent !important;
+  color: #f4fbff;
+  font-family: 'KaiTi', '楷体', 'STKaiti', '华文楷体', 'Microsoft YaHei UI', serif;
+  font-size: 13px;
+  user-select: none;
+  box-sizing: border-box;
+}
+.desktop-companion * {
+  box-sizing: border-box;
+}
+.desktop-companion #pet-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.desktop-companion .brand-wordmark {
+  color: #a5f3fc !important;
+  font-family: 'Segoe UI', Arial, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em;
+}
+.pet-bubble {
+  position: absolute;
+  z-index: 5;
+  left: 8px;
+  right: 8px;
+  top: auto;
+  bottom: calc(var(--pet-frame-h, 190px) + 12px);
+  padding: 8px 10px 9px;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  background: linear-gradient(155deg, rgba(13, 24, 49, 0.96), rgba(7, 13, 29, 0.96));
+  box-shadow:
+    0 12px 30px rgba(2, 6, 18, 0.72),
+    0 0 18px rgba(0, 229, 255, 0.2),
+    inset 0 1px 0 rgba(186, 238, 255, 0.2);
+  transition:
+    bottom 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.18s ease,
+    border-radius 0.18s ease;
+}
+.pet-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%) rotate(45deg);
+  background: rgba(8, 16, 34, 0.96);
+  border-right: 1px solid rgba(0, 229, 255, 0.5);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.5);
+  pointer-events: none;
+}
+.pet-bubble-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pet-collapse-btn {
+  width: 24px;
+  height: 22px;
+  padding: 0 !important;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 229, 255, 0.38);
+  background: rgba(20, 38, 74, 0.92);
+  color: #a5f3fc !important;
+  font-family: 'Segoe UI', Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(3, 7, 18, 0.8);
+  transition:
+    transform 0.12s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.pet-collapse-btn:hover {
+  border-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.22);
+  color: #ffffff !important;
+  box-shadow:
+    0 2px 0 rgba(3, 7, 18, 0.8),
+    0 0 10px rgba(0, 229, 255, 0.35);
+}
+.pet-collapse-btn:active {
+  transform: translateY(1.5px);
+}
+.pet-bubble-body[hidden] {
+  display: none !important;
+}
+body.pet-bubble-collapsed .pet-bubble {
+  top: auto;
+  bottom: calc(var(--pet-frame-h, 190px) + 12px);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  padding: 6px 10px 6px 13px;
+  border-radius: 99px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body.pet-bubble-collapsed .pet-bubble:hover {
+  border-color: #00e5ff;
+  box-shadow:
+    0 8px 24px rgba(2, 6, 18, 0.72),
+    0 0 16px rgba(0, 229, 255, 0.32);
+}
+.pet-bubble strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 1px;
+  line-height: 1.3;
+  color: #f6fbff !important;
+  text-shadow: 0 1px 8px rgba(0, 229, 255, 0.18);
+}
+.pet-bubble p {
+  font-size: 14.5px;
+  color: #cce4ff !important;
+  line-height: 1.34;
+  margin: 2px 0 6px;
+}
+.pet-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+.pet-actions button {
+  font-family: 'KaiTi', '楷体', 'STKaiti', '华文楷体', 'Microsoft YaHei UI', serif;
+  cursor: pointer;
+  font-size: 13.5px;
+  border: 1px solid rgba(132, 174, 232, 0.36);
+  background: linear-gradient(180deg, rgba(28, 48, 88, 0.96), rgba(15, 27, 54, 0.98));
+  color: #f2f8ff !important;
+  border-radius: 14px;
+  padding: 4px 6px;
+  white-space: nowrap;
+  box-shadow:
+    0 2px 0 rgba(3, 7, 18, 0.85),
+    inset 0 1px 0 rgba(186, 238, 255, 0.16);
+  transition:
+    transform 0.12s cubic-bezier(0.22, 1.25, 0.36, 1),
+    background 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.pet-actions button:hover {
+  border-color: rgba(0, 229, 255, 0.72);
+  color: #ffffff !important;
+  background: linear-gradient(180deg, rgba(34, 62, 114, 0.98), rgba(18, 34, 68, 0.98));
+  box-shadow:
+    0 2px 0 rgba(3, 7, 18, 0.85),
+    0 0 12px rgba(0, 229, 255, 0.28);
+}
+.pet-actions button:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 rgba(3, 7, 18, 0.9);
+}
+.pet-actions #pet-restore {
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  border-color: rgba(165, 243, 252, 0.8);
+  color: #041322 !important;
+  font-weight: 700 !important;
+  box-shadow:
+    0 2px 0 #0b4a6f,
+    0 0 14px rgba(0, 229, 255, 0.34);
+}
+.pet-actions #pet-restore:hover {
+  background: linear-gradient(135deg, #67e8f9, #38bdf8);
+  color: #030e1a !important;
+}
+.pet-actions button:focus-visible,
+.pet-collapse-btn:focus-visible,
+#pet-character:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 2px;
+}
+#pet-character {
+  position: absolute;
+  top: 146px;
+  width: 138px;
+  height: 142px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -6px;
+}
+body.dragging #pet-character {
+  cursor: grabbing;
+}
+#pet-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pet-hint {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  white-space: nowrap;
+  color: #e0f2fe !important;
+  background: rgba(9, 17, 36, 0.92);
+  border: 1px solid rgba(0, 229, 255, 0.42);
+  box-shadow: 0 4px 12px rgba(2, 6, 18, 0.58);
+  padding: 3px 12px;
+  border-radius: 99px;
+  pointer-events: none;
+}
+#pet-error {
+  position: absolute;
+  z-index: 9;
+  top: 50%;
+  left: 25px;
+  right: 25px;
+  line-height: 1.8;
+  color: #fda4af !important;
+  background: rgba(24, 14, 28, 0.96);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 113, 133, 0.56);
+}
+body[data-phase='error'] .pet-bubble {
+  border-color: rgba(251, 113, 133, 0.68);
+}
+@media (max-height: 900px) {
+  .companion-stage {
+    flex-basis: 114px;
+    min-height: 114px;
+  }
+  .companion-stage-copy {
+    gap: 4px;
+    padding: 10px 12px;
+  }
+  .companion-stage-copy strong {
+    font-size: 13px;
+  }
+}
+@media (forced-colors: active) {
+  .pet-bubble,
+  .pet-actions button,
+  .pet-collapse-btn,
+  .pet-hint,
+  .pet-actions-card,
+  .pet-actions-row,
+  .pet-actions-close,
+  #pet-chatter {
+    background: Canvas;
+    color: CanvasText !important;
+    border-color: ButtonBorder;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .companion-stage *,
+  .desktop-companion * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== v2：逐帧精灵 / 紧凑与面板形态 / 碎碎念 / 做个动作 ===== */
+
+#pet-sprite {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -4px;
+}
+#pet-sprite[hidden],
+#pet-character[hidden] {
+  display: none !important;
+}
+#pet-sprite:focus-visible {
+  outline: 2px solid #00e5ff;
+}
+body.dragging #pet-sprite {
+  cursor: grabbing;
+}
+
+/* 紧凑形态：只留角色与短暂台词气泡；面板形态保留 v1 气泡布局。 */
+body.pet-compact #pet-bubble,
+body.pet-compact .pet-hint {
+  display: none !important;
+}
+body.pet-compact #pet-character {
+  top: auto;
+  bottom: 2px;
+}
+body.pet-panel .pet-bubble {
+  display: block;
+}
+
+#pet-chatter {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: calc(var(--pet-frame-h, 190px) + 8px);
+  transform: translateX(-50%) translateY(6px) scale(0.94);
+  width: max-content;
+  max-width: calc(100% - 18px);
+  padding: 6px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 226, 255, 0.62);
+  background: linear-gradient(160deg, rgba(16, 30, 60, 0.97), rgba(8, 16, 35, 0.97));
+  box-shadow:
+    0 10px 26px rgba(2, 6, 18, 0.66),
+    0 0 18px rgba(0, 229, 255, 0.24),
+    inset 0 1px 0 rgba(205, 244, 255, 0.24);
+  color: #f2fbff !important;
+  font-size: 14.5px;
+  line-height: 1.36;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+#pet-chatter::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%) rotate(45deg);
+  background: rgba(9, 18, 38, 0.97);
+  border-right: 1px solid rgba(56, 226, 255, 0.62);
+  border-bottom: 1px solid rgba(56, 226, 255, 0.62);
+}
+body.pet-panel:not(.pet-bubble-collapsed) #pet-chatter {
+  bottom: calc(var(--pet-frame-h, 190px) + 162px);
+}
+body.pet-panel.pet-bubble-collapsed #pet-chatter {
+  bottom: calc(var(--pet-frame-h, 190px) + 58px);
+}
+#pet-chatter[hidden] {
+  display: none;
+}
+#pet-chatter.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* 做个动作 · 大肥鱼：居中的半透明深色玻璃卡片，4 组 13 行，行内可键盘操作。 */
+.pet-actions-card {
+  position: absolute;
+  z-index: 20;
+  inset: 6px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  background: linear-gradient(160deg, rgba(13, 24, 49, 0.97), rgba(7, 13, 29, 0.97));
+  box-shadow:
+    0 18px 48px rgba(2, 6, 18, 0.75),
+    0 0 24px rgba(0, 229, 255, 0.2),
+    inset 0 1px 0 rgba(186, 238, 255, 0.16);
+  overflow: hidden;
+}
+.pet-actions-card[hidden] {
+  display: none !important;
+}
+.pet-actions-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 7px;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.18);
+}
+.pet-actions-head h2 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+  color: #e8fbff !important;
+  text-shadow: 0 1px 8px rgba(0, 229, 255, 0.18);
+}
+.pet-actions-close {
+  width: 24px;
+  height: 22px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 !important;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 229, 255, 0.38);
+  background: rgba(20, 38, 74, 0.92);
+  color: #a5f3fc !important;
+  font-family: 'Segoe UI', Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(3, 7, 18, 0.8);
+}
+.pet-actions-close:hover {
+  border-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.22);
+  color: #ffffff !important;
+}
+.pet-actions-groups {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 8px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.4) transparent;
+}
+.pet-actions-groups::-webkit-scrollbar {
+  width: 6px;
+}
+.pet-actions-groups::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(0, 229, 255, 0.34);
+}
+.pet-actions-group + .pet-actions-group {
+  margin-top: 4px;
+}
+.pet-actions-group h3 {
+  margin: 6px 2px 3px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #8fd8e8 !important;
+  opacity: 0.92;
+}
+.pet-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  margin: 2px 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(132, 174, 232, 0.28);
+  background: linear-gradient(180deg, rgba(28, 48, 88, 0.72), rgba(15, 27, 54, 0.86));
+  color: #eef8ff !important;
+  font-family: 'KaiTi', '楷体', 'STKaiti', '华文楷体', 'Microsoft YaHei UI', serif;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.pet-actions-row:hover {
+  border-color: rgba(0, 229, 255, 0.72);
+  background: linear-gradient(180deg, rgba(34, 62, 114, 0.86), rgba(18, 34, 68, 0.94));
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
+}
+.pet-actions-row:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: -1px;
+  border-color: rgba(0, 229, 255, 0.72);
+}
+.pet-actions-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pet-actions-loop {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 99px;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  background: rgba(0, 229, 255, 0.1);
+  color: #a5f3fc !important;
+  font-family: 'Segoe UI', Arial, sans-serif !important;
+  font-size: 11px !important;
+  letter-spacing: 0.5px;
+}
+.pet-actions-hint {
+  flex: none;
+  margin: 0;
+  padding: 5px 10px 7px;
+  border-top: 1px solid rgba(0, 229, 255, 0.14);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #9db8d6 !important;
+  text-align: center;
+}
+/* 卡片打开时隐藏其它浮层，避免与 13 行清单抢空间。 */
+body.pet-actions-open #pet-bubble,
+body.pet-actions-open .pet-hint,
+body.pet-actions-open #pet-chatter {
+  display: none !important;
+}
+
+/* v2 逐帧形态不需要 v1 的固定提示条；提示改由右键菜单/设置承担。 */
+body.desktop-companion.pet-compact .pet-hint,
+body.desktop-companion.pet-panel .pet-hint {
+  display: none;
+}

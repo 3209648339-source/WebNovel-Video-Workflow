@@ -1,0 +1,346 @@
+.lf-start-dialog .wr-field {
+  margin-bottom: 12px;
+}
+.lf-start-dialog .wr-lead {
+  margin-bottom: 12px;
+}
+.lf-start-dialog.wr-start-page {
+  container: longform-start / inline-size;
+}
+.lf-start-dialog .wr-field-label {
+  font-size: var(--cp-size-meta, 14px);
+  line-height: 1.4;
+}
+.lf-start-dialog .wr-dialog-form .wr-hint {
+  font-size: var(--cp-size-meta, 13px);
+  line-height: 1.52;
+  margin-block: 5px 8px;
+}
+.lf-start-dialog .wr-dialog-form .wr-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 0;
+}
+.lf-start-dialog .wr-dialog-body {
+  padding: clamp(12px, 2cqi, 20px);
+}
+.lf-start-dialog.wr-start-page .wr-dialog-head,
+.lf-start-dialog.wr-start-page .wr-dialog-footer {
+  position: sticky;
+  z-index: 3;
+  background: var(--workbench-sticky-surface, var(--bg, #fff));
+  padding: 10px clamp(12px, 2cqi, 20px);
+}
+.lf-start-dialog.wr-start-page .wr-dialog-head {
+  top: 0;
+  flex-wrap: wrap;
+}
+.lf-start-dialog.wr-start-page .wr-dialog-footer {
+  bottom: 0;
+  box-shadow: 0 -5px 18px #0000000d;
+}
+.lf-start-dialog.wr-start-page :is(input, textarea, select, button) {
+  scroll-margin-block: 100px;
+}
+@container longform-start (max-width: 34rem) {
+  .lf-start-dialog .wr-dialog-form .wr-grid.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.lf-options {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.lf-options > summary {
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+.lf-models {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.lf-models > button {
+  margin: 6px 10px 6px 0;
+}
+.lf-phase-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+  padding: 0;
+}
+.lf-phase-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--muted);
+}
+.lf-phase-list li > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  background: var(--panel2);
+  border-radius: 50%;
+  font-size: 13px;
+}
+.lf-phase-list .lf-phase-current {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.lf-state-facts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lf-state-facts span {
+  padding: 6px 10px;
+  background: var(--panel2);
+  border-radius: 8px;
+}
+.lf-progress .wr-progress-state {
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .lf-phase-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .lf-phase-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lf-market-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-card-subtle, var(--panel2));
+  border-radius: 11px;
+  margin: 12px 0 16px;
+}
+.lf-market-choice .wr-field {
+  margin: 0;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.lf-market-choice .wr-field-label {
+  white-space: nowrap;
+  margin: 0;
+}
+.lf-market-choice select {
+  width: auto;
+  min-width: 190px;
+  height: 34px;
+  padding: 0 28px 0 10px;
+}
+.lf-market-choice > p {
+  margin: 0;
+  flex: 1 1 240px;
+  font-size: 12px;
+}
+.lf-market-choice[data-longform-market='ID'] {
+  border-color: rgba(16, 185, 129, 0.36);
+  background: rgba(16, 185, 129, 0.08);
+}
+.lf-library-tools {
+  margin: 12px 0 14px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card-subtle, var(--panel2));
+}
+.lf-library-tools h3 {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+}
+.lf-library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ============================================================================
+ * Longform Dual-Route (Classic / Adapt) + Spiritual Kernel + Sub-Editor Toggle
+ * ============================================================================ */
+.lf-track-box {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-card-subtle, var(--panel2));
+  margin-bottom: 4px;
+}
+.lf-track-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lf-track-head strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-primary, var(--text));
+}
+.lf-track-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.lf-track-card {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, var(--border));
+  background: var(--bg-paper, var(--panel));
+  color: var(--text-primary, var(--text));
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+}
+.lf-track-card:hover {
+  border-color: var(--accent);
+}
+.lf-track-card strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+.lf-track-card small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.lf-track-card.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.lf-track-card.is-active strong {
+  color: var(--accent);
+}
+.lf-kernel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+.lf-kernel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong, var(--border));
+  background: var(--bg-paper, var(--panel));
+  color: var(--text-secondary, var(--text));
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.lf-kernel-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.lf-kernel-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 750;
+}
+.lf-kernel-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+}
+body[data-mode='dark'] .lf-kernel-tag {
+  color: #34d399;
+}
+.lf-models-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lf-models-title {
+  display: grid;
+  gap: 3px;
+}
+.lf-models-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lf-sub-editor-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--bg-card-subtle, var(--panel2));
+  border: 1px solid var(--border);
+}
+.lf-sub-editor-label {
+  display: grid;
+  gap: 2px;
+}
+.lf-seg-toggle,
+.lf-sub-count-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-card-subtle, var(--panel2));
+  border: 1px solid var(--border);
+}
+.lf-seg-btn {
+  height: 29px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.lf-seg-btn:hover {
+  color: var(--text-primary, var(--text));
+}
+.lf-seg-btn.is-active {
+  background: var(--bg-paper, var(--panel));
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+body[data-mode='dark'] .lf-seg-btn.is-active {
+  background: rgba(56, 189, 248, 0.18);
+  color: #f8fafc;
+}

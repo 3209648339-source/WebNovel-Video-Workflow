@@ -1,0 +1,40 @@
+{
+  "schema": "shengjiang.market-profile.v1",
+  "id": "ID",
+  "label": "印尼",
+  "version": "id-20261101.2",
+  "bodyLanguage": "id",
+  "languageVariant": "id-ID",
+  "countUnit": "words",
+  "displayCountUnit": "kata",
+  "status": "author_approved_limited_trial",
+  "productionAllowed": true,
+  "styleValidation": "one_author_approved_three_chapter_rewrite",
+  "nativeHumanReviewClaimed": false,
+  "defaultChapterRange": [
+    1000,
+    1500
+  ],
+  "explicitLengthRequired": false,
+  "inheritsMarket": null,
+  "guideByKind": {
+    "short": "id-short-fiction",
+    "long": "id-long-fiction"
+  },
+  "skillByKind": {
+    "short": "id-fiction-craft",
+    "long": "id-longform-craft"
+  },
+  "evidenceIds": [
+    "ID-APPROVAL-20261031",
+    "ID-SOURCE-MANIFEST",
+    "ID-EYD"
+  ],
+  "notes": [
+    "语料覆盖50本的公开可读片段，并非50本全文。",
+    "三章试写的作者认可不代表母语人类审读或整部长篇效果验证。",
+    "按人物、受话人、场合、关系目的确定语域，Bu不能仅凭词面认定亲属。",
+    "kata按软件空白词组计量；用户须明确范围与短篇章数。",
+    "正文市场、人物国籍、故事地点与原作语言分别保存。"
+  ]
+}

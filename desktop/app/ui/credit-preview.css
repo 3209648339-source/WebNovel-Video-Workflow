@@ -1,0 +1,48 @@
+.credit-heading p { color: var(--muted, inherit); }
+.credit-redeem-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border: 1px dashed var(--border-strong, var(--border));
+  border-radius: 12px;
+  background: var(--bg-paper, Canvas);
+}
+.credit-redeem-bar[hidden] {
+  display: none;
+}
+.credit-redeem-label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.credit-redeem-input {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+.credit-redeem-input:focus-visible {
+  outline: 2px solid var(--moli-edge-focus, var(--accent));
+  outline-offset: -1px;
+}
+.credit-redeem-btn {
+  min-height: 38px;
+  padding: 7px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.credit-redeem-bar { flex-wrap:wrap; }
+.credit-redeem-input { min-width:0; }

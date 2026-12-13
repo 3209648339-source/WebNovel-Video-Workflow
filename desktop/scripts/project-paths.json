@@ -1,0 +1,21 @@
+{
+  "schema": "reignix.project-paths.v1",
+  "artifactSiblingSuffix": "-artifacts",
+  "releaseDirectory": "release",
+  "qaDirectory": "qa",
+  "tempDirectory": "temp",
+  "cacheDirectory": "cache",
+  "installWorkspaceRelative": "runtime",
+  "buildInputs": [
+    "build/installer.nsh",
+    "build/nsis-template-overlay.cjs",
+    "build/migrate-shortcuts.ps1",
+    "build/verify-hardening.cjs",
+    "build/electron-builder.cjs",
+    "build/private-craft-policy.json",
+    "build/release-content-policy.cjs",
+    "scripts/project-paths.cjs",
+    "scripts/project-paths.json",
+    "scripts/development.cjs"
+  ]
+}

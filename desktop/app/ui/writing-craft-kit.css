@@ -1,0 +1,331 @@
+/* REIGNIX · 原位写作增强工具包（墨鲤极光 Light / Dark 双态原生适配） */
+.rx-upgrade-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  border: 1px solid var(--border-strong, var(--border));
+  background: var(--bg-card-subtle, var(--panel2));
+  display: grid;
+  gap: 10px;
+}
+
+.rx-upgrade-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rx-upgrade-head strong {
+  color: var(--accent, #0284c7);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.rx-upgrade-actions,
+.rx-tchips,
+.rx-craft-bar,
+.rx-word-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.rx-word-presets {
+  margin-top: 8px;
+}
+
+/* 五档目标字数与规则胶囊：墨鲤晴空亮白 + 暗夜星海清晰高对比 */
+.rx-tchip {
+  height: 31px !important;
+  min-height: 31px !important;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.01em !important;
+  background: var(--bg-paper, var(--panel, #ffffff)) !important;
+  border: 1px solid var(--border-strong, #cbd5e1) !important;
+  color: var(--text-primary, var(--text, #0f172a)) !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.rx-tchip:hover {
+  border-color: var(--accent, #0284c7) !important;
+  color: var(--accent, #0284c7) !important;
+}
+
+.rx-tchip.is-on {
+  border-color: var(--accent, #0284c7) !important;
+  background: var(--accent-soft, rgba(2, 132, 199, 0.12)) !important;
+  color: var(--accent, #0284c7) !important;
+  font-weight: 750 !important;
+}
+
+body[data-mode='dark'] .rx-tchip {
+  background: rgba(18, 27, 46, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #e2e8f0 !important;
+}
+
+body[data-mode='dark'] .rx-tchip.is-on {
+  border-color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.18) !important;
+  color: #7dd3fc !important;
+}
+
+.rx-craft-bar {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg-card-subtle, var(--panel2));
+  justify-content: space-between;
+}
+
+.rx-craft-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.rx-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  border: 1px solid var(--border-strong, var(--border));
+  background: var(--bg-paper, var(--panel));
+  color: var(--text-secondary, var(--muted));
+}
+
+.rx-pill.is-ok {
+  color: #059669;
+  border-color: rgba(16, 185, 129, 0.36);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.rx-pill.is-warn {
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.42);
+  background: rgba(245, 158, 11, 0.14);
+  cursor: pointer;
+}
+
+body[data-mode='dark'] .rx-pill.is-ok {
+  color: #34d399;
+}
+
+body[data-mode='dark'] .rx-pill.is-warn {
+  color: #fbbf24;
+}
+
+.rx-lint-panel,
+.rx-memo-panel {
+  margin: 8px 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--accent-border, var(--border-strong));
+  background: var(--bg-card, var(--panel));
+  color: var(--text-primary, var(--text));
+  display: grid;
+  gap: 8px;
+}
+
+.rx-lint-panel[hidden],
+.rx-memo-panel[hidden] {
+  display: none !important;
+}
+
+.rx-memo-list {
+  display: grid;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.rx-memo-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bg-card-subtle, var(--panel2));
+  border: 1px solid var(--border);
+  color: var(--text-primary, var(--text));
+}
+
+.rx-memo-form {
+  display: flex;
+  gap: 6px;
+}
+
+.rx-memo-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.rx-sel-popover {
+  position: fixed;
+  z-index: 95;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-strong, #cbd5e1);
+  color: var(--text-primary, #0f172a);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+}
+
+body[data-mode='dark'] .rx-sel-popover {
+  background: rgba(15, 23, 42, 0.96);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 14px 34px rgba(2, 6, 18, 0.72);
+}
+
+.rx-sel-popover.is-open {
+  display: flex;
+}
+
+.rx-ast-craft-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+  margin: 3px 0 2px;
+  position: relative;
+}
+
+.rx-ast-craft-bar button {
+  padding: 2px 7px !important;
+  font-size: 12.5px !important;
+  line-height: 1.2 !important;
+  border-radius: 7px !important;
+}
+
+.rx-ast-craft-bar button.is-on {
+  border-color: var(--accent, #0284c7) !important;
+  background: var(--accent-soft, rgba(2, 132, 199, 0.12)) !important;
+  color: var(--accent, #0284c7) !important;
+}
+
+.rx-ast-pop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 60;
+  padding: 6px;
+  border-radius: 11px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-strong, #cbd5e1);
+  color: var(--text-primary, #0f172a);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+  display: grid;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+body[data-mode='dark'] .rx-ast-pop {
+  background: rgba(15, 27, 54, 0.98);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #f1f5f9;
+  box-shadow: 0 16px 36px rgba(2, 6, 18, 0.72);
+}
+
+.rx-ast-pop[hidden] {
+  display: none !important;
+}
+
+.rx-ast-pop button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-primary, var(--text)) !important;
+}
+
+.rx-ast-pop button:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+.rx-craft-dialog {
+  width: min(640px, 92vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 18px 22px;
+}
+
+.rx-craft-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rx-craft-dialog-head h3 {
+  margin: 0;
+}
+
+.rx-craft-dialog-body {
+  display: grid;
+  gap: 12px;
+}
+
+.rx-skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-card-subtle, var(--panel2));
+  border: 1px solid var(--border);
+  color: var(--text-primary, var(--text));
+}
+
+.rx-name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* 暖纸阅读护眼模式同步适配 */
+body.reignix-desktop.garden-focus .rx-upgrade-box {
+  background: rgba(5, 150, 105, 0.08);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+body.reignix-desktop.garden-focus .rx-upgrade-head strong,
+body.reignix-desktop.garden-focus .rx-tchip.is-on,
+body.reignix-desktop.garden-focus .rx-pill.is-ok {
+  color: #047857 !important;
+}
+body.reignix-desktop.garden-focus .rx-tchip,
+body.reignix-desktop.garden-focus .rx-craft-bar,
+body.reignix-desktop.garden-focus .rx-lint-panel,
+body.reignix-desktop.garden-focus .rx-memo-panel,
+body.reignix-desktop.garden-focus .rx-memo-item,
+body.reignix-desktop.garden-focus .rx-skill-row {
+  background: rgba(250, 246, 238, 0.96) !important;
+  color: #1c2430 !important;
+  border-color: rgba(120, 100, 74, 0.28) !important;
+}

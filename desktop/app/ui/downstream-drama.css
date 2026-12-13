@@ -1,0 +1,115 @@
+.drama-workspace {
+  container-type: inline-size;
+  display: grid;
+  gap: 16px;
+}
+.drama-workspace [hidden] {
+  display: none !important;
+}
+.drama-workspace h3,
+.drama-workspace h4 {
+  margin: 0;
+}
+.drama-tabs {
+  margin: 0;
+}
+.drama-create,
+.drama-auto,
+.drama-project-list {
+  display: grid;
+  gap: 14px;
+}
+.drama-create label,
+.drama-search {
+  display: grid;
+  gap: 6px;
+}
+.drama-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.drama-fields select,
+.drama-fields input,
+.drama-create textarea {
+  width: 100%;
+  min-width: 0;
+}
+.drama-create textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.drama-upload {
+  align-items: center;
+}
+.drama-help,
+.drama-upload [role='status'] {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.drama-search {
+  max-width: 320px;
+}
+.drama-project {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.drama-project .actions,
+.drama-job .actions,
+.drama-workspace .section-heading {
+  flex-wrap: wrap;
+}
+.drama-linked > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.drama-linked .grid {
+  margin-top: 12px;
+}
+.drama-auto [data-drama-runs] {
+  display: grid;
+  gap: 12px;
+}
+.drama-job {
+  border-color: var(--line);
+  box-shadow: none;
+}
+.drama-stage-list {
+  display: grid;
+  gap: 0;
+  margin: 10px 0;
+  padding-left: 22px;
+}
+.drama-stage-list li {
+  padding: 7px 0;
+}
+.drama-stage-list li > strong {
+  margin-left: 8px;
+}
+.drama-stage-list li > small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.drama-run-pick {
+  max-height: 35vh;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+}
+.drama-run-pick label,
+.drama-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.drama-run-pick input,
+.drama-check input {
+  width: auto;
+  flex: none;
+}
+@container (max-width: 560px) {
+  .drama-fields,
+  .drama-workspace .grid.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

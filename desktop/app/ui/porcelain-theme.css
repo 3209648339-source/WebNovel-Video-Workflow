@@ -1,0 +1,465 @@
+/* 雾蓝瓷白。系统高对比度启用时沿用浏览器的强制配色。 */
+@media (forced-colors: none) {
+  .reignix-desktop {
+    color-scheme: light;
+    --bg: #e9f0f8;
+    --panel: #f8fbff;
+    --panel2: #e8f0fa;
+    --border: #b8c8dc;
+    --text: #192f49;
+    --muted: #415e7b;
+    --accent: #254d82;
+    --accent2: #35608e;
+    --accent-soft: #d8e7fa;
+    --accent-hover: #c9ddf4;
+    --accent-border: #738eae;
+    --on-accent: #fff;
+    --good: #28634e;
+    --danger: #9b354c;
+    --porcelain-warning: #815016;
+    --desktop-rail: #dfebf7;
+    --desktop-title: #f3f8fe;
+    --porcelain-command: #28538c;
+    --porcelain-command-hover: #1a416f;
+    --porcelain-paper: #fbfdff;
+    --porcelain-inset: #edf4fc;
+    --porcelain-control-radius: 9px;
+    --porcelain-card-radius: 15px;
+    --porcelain-display: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+    --porcelain-canvas: radial-gradient(ellipse 100% 54% at 63% 0%, #f7fbff, transparent);
+    --porcelain-rail: linear-gradient(155deg, #eff7ff, #e0ecf9 45%, #d7e5f5);
+    --porcelain-top: linear-gradient(180deg, #fcfeff, #edf5ff);
+    --porcelain-lift: inset 0 1px #fff, 0 7px 21px -17px #1e4c816d;
+    --porcelain-soft-shadow: 0 20px 44px -32px #204c867a;
+    --porcelain-active-marker: inset 0 -2px #6e95c4;
+  }
+
+  .reignix-desktop[data-desktop-theme] {
+    --line: var(--border);
+    --desktop-ink: var(--on-accent);
+    --opal-rim: var(--porcelain-lift);
+    --porcelain-good-bg: color-mix(in srgb, var(--good) 12%, var(--panel));
+    --porcelain-danger-bg: color-mix(in srgb, var(--danger) 11%, var(--panel));
+    --porcelain-warning-bg: color-mix(in srgb, var(--porcelain-warning) 12%, var(--panel));
+    --porcelain-focus: color-mix(in srgb, var(--accent) 74%, var(--panel));
+    background: var(--bg);
+    color: var(--text);
+    accent-color: var(--porcelain-command);
+    scrollbar-color: color-mix(in srgb, var(--muted) 50%, var(--panel)) transparent;
+  }
+
+  .reignix-desktop[data-desktop-theme] ::selection {
+    background: var(--porcelain-command);
+    color: var(--on-accent);
+  }
+
+  .reignix-desktop[data-desktop-theme] .desktop-titlebar {
+    background: var(--desktop-title);
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .reignix-desktop[data-desktop-theme].garden-scene .sidebar {
+    background: var(--porcelain-rail), var(--desktop-rail);
+    border-color: var(--border);
+    border-radius: var(--porcelain-card-radius);
+    box-shadow: var(--porcelain-lift);
+    backdrop-filter: none;
+  }
+
+  .reignix-desktop[data-desktop-theme].garden-scene .shell > .topbar {
+    background: var(--porcelain-top), var(--desktop-title);
+    box-shadow: var(--porcelain-lift);
+    backdrop-filter: none;
+  }
+
+  .reignix-desktop[data-desktop-theme].garden-scene:not(.garden-focus) #main {
+    background: var(--porcelain-canvas), var(--bg);
+  }
+
+  .reignix-desktop[data-desktop-theme] #assistant-rail {
+    background: var(--porcelain-top), var(--desktop-title) !important;
+    border-color: var(--border) !important;
+    box-shadow: -10px 0 28px -25px color-mix(in srgb, var(--text) 55%, transparent);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    #assistant-rail
+    :is(.assistant-composer, .assistant-longform) {
+    background: var(--panel);
+    border-color: var(--border);
+  }
+
+  .reignix-desktop[data-desktop-theme] #assistant-rail :is(.assistant-message, .companion-stage) {
+    border-radius: var(--porcelain-card-radius);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    #assistant-rail
+    .assistant-permission-pill[data-mode='full'] {
+    color: var(--porcelain-warning);
+    background: var(--porcelain-warning-bg);
+    border-color: color-mix(in srgb, var(--porcelain-warning) 46%, var(--border));
+  }
+
+  .reignix-desktop[data-desktop-theme] .desktop-identity strong {
+    font-family: var(--porcelain-display);
+    color: var(--text);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .home-creation-hero h1,
+      #main > h1,
+      .lfw-title h2,
+      .lib-head h2,
+      .video-capabilities-head h3
+    ) {
+    font-family: var(--porcelain-display);
+    font-weight: 680;
+    letter-spacing: -0.022em;
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(.home-composer, .release-entry) {
+    background: var(--porcelain-paper);
+    border-color: var(--border);
+    border-radius: var(--porcelain-card-radius);
+  }
+
+  .reignix-desktop[data-desktop-theme] .studio-home .home-composer {
+    box-shadow: var(--porcelain-lift), var(--porcelain-soft-shadow);
+  }
+
+  .reignix-desktop[data-desktop-theme] .studio-home .home-composer textarea:not(:focus-visible) {
+    border-color: transparent;
+  }
+
+  .reignix-desktop[data-desktop-theme] #home-composer-dialog {
+    background: var(--porcelain-paper);
+    color: var(--text);
+    border-color: var(--border);
+    border-radius: var(--porcelain-card-radius);
+    box-shadow: var(--porcelain-soft-shadow);
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .reignix-desktop[data-desktop-theme] .studio-home .home-composer {
+      background: transparent;
+    }
+
+    .reignix-desktop[data-desktop-theme] .home-composer::before {
+      background: rgb(251 253 255 / var(--opal-solid-alpha, 0.94));
+    }
+
+    .reignix-desktop[data-desktop-theme] #home-composer-dialog {
+      background: rgb(251 253 255 / var(--opal-solid-alpha, 0.94));
+    }
+  }
+
+  .reignix-desktop[data-desktop-theme] .studio-home .home-composer:focus-within {
+    border-color: var(--porcelain-focus);
+    box-shadow: var(--porcelain-lift), var(--porcelain-soft-shadow);
+  }
+
+  .reignix-desktop[data-desktop-theme] .studio-home .release-timeline-item .release-entry,
+  .reignix-desktop[data-desktop-theme] .studio-home .release-entry:is(:hover, :focus-within) {
+    box-shadow: var(--porcelain-lift);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .lfw-card,
+      .lfw-metric,
+      .lfw-lane,
+      .lfw-master,
+      .lfw-detail,
+      .lfw-world-item,
+      .lib-column,
+      .lib-asset-card,
+      .lib-reader,
+      .lib-work,
+      .lib-card-dialog,
+      .video-edit-tool,
+      .plan-card,
+      .batch-preview,
+      .video-timeline,
+      .feature,
+      .panel,
+      .table-wrap
+    ) {
+    border-radius: var(--porcelain-card-radius);
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(.lfw-head, .lfw-side, .video-timeline, .projectbar) {
+    background: var(--panel2);
+    border-color: var(--border);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(.lfw-main, .lfw-lane, .lfw-graph-canvas, .lib-card-dialog) {
+    background: var(--panel);
+    border-color: var(--border);
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(.lfw-chapter-body, .document-editor) {
+    color: var(--text);
+    background: var(--porcelain-paper);
+    border-color: var(--border);
+    --panel2: var(--porcelain-inset);
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(#modal, .lib-card-dialog) {
+    background: var(--porcelain-paper);
+    color: var(--text);
+    border-color: var(--border);
+    border-radius: var(--porcelain-card-radius);
+    box-shadow: var(--porcelain-soft-shadow);
+  }
+
+  .reignix-desktop[data-desktop-theme] dialog::backdrop {
+    background: rgb(8 19 30 / 52%);
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(button, input, textarea, select, .lfw-btn, .lib-btn) {
+    border-radius: var(--porcelain-control-radius);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(input, textarea, select):not(
+      [type='range'],
+      [type='color'],
+      [type='checkbox'],
+      [type='radio']
+    ) {
+    caret-color: var(--accent);
+    border-color: var(--border);
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(input, textarea)::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--porcelain-focus);
+    outline-offset: 2px;
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(input, textarea, select):focus:not([type='range']) {
+    border-color: var(--porcelain-focus);
+    box-shadow: none;
+  }
+
+  .reignix-desktop[data-desktop-theme] a {
+    text-underline-offset: 0.17em;
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .desktop-release,
+      .lfw-meta,
+      .lfw-time,
+      .lfw-metric strong,
+      .lib-stats strong,
+      .release-timeline-date,
+      .video-timeline,
+      .assistant-thinking
+    ) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(.sidebar nav, .sidebar-account) button[data-route] {
+    border-radius: var(--porcelain-control-radius);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(.sidebar nav, .sidebar-account)
+    button[data-route]:hover {
+    background: color-mix(in srgb, var(--panel) 74%, transparent);
+    border-color: var(--border);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(.sidebar nav, .sidebar-account)
+    button[data-route].active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--text);
+    box-shadow: var(--porcelain-active-marker);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .lfw-side .lfw-tab.is-active,
+      .lfw-stage.is-current,
+      .lfw-master-item.is-active,
+      .lfw-settings-tab.is-active,
+      .lib-page .lib-chip.is-active,
+      .lib-page .lib-work.is-active,
+      .lib-page .lib-bucket.is-active,
+      .video-timeline button[aria-pressed='true']
+    ) {
+    background: var(--accent-soft);
+    color: var(--text);
+    border-color: var(--accent-border);
+    box-shadow: var(--porcelain-active-marker);
+  }
+
+  .reignix-desktop[data-desktop-theme].garden-scene :is(.shell, #assistant-rail, #modal) .primary,
+  .reignix-desktop[data-desktop-theme] #assistant-rail .assistant-tabs button[aria-selected='true'],
+  .reignix-desktop[data-desktop-theme] :is(.mg-settings .mg-primary, .mg-dialog .mg-primary),
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .lib-page .lib-btn-primary,
+      .lfw-btn-primary,
+      .home-composer-tools .home-composer-send,
+      .update-actions .primary
+    ) {
+    background: var(--porcelain-command);
+    border-color: var(--porcelain-command);
+    color: var(--on-accent);
+    font-weight: 650;
+  }
+
+  .reignix-desktop[data-desktop-theme].garden-scene
+    :is(.shell, #assistant-rail, #modal)
+    .primary:hover:not(:disabled),
+  .reignix-desktop[data-desktop-theme]
+    #assistant-rail
+    .assistant-tabs
+    button[aria-selected='true']:hover,
+  .reignix-desktop[data-desktop-theme]
+    :is(.mg-settings .mg-primary, .mg-dialog .mg-primary):hover:not(:disabled),
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .lib-page .lib-btn-primary,
+      .lfw-btn-primary,
+      .home-composer-tools .home-composer-send,
+      .update-actions .primary
+    ):hover:not(:disabled) {
+    background: var(--porcelain-command-hover);
+    border-color: var(--porcelain-command-hover);
+    color: var(--on-accent);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .console-status.is-online,
+      .lib-badge.is-stable,
+      .lfw-stage.is-done,
+      .wr-score-seat-passed
+    ) {
+    color: var(--good);
+    background: var(--porcelain-good-bg);
+    border-color: color-mix(in srgb, var(--good) 36%, var(--border));
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(.console-status.is-disabled, .lib-badge.is-retired) {
+    color: var(--danger);
+    background: var(--porcelain-danger-bg);
+    border-color: color-mix(in srgb, var(--danger) 37%, var(--border));
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(.save-status.dirty, .cf-warnings) {
+    color: var(--porcelain-warning) !important;
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(.lib-badge.is-proposed, .badge.warn, .lfw-alert, .lfw-proposal) {
+    color: var(--porcelain-warning);
+    background: var(--porcelain-warning-bg);
+    border-color: color-mix(in srgb, var(--porcelain-warning) 34%, var(--border));
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .wr-approval,
+      .wr-report-revise,
+      .wr-process-author,
+      .wr-current-issues,
+      .wr-manuscript-source-warning
+    ) {
+    background: var(--porcelain-warning-bg);
+    border-color: color-mix(in srgb, var(--porcelain-warning) 35%, var(--border));
+  }
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .wr-warning,
+      .wr-phase-paused,
+      .wr-current-issues h3,
+      .wr-report-issue h4,
+      .wr-manuscript-source-warning
+    ) {
+    color: var(--porcelain-warning);
+  }
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .wr-report-clear,
+      .wr-process-packaging,
+      .wr-phase-complete .wr-phase-mark,
+      .lf-market-choice[data-longform-market='ID']
+    ) {
+    background: var(--porcelain-good-bg);
+    border-color: color-mix(in srgb, var(--good) 35%, var(--border));
+  }
+  .reignix-desktop[data-desktop-theme] .wr-execution-error {
+    background: var(--porcelain-danger-bg);
+    border-color: color-mix(in srgb, var(--danger) 36%, var(--border));
+  }
+
+  .reignix-desktop[data-desktop-theme] #assistant-rail .assistant-session-bar :is(select, button) {
+    color: var(--text);
+    border-radius: var(--porcelain-control-radius);
+  }
+  .reignix-desktop[data-desktop-theme] #assistant-rail .assistant-approval-card {
+    color: var(--text);
+    background: var(--porcelain-warning-bg);
+    border-color: color-mix(in srgb, var(--porcelain-warning) 35%, var(--border));
+  }
+  .reignix-desktop[data-desktop-theme] .sidebar nav button:not(.active, :hover) {
+    color: var(--muted);
+  }
+  .reignix-desktop[data-desktop-theme] :is(.video-capabilities, .video-capability-card) {
+    border-radius: var(--porcelain-card-radius);
+    color: var(--text);
+  }
+  .reignix-desktop[data-desktop-theme] .video-capability-card {
+    background: var(--panel2);
+  }
+  .reignix-desktop[data-desktop-theme] .video-capability-card:is(:hover, :focus-visible) {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+  .reignix-desktop[data-desktop-theme]
+    .video-capability-card
+    :is(.video-capability-icon, .video-capability-tags span) {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .reignix-desktop[data-desktop-theme].garden-scene
+    :is(.shell, #assistant-rail, #modal)
+    .primary:disabled,
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .lfw-btn-primary,
+      .lib-page .lib-btn-primary,
+      .home-composer-tools .home-composer-send
+    ):disabled {
+    color: var(--muted);
+    background: var(--panel2);
+    border-color: var(--border);
+    opacity: 1;
+  }
+
+  /* Keep the media monitor neutral so the workspace color does not bias image evaluation. */
+  .reignix-desktop[data-desktop-theme]
+    :is(.video-edit-monitor, .batch-preview-stage, .plan-preview video, .batch-preview video) {
+    background: #121820;
+    color: #edf3fa;
+  }
+
+  .reignix-desktop .home-creation-hero h1 {
+    color: #25466d;
+  }
+}

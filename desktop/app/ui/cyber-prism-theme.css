@@ -1,0 +1,1857 @@
+/* ============================================================================
+ * REIGNIX · 星岚夜幕 Cyber Prism（方案 2 官方星岚全站适配主题层）
+ * 取色严格源自官方星岚透明图标（暗曜黑 × 钴蓝发色 × 发光电青猫耳 × 冰白高光）
+ * 覆盖全站 18+5 条路由、全部工作台、弹窗、助手栏与阅读护眼，零白块断层。
+ * 系统高对比度（forced-colors: active）启用时自动让位浏览器强制配色。
+ * ============================================================================ */
+@media (forced-colors: none) {
+  :root,
+  html[data-ui-theme='garden'] {
+    color-scheme: dark;
+    --bg: #070d1d;
+    --panel: rgba(13, 22, 44, 0.86);
+    --panel2: rgba(19, 32, 62, 0.9);
+    --surface: rgba(14, 24, 48, 0.88);
+    --soft: rgba(24, 40, 76, 0.88);
+    --border: rgba(132, 174, 232, 0.26);
+    --line: rgba(132, 174, 232, 0.24);
+    --text: #f6fbff;
+    --muted: #d9e8f8;
+    --subtle: #b6cee9;
+    --cp-font-kaiti: 'KaiTi', '楷体', 'STKaiti', '华文楷体', 'BiauKai', 'Microsoft YaHei UI', serif;
+    --cp-font-mono: 'Cascadia Mono', Consolas, ui-monospace, monospace;
+    --cp-font-brand: 'Segoe UI', Arial, sans-serif;
+    --cp-size-base: 24px;
+    --cp-size-reading: 28px;
+    --cp-size-control: 21px;
+    --cp-size-nav: 21px;
+    --cp-size-meta: 19px;
+    --cp-size-compact: 16px;
+    --cp-size-chrome: 17px;
+    --cp-letter-kaiti: 0.026em;
+    --workbench-sticky-surface: #111c34;
+    --accent: #22d3ee;
+    --accent2: #38bdf8;
+    --neon: #00e5ff;
+    --cobalt: #3b82f6;
+    --iris: #818cf8;
+    --accent-soft: rgba(0, 229, 255, 0.16);
+    --accent-hover: rgba(0, 229, 255, 0.26);
+    --accent-border: rgba(0, 229, 255, 0.46);
+    --on-accent: #051526;
+    --good: #34d399;
+    --danger: #fb7185;
+    --porcelain-warning: #fbbf24;
+  }
+
+  body.reignix-desktop,
+  body.reignix-desktop[data-desktop-theme],
+  body.reignix-desktop[data-rx-department]:not(.garden-focus) {
+    color-scheme: dark;
+    --bg: #070d1d;
+    --panel: rgba(13, 22, 44, 0.86);
+    --panel2: rgba(19, 32, 62, 0.9);
+    --surface: rgba(14, 24, 48, 0.88);
+    --border: rgba(132, 174, 232, 0.26);
+    --line: rgba(132, 174, 232, 0.24);
+    --text: #f6fbff;
+    --muted: #d9e8f8;
+    --subtle: #b6cee9;
+    --accent: #22d3ee;
+    --accent2: #38bdf8;
+    --accent-soft: rgba(0, 229, 255, 0.16);
+    --accent-hover: rgba(0, 229, 255, 0.26);
+    --accent-border: rgba(0, 229, 255, 0.46);
+    --on-accent: #051526;
+    --desktop-ink: #051526;
+    --good: #34d399;
+    --danger: #fb7185;
+    --porcelain-warning: #fbbf24;
+    --desktop-rail: rgba(10, 18, 36, 0.84);
+    --desktop-title: rgba(8, 15, 31, 0.88);
+    --porcelain-command: #22d3ee;
+    --porcelain-command-hover: #67e8f9;
+    --porcelain-paper: rgba(12, 21, 42, 0.92);
+    --porcelain-inset: rgba(8, 15, 32, 0.88);
+    --porcelain-good-bg: rgba(16, 185, 129, 0.16);
+    --porcelain-danger-bg: rgba(251, 113, 133, 0.16);
+    --porcelain-warning-bg: rgba(251, 191, 36, 0.16);
+    --porcelain-focus: #00e5ff;
+    --porcelain-lift: inset 0 1px 0 rgba(186, 238, 255, 0.14), 0 14px 36px rgba(2, 6, 18, 0.52);
+    --porcelain-soft-shadow: 0 22px 48px rgba(2, 6, 18, 0.62);
+    --porcelain-active-marker: inset 3px 0 0 #00e5ff, 0 4px 16px rgba(0, 229, 255, 0.16);
+    --rx-ink: #a5f3fc;
+    --rx-light: rgba(0, 229, 255, 0.28);
+    --rx-reflect: rgba(59, 130, 246, 0.24);
+    --rx-tint: rgba(0, 229, 255, 0.16);
+    --rx-rim: rgba(0, 229, 255, 0.46);
+    --rx-panel: rgba(14, 24, 48, 0.84);
+    --porcelain-canvas: radial-gradient(
+      ellipse 95% 58% at 50% 0%,
+      rgba(20, 44, 92, 0.34),
+      transparent 72%
+    );
+    --porcelain-rail: linear-gradient(165deg, rgba(12, 22, 44, 0.88), rgba(8, 15, 32, 0.92));
+    --porcelain-top: linear-gradient(180deg, rgba(12, 22, 44, 0.9), rgba(8, 15, 32, 0.86));
+    background-color: #060b18;
+    color: var(--text);
+    font-family: var(--cp-font-kaiti);
+    font-size: var(--cp-size-base);
+    line-height: 1.68;
+    letter-spacing: var(--cp-letter-kaiti);
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: rgba(0, 229, 255, 0.34) transparent;
+  }
+
+  /* 全站高清楷书字体策略（保留英文品牌字标与等宽代码区，全链路清晰易读） */
+  .reignix-desktop
+    :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      li,
+      dt,
+      dd,
+      label,
+      summary,
+      th,
+      td,
+      small,
+      strong,
+      b,
+      em,
+      a,
+      span,
+      button,
+      input,
+      select,
+      textarea,
+      .breadcrumbs,
+      .director-chat-title,
+      #home-creation-prompt,
+      .sj-article-preview,
+      .sj-reading-paper
+    ):not(
+      :where(
+        pre,
+        code,
+        kbd,
+        samp,
+        pre *,
+        code *,
+        .cyber-cmd-route,
+        .desktop-identity strong,
+        .brand-wordmark,
+        .version,
+        .nav-icon,
+        .feature-icon,
+        svg *
+      )
+    ) {
+    font-family: var(--cp-font-kaiti) !important;
+  }
+
+  .reignix-desktop :is(pre, code, kbd, samp, .cyber-cmd-route) {
+    font-family: var(--cp-font-mono) !important;
+    font-size: 14px;
+  }
+
+  .reignix-desktop :is(.desktop-identity strong, .brand-wordmark, .version) {
+    font-family: var(--cp-font-brand) !important;
+  }
+
+  /* 顶栏字号档位 */
+  html[data-cp-scale='xlarge'] {
+    --cp-size-base: 27px;
+    --cp-size-reading: 32px;
+    --cp-size-control: 23px;
+    --cp-size-nav: 23px;
+    --cp-size-meta: 21px;
+    --cp-size-compact: 18px;
+    --cp-size-chrome: 18px;
+  }
+  html[data-cp-scale='compact'] {
+    --cp-size-base: 20px;
+    --cp-size-reading: 24px;
+    --cp-size-control: 18px;
+    --cp-size-nav: 19px;
+    --cp-size-meta: 16.5px;
+    --cp-size-compact: 15px;
+    --cp-size-chrome: 15.5px;
+  }
+
+  .reignix-desktop .desktop-release #cyber-font-scale {
+    min-height: 30px;
+    padding: 3px 12px;
+    color: #a5f3fc;
+    background: linear-gradient(180deg, rgba(24, 42, 78, 0.9), rgba(12, 22, 44, 0.96));
+    border: 1px solid rgba(0, 229, 255, 0.34);
+    border-radius: 9px;
+    -webkit-app-region: no-drag;
+    font-size: var(--cp-size-chrome);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+  }
+
+  .reignix-desktop .desktop-release #cyber-font-scale:focus-visible {
+    outline: 2px solid var(--neon);
+    outline-offset: 2px;
+  }
+
+  .reignix-desktop .desktop-release #cyber-font-scale:hover {
+    border-color: var(--neon);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
+  }
+
+  /* 全站清晰舒展字号体系（针对楷书字面与笔画特征系统放大并拉开行距字距） */
+  .reignix-desktop
+    :is(p, li, td, th, dt, dd):not(
+      :where(
+        pre *,
+        code *,
+        kbd *,
+        samp *,
+        svg *,
+        .video-preview *,
+        .canvas-stage *,
+        .sc-stage *,
+        .sj-canvas-stage *
+      )
+    ) {
+    font-size: var(--cp-size-base);
+    line-height: 1.65;
+    letter-spacing: var(--cp-letter-kaiti);
+    -webkit-text-stroke-width: 0.16px;
+  }
+
+  .reignix-desktop
+    :is(
+      small,
+      .muted,
+      .hint,
+      .editor-help,
+      .small,
+      .badge,
+      .works-type,
+      .works-trash-count,
+      .membership-lock-banner,
+      .membership-lock-label,
+      .breadcrumbs,
+      .save-status,
+      .home-team-identity p,
+      .home-intel-copy small,
+      .home-feature-copy small,
+      .release-tag,
+      .release-timeline-date,
+      .release-timeline-date time,
+      #home-team-status,
+      .director-home-level,
+      .director-home-level select,
+      .drama-stage-list li > strong,
+      .studio-settings-heading p,
+      .team-round,
+      [data-team-controls] label,
+      [data-team-controls] select
+    ):not(:where(pre *, code *, svg *, .canvas-stage *, .sj-canvas-stage *)) {
+    font-size: var(--cp-size-meta);
+    line-height: 1.52;
+    letter-spacing: 0.022em;
+  }
+
+  body.reignix-desktop.garden-scene .studio-home .release-entry :is(p, li, summary) {
+    font-size: var(--cp-size-meta);
+    line-height: 1.58;
+    letter-spacing: 0.022em;
+  }
+
+  body.reignix-desktop.garden-scene .studio-home .release-timeline-date,
+  body.reignix-desktop.garden-scene .studio-home .release-timeline-date :is(time, span),
+  body.reignix-desktop.garden-scene .works-meta,
+  body.reignix-desktop.garden-scene .works-meta span {
+    font-size: var(--cp-size-meta);
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+  }
+
+  body.reignix-desktop :is(
+    .modal-head, .modal-actions, .provider-form .modal-head, .provider-form .modal-actions,
+    .ci-dialog .ci-modal-heading, .sj-canvas-inspector .ci-actions, .lfw-side,
+    .video-plan-footer, .sp-form-page > footer.actions, .sp-workspace-header
+  ) {
+    background: var(--workbench-sticky-surface);
+  }
+
+  body.reignix-desktop.garden-scene .topbar .top-actions button {
+    font-size: var(--cp-size-chrome);
+    letter-spacing: 0.02em;
+  }
+
+  .reignix-desktop #notice {
+    font-size: var(--cp-size-meta);
+    line-height: 1.55;
+    padding-block: 8px;
+  }
+
+  body.reignix-desktop.garden-scene .sidebar-bottom #garden-comfort-toggle {
+    font-size: var(--cp-size-nav);
+    letter-spacing: 0.02em;
+    padding: 8px 13px;
+  }
+
+  .reignix-desktop
+    :is(
+      input,
+      select,
+      textarea,
+      label,
+      summary,
+      button:not([data-route]):not(.home-destination):not(.home-feature-card)
+    ):not(:where(pre *, code *, svg *, .canvas-stage *, .sj-canvas-stage *)) {
+    font-size: var(--cp-size-control);
+    line-height: 1.56;
+    letter-spacing: 0.02em;
+  }
+
+  .reignix-desktop h2 {
+    font-size: 30px;
+    line-height: 1.38;
+    letter-spacing: 0.025em;
+  }
+
+  .reignix-desktop h3,
+  .reignix-desktop #director-chat-heading {
+    font-size: 24px;
+    line-height: 1.44;
+    letter-spacing: 0.02em;
+  }
+
+  .reignix-desktop :is(h4, .home-intel-copy strong, .home-feature-copy strong) {
+    font-size: 21.5px;
+    line-height: 1.44;
+    letter-spacing: 0.02em;
+  }
+
+  .reignix-desktop
+    :is(
+      .document-editor,
+      .writing-preview,
+      .writing-reading-view,
+      .wr-manuscript-editor,
+      .lfw-chapter-body,
+      .lib-reader,
+      .sj-reading-paper,
+      .sj-article-preview__paper,
+      #home-team-history .assistant-message > div,
+      #home-team-history .assistant-message :is(p, li, blockquote),
+      #assistant-rail .assistant-message > div,
+      #assistant-rail .assistant-message :is(p, li, blockquote)
+    ) {
+    font-family: var(--cp-font-kaiti) !important;
+    font-size: var(--cp-size-reading);
+    line-height: 1.9;
+    letter-spacing: var(--cp-letter-kaiti);
+    color: var(--text);
+  }
+
+  .reignix-desktop
+    .studio-home
+    :is(.home-prompt-shortcuts button, .home-team-roster button, .home-team-mode) {
+    font-size: var(--cp-size-meta);
+    letter-spacing: 0.02em;
+  }
+
+  .reignix-desktop.director-home #main .studio-home .home-composer-tools button {
+    font-size: var(--cp-size-control);
+    min-height: 38px;
+    letter-spacing: 0.02em;
+  }
+  @media (pointer: coarse) {
+    .reignix-desktop.director-home #main .studio-home .home-composer-tools button {
+      min-height: 44px;
+    }
+  }
+
+  .reignix-desktop .sidebar nav :is(button, summary),
+  .reignix-desktop .sidebar-account button,
+  .reignix-desktop .sidebar-bottom > button {
+    font-size: var(--cp-size-nav);
+    line-height: 1.4;
+    letter-spacing: 0.025em;
+  }
+
+  .reignix-desktop #nav .nav-children { margin-inline-start: 8px; }
+  .reignix-desktop #nav .nav-children button { gap: 7px; }
+
+  .reignix-desktop .sidebar nav .nav-section {
+    font-size: var(--cp-size-compact);
+    letter-spacing: 0.04em;
+  }
+
+  .reignix-desktop #assistant-rail .assistant-head strong {
+    font-size: var(--cp-size-control);
+    letter-spacing: 0.02em;
+  }
+
+  .reignix-desktop #assistant-rail #assistant-input {
+    font-size: var(--cp-size-control);
+    line-height: 1.68;
+    letter-spacing: 0.025em;
+  }
+
+  .reignix-desktop
+    #assistant-rail
+    :is(
+      .assistant-events,
+      #assistant-status,
+      .companion-voice-feedback,
+      .assistant-session-bar select,
+      .assistant-session-bar button,
+      #assistant-settings > summary,
+      #assistant-settings .assistant-selectors label,
+      #assistant-settings .assistant-selectors select,
+      .assistant-run-controls,
+      .assistant-plan-head strong,
+      .assistant-plan li
+    ) {
+    font-size: var(--cp-size-meta);
+  }
+
+  .reignix-desktop
+    #assistant-rail
+    :is(
+      .director-rail-settings,
+      #assistant-latest,
+      .assistant-tabs button,
+      .assistant-composer .actions button,
+      .companion-voice-toolbar button,
+      .assistant-permission-pill,
+      .assistant-reasoning,
+      .assistant-reasoning button,
+      .assistant-disclosure-action
+    ) {
+    font-size: var(--cp-size-compact);
+  }
+
+  .reignix-desktop #assistant-rail .companion-stage-copy strong {
+    font-size: 16px;
+  }
+
+  .reignix-desktop #assistant-rail .companion-stage-copy > span[role='status'],
+  .reignix-desktop #assistant-rail .companion-eyebrow {
+    font-size: 14px;
+  }
+
+  .reignix-desktop #assistant-rail .companion-stage-actions button {
+    font-size: var(--cp-size-compact) !important;
+  }
+
+  /* 矮窗（如 1000×680）同时展开助手设置与执行记录时，限制设置区高度并紧凑内距，绝不把输入框和拖拽条挤出视口 */
+  @media (max-height: 760px) {
+    .reignix-desktop #assistant-rail .assistant-head {
+      padding-block: 3px;
+    }
+    .reignix-desktop #assistant-rail .assistant-head strong {
+      font-size: 15px;
+    }
+    .reignix-desktop #assistant-rail .companion-stage {
+      padding: 3px 8px;
+    }
+    .reignix-desktop #assistant-rail .companion-stage-copy :is(strong, span) {
+      font-size: 12.5px;
+      line-height: 1.2;
+    }
+    .reignix-desktop #assistant-rail .companion-stage-actions button,
+    .reignix-desktop #assistant-rail .assistant-tabs button,
+    .reignix-desktop #assistant-rail .assistant-composer .actions button {
+      font-size: 13px;
+      padding: 1px 6px;
+      min-height: 24px;
+      line-height: 1.2;
+    }
+    .reignix-desktop #assistant-rail .assistant-tabs,
+    .reignix-desktop #assistant-rail .assistant-session-bar {
+      padding-block: 2px;
+    }
+    .reignix-desktop #assistant-rail .assistant-session-bar :is(select, button) {
+      font-size: 13px;
+      min-height: 24px;
+      padding: 1px 5px;
+    }
+    .reignix-desktop #assistant-rail #assistant-settings[open] {
+      max-height: 86px;
+      overflow-y: auto;
+    }
+    .reignix-desktop #assistant-rail #assistant-settings :is(label, select, summary) {
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    .reignix-desktop #assistant-rail .assistant-reasoning {
+      padding-block: 1px;
+      font-size: 12.5px;
+    }
+    .reignix-desktop #assistant-rail .assistant-reasoning button,
+    .reignix-desktop #assistant-rail .assistant-permission-pill {
+      font-size: 12.5px;
+      padding: 1px 6px;
+      min-height: 22px;
+    }
+    .reignix-desktop #assistant-rail .rx-ast-craft-bar {
+      margin: 1px 0 0;
+    }
+    .reignix-desktop #assistant-rail .rx-ast-craft-bar button {
+      font-size: 12px !important;
+      padding: 1px 6px !important;
+      min-height: 22px;
+    }
+    .reignix-desktop #assistant-rail .assistant-composer {
+      padding-block: 3px 4px;
+    }
+    .reignix-desktop #assistant-rail .assistant-composer .actions {
+      margin-top: 3px;
+    }
+  }
+
+  .reignix-desktop :is(.muted, .hint, small) {
+    color: var(--muted);
+  }
+
+  /* 各功能分区微光色偏（保持深空星岚统一感，细节区分部门） */
+  body.reignix-desktop[data-rx-department='research'] {
+    --rx-ink: #7dd3fc;
+    --rx-rim: rgba(56, 189, 248, 0.5);
+  }
+  body.reignix-desktop[data-rx-department='writing'] {
+    --rx-ink: #c7d2fe;
+    --rx-rim: rgba(129, 140, 248, 0.5);
+  }
+  body.reignix-desktop[data-rx-department='library'] {
+    --rx-ink: #93c5fd;
+    --rx-rim: rgba(59, 130, 246, 0.52);
+  }
+  body.reignix-desktop[data-rx-department='script'] {
+    --rx-ink: #67e8f9;
+    --rx-rim: rgba(34, 211, 238, 0.52);
+  }
+  body.reignix-desktop[data-rx-department='production'] {
+    --rx-ink: #a5f3fc;
+    --rx-rim: rgba(0, 229, 255, 0.56);
+  }
+  body.reignix-desktop[data-rx-department='editing'] {
+    --rx-ink: #6ee7b7;
+    --rx-rim: rgba(52, 211, 153, 0.5);
+  }
+
+  /* Layer 0：星岚深空蓝青宇宙背景 + 星尘 Canvas */
+  body.reignix-desktop::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 48% 40%, rgba(8, 20, 48, 0.34), rgba(4, 9, 22, 0.72)),
+      url('assets/cyber-prism-bg.jpg') center / cover no-repeat;
+    filter: hue-rotate(-8deg) saturate(1.1);
+  }
+
+  #cyber-starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .reignix-desktop :is(.desktop-titlebar, .sidebar, .shell, #assistant-rail, #assistant-restore) {
+    z-index: 4;
+  }
+  .reignix-desktop .desktop-titlebar {
+    z-index: 24;
+  }
+
+  /* 滚动条电青细光 */
+  .reignix-desktop ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .reignix-desktop ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .reignix-desktop ::-webkit-scrollbar-thumb {
+    background: rgba(0, 229, 255, 0.26);
+    border-radius: 99px;
+  }
+  .reignix-desktop ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 229, 255, 0.48);
+  }
+
+  /* 顶部窗口栏：锁定星岚透明官方图标 + 霜青渐变 REIGNIX 字标 */
+  .reignix-desktop[data-desktop-theme] .desktop-titlebar {
+    background: rgba(7, 15, 33, 0.92);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.3);
+    box-shadow:
+      0 8px 28px rgba(2, 6, 18, 0.5),
+      inset 0 -1px 0 rgba(0, 229, 255, 0.12);
+    backdrop-filter: var(--opal-no-blur, blur(20px) saturate(150%));
+  }
+
+  .reignix-desktop .desktop-titlebar-content {
+    padding-inline: 19px 18px;
+  }
+
+  .reignix-desktop .desktop-release .version {
+    color: #9ec0e6;
+    font-size: 13.5px;
+    margin-right: 4px;
+  }
+
+  .reignix-desktop .desktop-identity img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.56));
+  }
+
+  .reignix-desktop[data-desktop-theme] .desktop-identity strong {
+    font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+    font-size: 15.5px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    background: linear-gradient(95deg, #ffffff 0%, #a5f3fc 52%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .reignix-desktop .desktop-release #check-updates,
+  .reignix-desktop .desktop-release #cyber-sfx-toggle {
+    min-height: 29px;
+    padding: 4px 11px;
+    color: var(--text);
+    background: linear-gradient(180deg, rgba(28, 46, 84, 0.88), rgba(14, 24, 48, 0.94));
+    border: 1px solid rgba(132, 174, 232, 0.26);
+    border-radius: 9px;
+    box-shadow:
+      0 2px 0 rgba(3, 7, 18, 0.82),
+      inset 0 1px 0 rgba(186, 238, 255, 0.14);
+    -webkit-app-region: no-drag;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: var(--cp-size-chrome);
+  }
+
+  .reignix-desktop .desktop-release #check-updates:hover,
+  .reignix-desktop .desktop-release #cyber-sfx-toggle:hover {
+    border-color: var(--neon);
+    color: #a5f3fc;
+    box-shadow:
+      0 2px 0 rgba(3, 7, 18, 0.85),
+      0 0 14px rgba(0, 229, 255, 0.22);
+  }
+
+  .reignix-desktop .desktop-release .online-dot {
+    background: var(--neon);
+    box-shadow: 0 0 8px var(--neon);
+  }
+
+  /* 左侧悬浮星岚玻璃导航舱（18+5 全量保留 + Solar 双色发光图标 + 胶囊） */
+  .reignix-desktop[data-desktop-theme].garden-scene .sidebar,
+  .reignix-desktop[data-rx-department][data-desktop-theme].garden-scene:not(.garden-focus)
+    .sidebar {
+    background: rgba(10, 18, 36, 0.82);
+    border: 1px solid rgba(132, 174, 232, 0.24);
+    border-radius: 15px;
+    box-shadow: var(--porcelain-lift);
+    backdrop-filter: var(--opal-no-blur, blur(22px) saturate(145%));
+  }
+
+  .reignix-desktop .sidebar nav button,
+  .reignix-desktop .sidebar nav summary,
+  .reignix-desktop .sidebar-account button,
+  .reignix-desktop .sidebar-bottom > button {
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(.sidebar nav, .sidebar-account) button[data-route]:hover,
+  .reignix-desktop .sidebar nav summary:hover,
+  .reignix-desktop .sidebar-bottom > button:hover {
+    color: var(--text);
+    background: rgba(0, 229, 255, 0.1);
+    border-color: rgba(0, 229, 255, 0.22);
+  }
+
+  .reignix-desktop[data-desktop-theme]
+    :is(.sidebar nav, .sidebar-account)
+    button[data-route].active,
+  .reignix-desktop[data-rx-department]:not(.garden-focus)
+    :is(#nav, .sidebar-account)
+    button[data-route].active {
+    color: #a5f3fc;
+    font-weight: 750;
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.19), rgba(59, 130, 246, 0.14));
+    border-color: rgba(0, 229, 255, 0.42);
+    box-shadow:
+      inset 3px 0 0 #00e5ff,
+      0 4px 16px rgba(0, 229, 255, 0.18);
+  }
+
+  .reignix-desktop .sidebar nav details[open] > summary {
+    color: #d8ebff;
+  }
+
+  .reignix-desktop .sidebar-bottom {
+    border-top: 1px solid rgba(132, 174, 232, 0.18);
+    padding-top: 8px;
+  }
+
+  /* Solar Bold Duotone 晶石图标底座 */
+  .reignix-desktop .cyber-ico-orb,
+  .reignix-desktop .sidebar nav .nav-icon.cyber-ico-orb {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 7px;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-right: 4px;
+    vertical-align: middle;
+    transition: transform 0.18s cubic-bezier(0.22, 1.25, 0.36, 1);
+  }
+
+  .reignix-desktop .sidebar button:hover .cyber-ico-orb,
+  .reignix-desktop .sidebar summary:hover .cyber-ico-orb {
+    transform: scale(1.1);
+  }
+
+  .cyber-orb-neon {
+    background: rgba(0, 229, 255, 0.16);
+    color: #67e8f9 !important;
+  }
+  .cyber-orb-cobalt {
+    background: rgba(59, 130, 246, 0.22);
+    color: #93c5fd !important;
+  }
+  .cyber-orb-iris {
+    background: rgba(129, 140, 248, 0.22);
+    color: #c7d2fe !important;
+  }
+  .cyber-orb-amber {
+    background: rgba(251, 191, 36, 0.16);
+    color: #fde68a !important;
+  }
+  .cyber-orb-emerald {
+    background: rgba(52, 211, 153, 0.16);
+    color: #6ee7b7 !important;
+  }
+  .cyber-orb-slate {
+    background: rgba(148, 163, 184, 0.16);
+    color: #cbd5e1 !important;
+  }
+
+  /* 侧栏专属微胶囊（纯 CSS ::after，零 DOM 文本改动，100% 兼容所有测试） */
+  @media (min-width: 1251px) {
+    body.reignix-desktop.garden-scene {
+      --garden-sidebar: 238px;
+    }
+    .reignix-desktop #nav button[data-route='comic-start']::after,
+    .reignix-desktop #nav button[data-route='video-start']::after,
+    .reignix-desktop #nav button[data-route='video-edit-start']::after {
+      margin-left: auto;
+      font-size: 11px;
+      line-height: 1.25;
+      padding: 2px 6px;
+      border-radius: 99px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex: none;
+      background: rgba(12, 22, 46, 0.8);
+      border: 1px solid rgba(132, 174, 232, 0.28);
+      color: #b7d2f2;
+    }
+    .reignix-desktop #nav button[data-route='comic-start']::after {
+      content: '漫剧快产';
+    }
+    .reignix-desktop #nav button[data-route='video-start']::after {
+      content: '精品画布';
+    }
+    .reignix-desktop #nav button[data-route='video-edit-start']::after {
+      content: '剪映';
+    }
+    .reignix-desktop #nav button[data-route].active::after {
+      background: linear-gradient(90deg, #22d3ee, #38bdf8);
+      color: #051526;
+      border-color: transparent;
+    }
+  }
+
+  /* 顶栏与主工作区玻璃化 */
+  .reignix-desktop[data-desktop-theme].garden-scene .shell > .topbar,
+  .reignix-desktop[data-rx-department][data-desktop-theme].garden-scene:not(.garden-focus)
+    .shell
+    > .topbar {
+    background: rgba(9, 16, 33, 0.78);
+    border-bottom: 1px solid rgba(132, 174, 232, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(186, 238, 255, 0.12),
+      0 8px 24px rgba(2, 6, 18, 0.42);
+    backdrop-filter: var(--opal-no-blur, blur(18px) saturate(145%));
+  }
+
+  .reignix-desktop[data-desktop-theme].garden-scene:not(.garden-focus) #main,
+  .reignix-desktop.director-home.garden-scene:not(.garden-focus) #main {
+    background: transparent;
+  }
+
+  .reignix-desktop .breadcrumbs {
+    color: var(--muted);
+  }
+  .reignix-desktop.garden-scene .topbar .breadcrumbs {
+    flex: 1 1 140px;
+    min-inline-size: min(14ch, 100%);
+  }
+  .reignix-desktop.garden-scene .topbar .top-actions {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin-inline-start: auto;
+  }
+
+  /* 3D 键帽级按钮体系（覆盖全站主/次按钮） */
+  .reignix-desktop button:not([data-route]):not(.home-destination):not(.home-feature-card),
+  .reignix-desktop .lfw-btn,
+  .reignix-desktop .lib-btn {
+    color: var(--text);
+    background: linear-gradient(180deg, rgba(28, 46, 84, 0.86), rgba(15, 26, 50, 0.92));
+    border-color: rgba(132, 174, 232, 0.26);
+    box-shadow:
+      0 2px 0 rgba(3, 7, 18, 0.72),
+      inset 0 1px 0 rgba(186, 238, 255, 0.12);
+  }
+
+  .reignix-desktop
+    button:not([data-route]):not(.home-destination):not(.home-feature-card):hover:not(:disabled),
+  .reignix-desktop .lfw-btn:hover:not(:disabled),
+  .reignix-desktop .lib-btn:hover:not(:disabled) {
+    color: #a5f3fc;
+    background: linear-gradient(180deg, rgba(34, 58, 104, 0.92), rgba(18, 32, 64, 0.96));
+    border-color: rgba(0, 229, 255, 0.5);
+    box-shadow:
+      0 2px 0 rgba(3, 7, 18, 0.82),
+      0 0 14px rgba(0, 229, 255, 0.2);
+  }
+
+  .reignix-desktop button.subtle:not([data-route]) {
+    background: rgba(18, 30, 58, 0.64);
+    border-color: rgba(132, 174, 232, 0.22);
+    box-shadow: inset 0 1px 0 rgba(186, 238, 255, 0.08);
+  }
+
+  .reignix-desktop button.subtle:not([data-route]):hover:not(:disabled) {
+    background: rgba(24, 42, 80, 0.88);
+    border-color: rgba(0, 229, 255, 0.45);
+    color: #a5f3fc;
+  }
+
+  /* 全站主动作按钮：星岚电青 3D 键帽 */
+  .reignix-desktop[data-desktop-theme].garden-scene :is(.shell, #assistant-rail, #modal) .primary,
+  .reignix-desktop[data-desktop-theme] #assistant-rail .assistant-tabs button[aria-selected='true'],
+  .reignix-desktop[data-desktop-theme] :is(.mg-settings .mg-primary, .mg-dialog .mg-primary),
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .lib-page .lib-btn-primary,
+      .lfw-btn-primary,
+      .home-composer-tools .home-composer-send:not(:disabled),
+      .update-actions .primary:not(:disabled),
+      .works-page button.works-primary,
+      .novel-topic .novel-topic-primary,
+      .wr-dialog .wr-primary,
+      .wr-workbench .wr-primary,
+      .sj-canvas-inspector .ci-primary,
+      .studio-settings .settings-primary-tabs [aria-current='page'],
+      .studio-settings .settings-section-tabs [aria-selected='true'],
+      .provider-mode-switch button.selected
+    ) {
+    background: linear-gradient(135deg, #a5f3fc 0%, #22d3ee 52%, #38bdf8 100%) !important;
+    border-color: rgba(255, 255, 255, 0.68) !important;
+    color: #051526 !important;
+    font-weight: 800;
+    box-shadow:
+      0 2px 0 #0e7490,
+      0 6px 18px rgba(0, 229, 255, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .reignix-desktop[data-desktop-theme].garden-scene
+    :is(.shell, #assistant-rail, #modal)
+    .primary:hover:not(:disabled),
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .lib-page .lib-btn-primary,
+      .lfw-btn-primary,
+      .home-composer-tools .home-composer-send,
+      .update-actions .primary,
+      .works-page button.works-primary,
+      .novel-topic .novel-topic-primary,
+      .wr-dialog .wr-primary,
+      .wr-workbench .wr-primary,
+      .sj-canvas-inspector .ci-primary,
+      .mg-settings .mg-primary,
+      .mg-dialog .mg-primary
+    ):hover:not(:disabled) {
+    background: linear-gradient(135deg, #cffafe 0%, #67e8f9 52%, #38bdf8 100%) !important;
+    border-color: #ffffff !important;
+    color: #051526 !important;
+    box-shadow:
+      0 3px 0 #0e7490,
+      0 10px 24px rgba(0, 229, 255, 0.44);
+  }
+
+  .reignix-desktop[data-desktop-theme].garden-scene
+    :is(.shell, #assistant-rail, #modal)
+    .primary:disabled,
+  .reignix-desktop[data-desktop-theme]
+    :is(
+      .lfw-btn-primary,
+      .lib-page .lib-btn-primary,
+      .home-composer-tools .home-composer-send
+    ):disabled {
+    background: rgba(20, 32, 58, 0.82) !important;
+    border-color: rgba(132, 174, 232, 0.24) !important;
+    color: #9bb8dc !important;
+    box-shadow: none !important;
+    opacity: 1;
+  }
+
+  .reignix-desktop .membership-action-locked {
+    opacity: 0.78;
+  }
+
+  .reignix-desktop .membership-lock-feedback {
+    color: #fde68a !important;
+  }
+
+  /* 亮青底步骤徽章与选中块统一深空藏青字（杜绝白字贴亮青） */
+  .reignix-desktop
+    :is(
+      .wr-short-steps li.is-current > span,
+      .wr-manuscript-parts [aria-pressed='true'],
+      .sp-root .sp-tabs .active .sp-step-index,
+      .update-mark
+    ) {
+    color: #041322 !important;
+    font-weight: 800;
+  }
+
+  /* 统一输入框 / 文本域 / 下拉选择暗房清晰高对比 */
+  .reignix-desktop[data-desktop-theme]
+    :is(input, textarea, select):not(
+      [type='range'],
+      [type='color'],
+      [type='checkbox'],
+      [type='radio']
+    ),
+  .reignix-desktop[data-rx-department]:not(.garden-focus)
+    #main
+    :is(.document-editor, .lfw-chapter-body, .lib-reader, textarea) {
+    background-color: rgba(8, 15, 32, 0.88);
+    color: #eef6ff;
+    border-color: rgba(132, 174, 232, 0.28);
+    caret-color: #00e5ff;
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(input, textarea, select) option {
+    background: #0d1730;
+    color: #eef6ff;
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(input, textarea, select):focus:not([type='range']) {
+    border-color: #00e5ff;
+    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.22);
+  }
+
+  .reignix-desktop[data-desktop-theme] :is(input, textarea)::placeholder {
+    color: #aec8e6;
+    opacity: 1;
+  }
+
+  /* ==========================================================================
+   * 首页（今天想创作什么 / 小鱼创作团队 / 情报网 / 创作工作台 / 更新记录）全星岚化
+   * ========================================================================== */
+  body.reignix-desktop.director-home #main > .studio-home {
+    --director-ink: #eef6ff;
+    --director-leaf: #22d3ee;
+    --home-muted: #cbdcf2;
+    --home-line: rgba(132, 174, 232, 0.24);
+    --home-panel: rgba(13, 22, 44, 0.82);
+    --home-tint: rgba(18, 32, 64, 0.82);
+  }
+
+  .reignix-desktop.director-home #main .home-creation-hero .director-masthead,
+  .reignix-desktop.director-home
+    #main
+    .home-creation-hero:has(#home-team-history:not([hidden]))
+    .director-masthead {
+    min-height: clamp(144px, 19cqi, 220px);
+    background: linear-gradient(115deg, #0b1630, #132952 60%, #103258);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+    box-shadow: 0 14px 36px rgba(2, 6, 18, 0.5);
+  }
+
+  .reignix-desktop.director-home #main .studio-home .director-masthead::after {
+    background:
+      linear-gradient(
+        100deg,
+        rgba(8, 16, 36, 0.96),
+        rgba(10, 22, 48, 0.86) 38%,
+        rgba(12, 28, 60, 0.56) 66%,
+        rgba(10, 22, 48, 0.16) 96%
+      ),
+      url('assets/director-cover.webp') 70% 17% / cover no-repeat;
+  }
+
+  .reignix-desktop.director-home #main .home-creation-hero .director-mast-copy h1,
+  .reignix-desktop .home-creation-hero h1 {
+    color: #f4fbff;
+    text-shadow: 0 2px 16px rgba(0, 229, 255, 0.24);
+  }
+
+  .reignix-desktop .studio-home .home-prompt-shortcuts {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .reignix-desktop.director-home #main .home-prompt-shortcuts button {
+    background: rgba(16, 32, 66, 0.78);
+    border: 1px solid rgba(0, 229, 255, 0.36);
+    color: #e0f7ff;
+    border-radius: 9px;
+  }
+  .reignix-desktop.director-home #main .home-prompt-shortcuts button:hover {
+    background: rgba(0, 229, 255, 0.2);
+    border-color: #00e5ff;
+    color: #ffffff;
+  }
+
+  .reignix-desktop.director-home #main .studio-home .director-conversation {
+    background: rgba(12, 21, 42, 0.82);
+    border: 1px solid rgba(132, 174, 232, 0.24);
+    border-top: 0;
+    backdrop-filter: var(--opal-no-blur, blur(20px));
+    box-shadow: var(--porcelain-lift);
+  }
+
+  .reignix-desktop.director-home #main .studio-home .home-team-roster button {
+    background: rgba(20, 35, 68, 0.88);
+    border: 1px solid rgba(132, 174, 232, 0.24);
+    color: #d7e8ff;
+    border-radius: 8px;
+  }
+  .reignix-desktop.director-home #main .studio-home .home-team-roster button[aria-pressed='true'] {
+    background: linear-gradient(135deg, #22d3ee, #38bdf8);
+    color: #051526;
+    font-weight: 750;
+    border-color: transparent;
+  }
+
+  .reignix-desktop.director-home #main .studio-home .home-composer {
+    background: transparent;
+    border: 1px solid rgba(132, 174, 232, 0.32);
+    border-radius: 13px;
+    color: #eef6ff;
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .reignix-desktop.director-home #main .studio-home .home-composer::before {
+      background: rgb(11 19 38 / var(--opal-solid-alpha, 0.82));
+      backdrop-filter: var(--opal-no-blur, blur(18px) saturate(145%));
+    }
+    .reignix-desktop[data-desktop-theme] #home-composer-dialog {
+      background: rgb(13 22 44 / var(--opal-solid-alpha, 0.9));
+      backdrop-filter: var(--opal-no-blur, blur(24px) saturate(150%));
+      border-color: rgba(0, 229, 255, 0.36);
+      color: #eef6ff;
+    }
+  }
+
+  .reignix-desktop.director-home #main .studio-home .home-composer:focus-within {
+    border-color: #00e5ff;
+    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.22);
+  }
+
+  .reignix-desktop.director-home #main .studio-home #home-creation-prompt {
+    background: transparent;
+    color: #eef6ff;
+    font-size: var(--cp-size-base);
+    line-height: 1.65;
+    padding: 12px;
+  }
+  .reignix-desktop.director-home #main .studio-home #home-creation-prompt::placeholder {
+    color: #9bb8db;
+    opacity: 1;
+  }
+  .reignix-desktop.director-home #main .studio-home .home-composer-tools {
+    border-color: rgba(132, 174, 232, 0.2);
+    gap: 8px 10px;
+  }
+  .reignix-desktop.director-home
+    #main
+    .studio-home
+    .home-composer-tools
+    button:not(.home-composer-send) {
+    color: #d8ebff;
+    background: rgba(20, 35, 68, 0.72);
+    border-color: rgba(132, 174, 232, 0.24);
+  }
+  .reignix-desktop.director-home #main .studio-home .director-home-level {
+    color: #a9c3e4;
+  }
+  .reignix-desktop.director-home #main .studio-home .director-home-level select {
+    color: #eef6ff;
+    background: rgba(16, 28, 56, 0.9);
+    border-color: rgba(132, 174, 232, 0.28);
+  }
+
+  /* 首页卡片（情报网、创作工作台 4 卡、更新记录） */
+  .reignix-desktop .studio-home :is(.home-destination, .home-feature-card, .release-entry) {
+    background: rgba(14, 24, 48, 0.84);
+    border: 1px solid rgba(132, 174, 232, 0.24);
+    color: #eef6ff;
+    box-shadow: var(--porcelain-lift);
+  }
+  .reignix-desktop .studio-home .release-timeline-item .release-entry {
+    background: #121d34;
+  }
+  .reignix-desktop .rank-provenance:not(:empty) {
+    background: #111c34;
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+  .reignix-desktop .studio-home .home-intelligence .home-destination {
+    background: linear-gradient(105deg, rgba(16, 30, 62, 0.88), rgba(11, 20, 42, 0.86));
+  }
+  .reignix-desktop .studio-home :is(.home-destination, .home-feature-card):hover {
+    border-color: rgba(0, 229, 255, 0.55);
+    box-shadow:
+      0 14px 34px rgba(2, 6, 18, 0.54),
+      0 0 20px rgba(0, 229, 255, 0.14);
+  }
+  .reignix-desktop .studio-home .release-tag {
+    color: #a5f3fc;
+    background: rgba(0, 229, 255, 0.16);
+  }
+  .reignix-desktop .studio-home .release-timeline-date::after {
+    background: #22d3ee;
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+  }
+  .reignix-desktop .studio-home .home-purchase .release-entry img {
+    background: #ffffff;
+    padding: 6px;
+  }
+  .reignix-desktop #home-destination-dialog {
+    background: rgba(13, 22, 44, 0.96);
+    border-color: rgba(0, 229, 255, 0.38);
+    color: var(--text);
+    backdrop-filter: var(--opal-no-blur, blur(22px));
+  }
+
+  .reignix-desktop #home-destination-dialog button {
+    background: rgba(20, 35, 68, 0.92);
+    border: 1px solid rgba(132, 174, 232, 0.28);
+    color: var(--text);
+  }
+
+  .reignix-desktop #home-destination-dialog button:hover {
+    background: rgba(0, 229, 255, 0.18);
+    border-color: rgba(0, 229, 255, 0.54);
+    color: #ffffff;
+  }
+
+  /* 修正 desktop-shell.css .opal-glint 的浅色白光斑，改为星岚电青柔光 */
+  .reignix-desktop .opal-glint:not(.home-composer)::before,
+  .reignix-desktop .home-composer.opal-glint::after {
+    background:
+      radial-gradient(
+        ellipse 96px 1.6px at var(--opal-light-x, 50%) 0,
+        rgba(165, 243, 252, 0.56),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 136px 56px at var(--opal-light-x, 50%) var(--opal-light-y, 0),
+        rgba(0, 229, 255, 0.18),
+        transparent
+      );
+  }
+
+  /* 压过 garden-theme.css 高优先级 !important 的暗红/暗绿文字，确保 WCAG 高对比度 */
+  html[data-ui-theme='garden']
+    .reignix-desktop
+    :is(.status-error, .modal-error, .mg-error, .vf-error, .voice-error) {
+    color: #fda4af !important;
+  }
+
+  html[data-ui-theme='garden'] .reignix-desktop :is(.save-status, .ct-task-status) {
+    color: #6ee7b7 !important;
+  }
+
+  html[data-ui-theme='garden'] .reignix-desktop :is(.save-status.dirty, .cf-warnings) {
+    color: #fde68a !important;
+  }
+
+  /* 全链路暗字兜底：修正首页团队设置、语音通话、权限弹窗、审批卡与阅读视图暗色文字 */
+  .reignix-desktop .director-chat-head > .home-team-options,
+  .reignix-desktop .director-conversation .home-team-options summary {
+    color: var(--muted);
+  }
+
+  .reignix-desktop .director-home #main .home-composer-tools .home-composer-send:not(:disabled),
+  .reignix-desktop .home-composer-tools .home-composer-send:not(:disabled) {
+    background: linear-gradient(135deg, #22d3ee, #38bdf8);
+    border-color: rgba(165, 243, 252, 0.72);
+    color: #041322;
+    font-weight: 700;
+  }
+
+  .reignix-desktop
+    :is(
+      .companion-call-dialog,
+      .companion-voice-dialog,
+      .companion-call-dialog [data-call-status],
+      .companion-call-dialog [data-call-transcript],
+      .companion-call-dialog .call-explanation,
+      .companion-call-dialog .call-actions button,
+      .companion-voice-toolbar #companion-voice-call,
+      .assistant-full-access-dialog,
+      .assistant-session-dialog
+    ) {
+    color: var(--text) !important;
+  }
+
+  .reignix-desktop .companion-call-dialog .call-orb {
+    color: #67e8f9 !important;
+    background: rgba(0, 229, 255, 0.16) !important;
+    box-shadow: 0 0 0 13px rgba(0, 229, 255, 0.12) !important;
+  }
+
+  .reignix-desktop .companion-call-dialog .call-actions button:not([data-call-hangup]) {
+    background: rgba(20, 35, 68, 0.92) !important;
+    border-color: rgba(132, 174, 232, 0.34) !important;
+  }
+
+  .reignix-desktop .companion-call-dialog .call-actions [data-call-hangup] {
+    background: #be123c !important;
+    border-color: #fb7185 !important;
+    color: #ffffff !important;
+  }
+
+  .reignix-desktop .assistant-permission-pill[data-mode='full'] {
+    color: #fde68a !important;
+    background: rgba(251, 191, 36, 0.16) !important;
+    border-color: rgba(251, 191, 36, 0.48) !important;
+  }
+
+  .reignix-desktop .sj-article-preview__paper a {
+    color: #7dd3fc !important;
+  }
+
+  .reignix-desktop
+    :is(
+      .sj-article-preview__paper blockquote,
+      .sj-article-preview__paper .sj-article-preview__empty,
+      .sj-reading-paper .sj-reading-ending
+    ) {
+    color: var(--muted) !important;
+  }
+
+  /* ==========================================================================
+   * 下沉剧创作（方案 2 星岚夜幕专属视觉强化）
+   * ========================================================================== */
+  .reignix-desktop .drama-workspace .drama-create,
+  .reignix-desktop .drama-workspace .drama-auto,
+  .reignix-desktop .drama-workspace .drama-project,
+  .reignix-desktop .drama-workspace .drama-job {
+    background: rgba(14, 24, 48, 0.84);
+    border: 1px solid rgba(132, 174, 232, 0.24);
+    border-radius: 16px;
+    box-shadow: var(--porcelain-lift);
+    backdrop-filter: var(--opal-no-blur, blur(18px));
+  }
+
+  .reignix-desktop .drama-workspace .drama-create,
+  .reignix-desktop .drama-workspace .drama-job {
+    border-color: rgba(0, 229, 255, 0.34);
+  }
+
+  .reignix-desktop .drama-workspace .drama-tabs {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(8, 15, 32, 0.78);
+    border: 1px solid rgba(132, 174, 232, 0.22);
+    width: fit-content;
+  }
+
+  .reignix-desktop .drama-workspace .drama-stage-list {
+    list-style: none;
+    padding-left: 0;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+  }
+
+  .reignix-desktop .drama-workspace .drama-stage-list li {
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: rgba(8, 15, 32, 0.76);
+    border: 1px solid rgba(132, 174, 232, 0.2);
+  }
+
+  .reignix-desktop .drama-workspace .drama-stage-list li > strong {
+    color: #a5f3fc;
+    font-size: var(--cp-size-meta);
+  }
+
+  .reignix-desktop .drama-workspace .drama-project:hover {
+    border-color: rgba(0, 229, 255, 0.52);
+  }
+
+  /* ==========================================================================
+   * 全部其他工作台 / 面板 / 对话框 / 助手栏深空暗房无死角适配
+   * ========================================================================== */
+  .reignix-desktop
+    :is(
+      .panel,
+      .feature,
+      .table-wrap,
+      .lfw-card,
+      .lfw-metric,
+      .lfw-lane,
+      .lfw-master,
+      .lfw-detail,
+      .lfw-world-item,
+      .lfw-main,
+      .lfw-graph-canvas,
+      .lib-column,
+      .lib-asset-card,
+      .lib-work,
+      .video-edit-tool,
+      .plan-card,
+      .batch-preview,
+      .video-timeline,
+      .video-capability-card,
+      .id-panel,
+      .id-side,
+      .id-create,
+      .id-player,
+      .id-clip,
+      .id-work-list,
+      .novel-topic-market-review,
+      .runtime-check-row,
+      .sp-workspace-header,
+      .sp-form-actions,
+      .provider-form .provider-step,
+      .provider-form .provider-vendor-help,
+      .provider-form .provider-draft-status,
+      .hint
+    ) {
+    background-color: rgba(14, 24, 48, 0.84);
+    border-color: rgba(132, 174, 232, 0.24);
+    color: var(--text);
+    box-shadow: var(--porcelain-lift);
+  }
+
+  /* 保留 screenplay-intake-actions 透明（回归测试硬断言） */
+  .reignix-desktop .screenplay-intake-actions {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .reignix-desktop :is(.lfw-head, .lfw-side, .projectbar, #workspace-tabs) {
+    background: rgba(10, 18, 38, 0.86);
+    border-color: rgba(132, 174, 232, 0.22);
+    color: var(--text);
+  }
+
+  /* 右侧小鱼创作助手舱全暗房适配（高遮蔽度磨砂深空玻璃，绝不透底重影） */
+  .reignix-desktop[data-desktop-theme] #assistant-rail {
+    background: linear-gradient(180deg, rgba(9, 16, 35, 0.98), rgba(7, 13, 29, 0.99)) !important;
+    border-left: 1px solid rgba(132, 174, 232, 0.26) !important;
+    box-shadow: -14px 0 38px rgba(2, 6, 18, 0.68);
+    backdrop-filter: var(--opal-no-blur, blur(22px) saturate(145%));
+  }
+
+  .reignix-desktop #assistant-rail .assistant-head strong {
+    color: #a5f3fc;
+    display: block;
+    font-size: min(var(--cp-size-control), 20px);
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .reignix-desktop #assistant-rail .assistant-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reignix-desktop #assistant-rail .assistant-head > div { min-inline-size: 0; }
+  .reignix-desktop #assistant-rail .cyber-xiaoyu-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    flex: none;
+    background-color: rgba(0, 229, 255, 0.14);
+    background-image: url('companion-assets/dafeiyu-expressions.png');
+    background-size: 300% auto;
+    background-position: 0% 8%;
+    background-repeat: no-repeat;
+    border: 1.5px solid rgba(0, 229, 255, 0.48);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.26);
+    transition: transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1);
+  }
+  .reignix-desktop #assistant-rail .cyber-xiaoyu-badge[data-mood='happy'] {
+    background-position: 50% 8%;
+    transform: scale(1.12);
+  }
+  .reignix-desktop #assistant-rail .cyber-xiaoyu-badge[data-mood='cheer'] {
+    background-position: 100% 8%;
+    transform: scale(1.12) rotate(-4deg);
+  }
+
+  .reignix-desktop #assistant-rail .assistant-welcome > .brand-character {
+    filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.45));
+  }
+  .reignix-desktop #assistant-rail .assistant-welcome p {
+    font-size: var(--cp-size-meta);
+    line-height: 1.55;
+    margin-block: 8px 12px;
+  }
+
+  .reignix-desktop
+    #assistant-rail
+    :is(
+      .assistant-session-bar select,
+      .assistant-session-bar button,
+      .assistant-permission-pill,
+      .assistant-approval-card,
+      .assistant-approval-card pre,
+      #companion-voice-call
+    ) {
+    color: var(--text) !important;
+    background: rgba(16, 28, 56, 0.9) !important;
+    border-color: rgba(132, 174, 232, 0.28) !important;
+  }
+
+  html[data-ui-theme='garden'] .reignix-desktop #assistant-rail .assistant-message {
+    background: rgba(20, 34, 66, 0.88) !important;
+    border: 1px solid rgba(132, 174, 232, 0.24) !important;
+    color: var(--text) !important;
+  }
+
+  html[data-ui-theme='garden'] .reignix-desktop #assistant-rail #assistant-input {
+    background: rgba(8, 15, 32, 0.9) !important;
+    color: var(--text) !important;
+    border-color: rgba(132, 174, 232, 0.28) !important;
+  }
+
+  .reignix-desktop #assistant-rail .companion-stage {
+    background: rgba(16, 28, 56, 0.86);
+    border-color: rgba(0, 229, 255, 0.3);
+  }
+  .reignix-desktop #assistant-rail .companion-stage-copy strong {
+    color: #e0f7ff;
+  }
+  .reignix-desktop #assistant-rail .companion-stage-copy > span[role='status'],
+  .reignix-desktop #assistant-rail .companion-eyebrow {
+    color: #93aed2;
+  }
+
+  /* 弹窗、对话框、语音通话、自检与写作状态徽章全暗房适配 */
+  .reignix-desktop
+    :is(
+      dialog,
+      #modal,
+      .lib-card-dialog,
+      .update-dialog,
+      .activation-dialog,
+      .mg-dialog,
+      .ci-dialog,
+      .companion-call-dialog,
+      .companion-voice-dialog,
+      .garden-comfort
+    ) {
+    background: rgba(12, 21, 42, 0.95);
+    color: var(--text);
+    border: 1px solid rgba(0, 229, 255, 0.34);
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(2, 6, 18, 0.72);
+  }
+
+  .reignix-desktop .companion-call-dialog :is([data-call-transcript], .call-explanation),
+  .reignix-desktop .update-dialog .update-notes {
+    color: var(--text) !important;
+  }
+
+  .reignix-desktop dialog::backdrop {
+    background: rgba(4, 9, 22, 0.68);
+  }
+
+  /* 状态色徽章（暗房发光柔底，绝不刺眼白底） */
+  .reignix-desktop
+    :is(
+      .wr-report-clear,
+      .wr-process-packaging,
+      .wr-phase-complete .wr-phase-mark,
+      .wr-start-draft-note,
+      .lf-market-choice[data-longform-market='ID'],
+      .runtime-check-badge[data-status='ready'],
+      .console-status.is-online,
+      .lfw-stage.is-done,
+      .lib-badge.is-stable
+    ) {
+    background: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(52, 211, 153, 0.45) !important;
+    color: #6ee7b7 !important;
+  }
+
+  .reignix-desktop
+    :is(
+      .wr-approval,
+      .wr-report-revise,
+      .wr-process-author,
+      .wr-current-issues,
+      .wr-manuscript-source-warning,
+      .badge.warn,
+      .runtime-check-badge[data-status='warning'],
+      .runtime-check-badge[data-status='unavailable']
+    ) {
+    background: rgba(251, 191, 36, 0.14) !important;
+    border-color: rgba(251, 191, 36, 0.42) !important;
+    color: #fde68a !important;
+  }
+
+  .reignix-desktop
+    :is(
+      .wr-execution-error,
+      .provider-draft-status.is-error,
+      .provider-form .modal-error:not(:empty),
+      #toast.error,
+      .runtime-check-badge[data-status='error'],
+      .runtime-check-badge[data-status='missing'],
+      .console-status.is-disabled,
+      #main .sj-canvas :is(.sc-message.error, .sc-generation.error)
+    ) {
+    background: rgba(251, 113, 133, 0.16) !important;
+    border-color: rgba(251, 113, 133, 0.46) !important;
+    color: #fda4af !important;
+  }
+
+  /* 暗房夜纸阅读视图（护眼柔和深空墨纸，拒绝强反差白屏） */
+  .reignix-desktop :is(.sj-reading-paper, .sj-article-preview__paper) {
+    color-scheme: dark;
+    background: rgba(13, 22, 42, 0.94);
+    color: #e6f0fc;
+    border-color: rgba(132, 174, 232, 0.26);
+    --text: #e6f0fc;
+    --muted: #95b0d4;
+    --panel2: rgba(20, 34, 66, 0.85);
+  }
+  .reignix-desktop
+    :is(.sj-reading-paper, .sj-article-preview__paper)
+    :is(h1, h2, h3, h4, h5, h6, strong) {
+    color: #f4fbff !important;
+  }
+  .reignix-desktop .sj-article-preview__paper :is(code, pre) {
+    background: rgba(8, 15, 32, 0.9);
+    color: #a5f3fc;
+    border-color: rgba(132, 174, 232, 0.24);
+  }
+
+  /* 纯 CSS 按压光感反馈（不污染内联 overflow 样式，零回流） */
+  .reignix-desktop button:active:not(:disabled) {
+    box-shadow:
+      0 1px 0 rgba(3, 7, 18, 0.9),
+      0 0 12px rgba(0, 229, 255, 0.26);
+  }
+
+  /* Ctrl+K 全局快捷直达命令面板 */
+  #cyber-cmd-dialog {
+    width: min(520px, calc(100vw - 28px));
+    padding: 0;
+    overflow: hidden;
+  }
+  #cyber-cmd-dialog .cyber-cmd-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(132, 174, 232, 0.22);
+    background: rgba(8, 15, 32, 0.72);
+  }
+  #cyber-cmd-dialog input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 4px 0;
+    box-shadow: none;
+  }
+  #cyber-cmd-dialog .cyber-cmd-list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 8px;
+    display: grid;
+    gap: 3px;
+  }
+  #cyber-cmd-dialog .cyber-cmd-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+  }
+  #cyber-cmd-dialog .cyber-cmd-item:hover,
+  #cyber-cmd-dialog .cyber-cmd-item:focus-visible {
+    background: rgba(0, 229, 255, 0.14);
+    border-color: rgba(0, 229, 255, 0.36);
+    color: #a5f3fc;
+  }
+  #cyber-cmd-dialog .cyber-cmd-route {
+    margin-left: auto;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* 设置页 5 个快捷标签保持单行紧凑，确保回归测试 width < 160 */
+  .reignix-desktop .studio-model-tabs > button {
+    font-size: 16.5px;
+    letter-spacing: 0.015em;
+    padding: 6px 11px;
+    white-space: nowrap;
+  }
+
+  /* ==========================================================================
+   * 全站功能区铺满工作区 + 排版呼吸感升级（消除窄栏居中两侧大留白与密集感）
+   * ========================================================================== */
+  .reignix-desktop.garden-scene {
+    --opal-main-padding: 18px;
+  }
+
+  .reignix-desktop.garden-scene .shell > #main {
+    padding: 18px 22px 28px;
+  }
+
+  .reignix-desktop.director-home #main > .studio-home,
+  .reignix-desktop #main .works-page,
+  .reignix-desktop #main .studio-settings,
+  .reignix-desktop #main .membership-page,
+  .reignix-desktop #main .developer-console,
+  .reignix-desktop #main .id-workbench,
+  .reignix-desktop #main .sp-form-page,
+  .reignix-desktop #main .video-jianying-page,
+  .reignix-desktop #main .rank-workbench,
+  .reignix-desktop #main .lf-start-dialog,
+  .reignix-desktop #main .wr-short-workbench,
+  .reignix-desktop #main .drama-workspace {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+  .reignix-desktop #main > .empty {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-block: clamp(24px, 5vh, 46px);
+  }
+  .reignix-desktop #main .lf-start-dialog {
+    background: #101a30;
+    color: var(--text);
+  }
+  .reignix-desktop #main .lf-start-dialog :is(.wr-lead, .wr-hint, .wr-field-label) {
+    color: #e0edfb;
+  }
+  .reignix-desktop #main .lf-start-dialog .lf-market-choice {
+    background: #143049;
+  }
+  .reignix-desktop #main .lf-start-dialog :is(input, select, textarea) {
+    background-color: #0d172c;
+  }
+
+  .reignix-desktop #main .membership-page {
+    padding: 10px 4px 28px;
+  }
+
+  .reignix-desktop #main .developer-console {
+    padding: 8px 4px 28px;
+  }
+
+  .reignix-desktop #main .id-workbench {
+    padding: clamp(10px, 1.5vw, 22px);
+  }
+
+  .reignix-desktop #main .id-player {
+    max-width: min(1240px, 100%);
+  }
+
+  .reignix-desktop #main :is(.route-header p, .novel-topic > label, .compact-hero p) {
+    max-width: none;
+  }
+
+  .reignix-desktop #main .wr-manuscript-text {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    font-family: var(--cp-font-kaiti) !important;
+    font-size: var(--cp-size-reading);
+    line-height: 1.9;
+    letter-spacing: var(--cp-letter-kaiti);
+  }
+
+  .reignix-desktop.director-home #main .studio-home .director-mast-copy {
+    width: min(68%, 920px);
+  }
+
+  @container (max-width: 500px) {
+    .reignix-desktop.director-home #main .studio-home .director-mast-copy {
+      width: 100%;
+    }
+  }
+
+  .reignix-desktop.director-home #main .studio-home .director-conversation {
+    padding: clamp(16px, 2cqi, 28px);
+    gap: 12px;
+  }
+
+  @media (min-width: 801px) and (max-width: 1100px) {
+    body.reignix-desktop.garden-scene {
+      --garden-sidebar: 196px;
+    }
+
+    .reignix-desktop.garden-scene .sidebar :is(nav button, nav summary, .sidebar-account button),
+    .reignix-desktop.garden-scene .sidebar-bottom #garden-comfort-toggle {
+      font-size: var(--cp-size-meta);
+      line-height: 1.4;
+      padding: 7px 8px;
+    }
+  }
+
+  @media (max-height: 760px) {
+    .reignix-desktop.director-home #main .home-creation-hero .director-masthead {
+      min-height: 120px;
+      padding-block: 14px;
+    }
+
+    .reignix-desktop.director-home #main .studio-home .director-conversation {
+      padding: 14px;
+      gap: 8px;
+    }
+
+    .reignix-desktop.director-home
+      #main
+      .studio-home
+      #home-team-history[hidden]
+      ~ .home-composer
+      #home-creation-prompt {
+      height: 104px;
+    }
+  }
+
+  .reignix-desktop.director-home #main .studio-home #home-team-history .assistant-message {
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+
+  .reignix-desktop .studio-home :is(.home-intel-copy, .home-feature-copy) {
+    padding: 16px 20px;
+    gap: 8px 10px;
+  }
+
+  .reignix-desktop .studio-home .home-below-composer {
+    gap: 18px;
+  }
+
+  .reignix-desktop .studio-home .home-below-composer > section {
+    padding: 18px 22px;
+  }
+
+  .reignix-desktop #main .works-split {
+    grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+  }
+
+  .reignix-desktop #main .works-recent {
+    padding: 18px 22px;
+    margin-bottom: 20px;
+  }
+
+  .reignix-desktop #main .works-toolbar {
+    padding: 14px 16px;
+    gap: 12px 16px;
+  }
+
+  .reignix-desktop #main button.works-row {
+    min-height: 72px;
+    padding: 14px 18px;
+    gap: 10px 14px;
+  }
+
+  .reignix-desktop #main button.works-row small {
+    margin-top: 5px;
+    line-height: 1.65;
+  }
+
+  .reignix-desktop #main .works-preview {
+    padding: 18px 22px;
+  }
+
+  .reignix-desktop #main .works-preview :is(p, dd, li) {
+    line-height: 1.85;
+  }
+
+  .reignix-desktop #main .studio-settings :is(.grid, .studio-settings-models) {
+    gap: 18px;
+  }
+
+  .reignix-desktop #main :is(.panel, .lfw-card, .rank-results) {
+    padding: 18px 22px;
+  }
+
+  .reignix-desktop #main .rx-rank-row {
+    padding: 14px 12px;
+    gap: 12px 16px;
+  }
+
+  /* 严格尊重减少透明与减少动画无障碍选项（确保 home-directions 回归测试 100% 通过） */
+  @media (prefers-reduced-transparency: reduce) {
+    .reignix-desktop[data-desktop-theme] .desktop-titlebar,
+    .reignix-desktop[data-desktop-theme].garden-scene .sidebar,
+    .reignix-desktop[data-desktop-theme].garden-scene .shell > .topbar,
+    .reignix-desktop[data-desktop-theme] #assistant-rail,
+    .reignix-desktop.director-home #main .studio-home .home-composer::before,
+    .reignix-desktop[data-desktop-theme] #home-composer-dialog {
+      backdrop-filter: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reignix-desktop .studio-home .home-composer,
+    .reignix-desktop .studio-home .release-entry,
+    .reignix-desktop .studio-home .home-feature-card {
+      transform: none !important;
+    }
+  }
+}

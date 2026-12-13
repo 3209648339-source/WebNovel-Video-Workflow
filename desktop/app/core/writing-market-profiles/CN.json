@@ -1,0 +1,35 @@
+{
+  "schema": "shengjiang.market-profile.v1",
+  "id": "CN",
+  "label": "中国",
+  "version": "cn-20261101.1",
+  "bodyLanguage": "zh",
+  "languageVariant": "zh-CN",
+  "countUnit": "characters",
+  "displayCountUnit": "有效正文字符",
+  "status": "existing_runtime",
+  "productionAllowed": true,
+  "styleValidation": "existing_chinese_system_not_reassessed_by_this_profile",
+  "nativeHumanReviewClaimed": false,
+  "defaultChapterRange": [
+    2000,
+    3500
+  ],
+  "explicitLengthRequired": false,
+  "inheritsMarket": null,
+  "guideByKind": {
+    "short": "short-fiction",
+    "long": "long-fiction"
+  },
+  "skillByKind": {
+    "short": "fiction-craft",
+    "long": "longform-craft"
+  },
+  "evidenceIds": [
+    "CN-USER-134"
+  ],
+  "notes": [
+    "中国中短篇与长篇仍各用自己的工作流。",
+    "中文默认篇幅只适用CN，不能作为其他市场的缺省值。"
+  ]
+}

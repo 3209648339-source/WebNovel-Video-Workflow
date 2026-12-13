@@ -1,0 +1,71 @@
+{
+  "source": "https://index.commoncrawl.org/CC-MAIN-2026-39/20260908150402id_/https://www.shuqi.com/rank",
+  "archive": {
+    "filename": "crawl-data/CC-MAIN-2026-39/segments/1788492699814.51/warc/CC-MAIN-20260908144316-20260908174316-00703.warc.gz",
+    "offset": "822499212",
+    "length": "177887",
+    "digest": "G6IHQTB2MLIWAXV7DBKEJ2EP4KEI5IFR"
+  },
+  "top": [
+    {
+      "id": "9005844",
+      "rank": 1,
+      "title": "村野乱事",
+      "author": "黄金水饺"
+    },
+    {
+      "id": "8994349",
+      "rank": 2,
+      "title": "末世：播种女神暴击，亿倍返还",
+      "author": "甲无猜"
+    },
+    {
+      "id": "9136773",
+      "rank": 3,
+      "title": "大明：朕，崇祯，只想摆烂",
+      "author": "丁灵司"
+    },
+    {
+      "id": "9218495",
+      "rank": 4,
+      "title": "国家爸爸请接收，我抓几个丧尸你研究",
+      "author": "摇鑫鑫"
+    },
+    {
+      "id": "9214197",
+      "rank": 5,
+      "title": "乡村荒年：美艳寡嫂顿顿管我大白馒头",
+      "author": "无人扶我"
+    },
+    {
+      "id": "9022782",
+      "rank": 6,
+      "title": "怯弄春潮",
+      "author": "动心魔"
+    },
+    {
+      "id": "9334114",
+      "rank": 7,
+      "title": "冷婚三年捂不热，潇洒退场后渣前夫悔疯",
+      "author": "小羊晴天"
+    },
+    {
+      "id": "8977610",
+      "rank": 8,
+      "title": "村色撩人",
+      "author": "黄泉百鬼"
+    },
+    {
+      "id": "9298586",
+      "rank": 9,
+      "title": "卧底，大哥死了，大嫂让我接手",
+      "author": "卖爆款的小男孩"
+    },
+    {
+      "id": "9257290",
+      "rank": 10,
+      "title": "末世修罗场？恶女她只想暴扣丧尸",
+      "author": "千青丝"
+    }
+  ]
+}

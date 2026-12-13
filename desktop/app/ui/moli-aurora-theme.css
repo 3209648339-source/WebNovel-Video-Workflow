@@ -1,0 +1,3294 @@
+/* ============================================================================
+ * 墨鲤（REIGNIX）· 星海流霞 (Aurora) 全站正式设计系统
+ * 严格对齐 design-system/ 定稿蓝图：
+ *   1. 白昼晴空星海（默认）+ 暗夜深邃星海（一键切换，联动原生标题栏）
+ *   2. 50px 极简顶栏 + 218px↔64px 左侧三层裸图标导航 + 贴边胶囊收起把手 + 底部单行账号齿轮
+ *   3. 首页 Bento 栅格：执笔成篇光影自生 Hero + 通知 + 星海星历星晶打卡/悬浮锦鲤 + 5大画报卡片 + 垂直更新时间轴
+ *   4. 8 大全局设置（含极简 模型用途 / 外 Agent 助手）+ 小鱼助手多态独立窗体 + 情报网「晶幕研报」 + 9页星海换装
+ * ============================================================================ */
+
+@media (forced-colors: none) {
+  :root {
+    --moli-titlebar-h: 50px;
+    --moli-sidebar-w: 218px;
+  }
+
+  :root,
+  html[data-moli-theme='light'],
+  html[data-moli-theme='light'][data-ui-theme='garden'],
+  body[data-palette='aurora'],
+  body.reignix-desktop[data-desktop-theme][data-mode='light'],
+  html[data-moli-theme='light'] body.reignix-desktop[data-desktop-theme],
+  html[data-moli-theme='light'] body.reignix-desktop[data-rx-department]:not(.garden-focus) {
+    color-scheme: light;
+    --bg-paper: #ffffff;
+    --moli-edge-line: #9abedb;
+    --moli-edge-focus: #367099;
+    --moli-edge-shadow: inset 0 1px 0 #ffffffd9, 0 0 0 1px #bbd7e642, 0 7px 20px -8px #628bb257;
+    --font-sans: 'PingFang SC', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Songti SC', 'Noto Serif SC', 'STSong', 'SimSun', Georgia, serif;
+    --font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace;
+    --font-num: 'DIN Alternate', 'Bahnschrift', 'Segoe UI Variable Display', 'Inter', sans-serif;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
+
+    /* Semantic Domain Accents */
+    --dom-settings: #0284c7;
+    --dom-settings-soft: rgba(2, 132, 199, 0.11);
+    --dom-intel: #0284c7;
+    --dom-intel-soft: rgba(2, 132, 199, 0.11);
+    --dom-text: #d97706;
+    --dom-text-soft: rgba(217, 119, 6, 0.12);
+    --dom-video: #e11d48;
+    --dom-video-soft: rgba(225, 29, 72, 0.10);
+    --dom-edit: #4f46e5;
+    --dom-edit-soft: rgba(79, 70, 229, 0.11);
+    --dom-interactive: #7c3aed;
+    --dom-interactive-soft: rgba(124, 58, 237, 0.11);
+
+    /* Aurora Light Surface Tokens */
+    --bg-canvas: #f2f5fb;
+    --bg-canvas-grad:
+      radial-gradient(circle at 10% 10%, rgba(14, 165, 233, 0.12) 0%, transparent 42%),
+      radial-gradient(circle at 86% 14%, rgba(139, 92, 246, 0.11) 0%, transparent 44%),
+      radial-gradient(circle at 50% 92%, rgba(244, 63, 94, 0.06) 0%, transparent 44%),
+      #f3f6fc;
+    --bg-sidebar: rgba(255, 255, 255, 0.96);
+    --bg-topbar: rgba(255, 255, 255, 0.97);
+    --bg-card: rgba(255, 255, 255, 0.96);
+    --bg-card-subtle: #f1f5fb;
+    --bg-active: rgba(2, 132, 199, 0.10);
+    --border: rgba(213, 223, 238, 0.85);
+    --border-strong: #cdd9ea;
+    --line-hair: rgba(15, 23, 42, 0.07);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #78889e;
+    --accent: #0284c7;
+    --accent-2: #7c3aed;
+    --accent-grad: linear-gradient(125deg, #0284c7 0%, #4f46e5 58%, #9333ea 100%);
+    --accent-line: linear-gradient(90deg, #0ea5e9 0%, #6366f1 55%, #a855f7 100%);
+    --accent-soft: rgba(2, 132, 199, 0.11);
+    --btn-bg: linear-gradient(135deg, #0284c7 0%, #4f46e5 65%, #7c3aed 100%);
+    --btn-shadow: var(--moli-edge-shadow);
+    --notice-bg: linear-gradient(122deg, rgba(232, 244, 255, 0.94) 0%, rgba(238, 242, 255, 0.92) 54%, rgba(248, 241, 255, 0.94) 100%);
+    --hero-fade: linear-gradient(90deg, rgba(246, 250, 255, 0.92) 0%, rgba(246, 250, 255, 0.68) 34%, rgba(246, 250, 255, 0.12) 56%, rgba(246, 250, 255, 0) 76%);
+    --wide-fade: linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.82) 42%, rgba(255, 255, 255, 0.16) 66%, rgba(255, 255, 255, 0) 86%);
+    --radius-card: 16px;
+    --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 18px rgba(79, 70, 229, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --shadow-hover: var(--moli-edge-shadow);
+    --up: #059669;
+    --up-soft: rgba(5, 150, 105, 0.11);
+    --down: #e11d48;
+    --down-soft: rgba(225, 29, 72, 0.10);
+
+    /* Legacy REIGNIX Variable Bridge (ensures every inner module inherits crisp Light Aurora!) */
+    --bg: #f3f6fc;
+    --panel: #ffffff;
+    --panel2: #f8fafd;
+    --surface: #ffffff;
+    --soft: #eef3fb;
+    --line: #e2eaf6;
+    --text: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --workbench-sticky-surface: #ffffff;
+    --accent2: #6366f1;
+    --neon: #0284c7;
+    --cobalt: #2563eb;
+    --iris: #6366f1;
+    --accent-hover: rgba(2, 132, 199, 0.16);
+    --accent-border: var(--moli-edge-line);
+    --on-accent: #ffffff;
+    --desktop-ink: #0f172a;
+    --desktop-rail: #ffffff;
+    --desktop-title: #ffffff;
+    --good: #059669;
+    --danger: #e11d48;
+    --porcelain-command: #4f46e5;
+    --porcelain-command-hover: #4338ca;
+    --porcelain-paper: #ffffff;
+    --porcelain-inset: #f4f7fc;
+    --porcelain-good-bg: rgba(16, 185, 129, 0.12);
+    --porcelain-danger-bg: rgba(225, 29, 72, 0.10);
+    --porcelain-warning: #d97706;
+    --porcelain-warning-bg: rgba(245, 158, 11, 0.12);
+    --porcelain-focus: #4f46e5;
+    --porcelain-lift: 0 2px 8px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(37, 99, 235, 0.05);
+    --porcelain-soft-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    --porcelain-active-marker: none;
+    --porcelain-canvas: var(--bg-canvas-grad);
+    --porcelain-rail: #ffffff;
+    --porcelain-top: rgba(255, 255, 255, 0.96);
+    --rx-ink: #0f172a;
+    --rx-panel: #ffffff;
+    --rx-rim: var(--moli-edge-line);
+    --rx-tint: rgba(2, 132, 199, 0.08);
+    --rx-light: rgba(14, 165, 233, 0.12);
+    --rx-reflect: rgba(99, 102, 241, 0.10);
+  }
+
+  /* ================= DARK AURORA THEME ================= */
+  html[data-moli-theme='dark'],
+  html[data-moli-theme='dark'][data-ui-theme='garden'],
+  body[data-mode='dark'],
+  body.reignix-desktop[data-desktop-theme][data-mode='dark'],
+  html[data-moli-theme='dark'] body.reignix-desktop[data-desktop-theme],
+  html[data-moli-theme='dark'] body.reignix-desktop[data-rx-department]:not(.garden-focus) {
+    color-scheme: dark;
+    --bg-paper: #162138;
+    --moli-edge-line: #668aa8;
+    --moli-edge-focus: #9aceef;
+    --moli-edge-shadow: inset 0 1px 0 #d9ebff33, 0 0 0 1px #9bbcd430, 0 7px 20px -8px #719dc352;
+    --bg-canvas: #0b1120;
+    --bg-canvas-grad:
+      radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 44%),
+      radial-gradient(circle at 86% 16%, rgba(124, 58, 237, 0.16) 0%, transparent 44%),
+      radial-gradient(circle at 52% 92%, rgba(99, 102, 241, 0.10) 0%, transparent 46%),
+      #0b1120;
+    --bg-sidebar: rgba(14, 21, 37, 0.98);
+    --bg-topbar: rgba(14, 21, 37, 0.98);
+    --bg-card: rgba(20, 29, 49, 0.94);
+    --bg-card-subtle: #18233a;
+    --bg-active: rgba(56, 189, 248, 0.14);
+    --border: rgba(56, 76, 114, 0.65);
+    --border-strong: #324468;
+    --line-hair: rgba(226, 232, 240, 0.08);
+    --text-primary: #f3f6fb;
+    --text-secondary: #b7c5da;
+    --text-muted: #7f91ab;
+    --accent: #38bdf8;
+    --accent-2: #a78bfa;
+    --accent-grad: linear-gradient(125deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+    --accent-line: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+    --accent-soft: rgba(56, 189, 248, 0.16);
+    --btn-bg: linear-gradient(135deg, #0284c7 0%, #4f46e5 58%, #7c3aed 100%);
+    --btn-shadow: var(--moli-edge-shadow);
+    --notice-bg: linear-gradient(120deg, rgba(19, 36, 62, 0.94) 0%, rgba(28, 33, 66, 0.94) 60%, rgba(44, 29, 66, 0.88) 100%);
+    --hero-fade: linear-gradient(92deg, rgba(14, 21, 37, 0.95) 0%, rgba(14, 21, 37, 0.80) 44%, rgba(14, 21, 37, 0.22) 70%, rgba(14, 21, 37, 0.04) 100%);
+    --wide-fade: linear-gradient(92deg, rgba(18, 27, 45, 0.95) 0%, rgba(18, 27, 45, 0.80) 44%, rgba(18, 27, 45, 0.20) 70%, rgba(18, 27, 45, 0.04) 100%);
+    --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 20px rgba(0, 0, 0, 0.36);
+    --shadow-hover: var(--moli-edge-shadow);
+    --up: #34d399;
+    --up-soft: rgba(52, 211, 153, 0.14);
+    --down: #fb7185;
+    --down-soft: rgba(251, 113, 133, 0.14);
+
+    --dom-settings: #38bdf8;
+    --dom-settings-soft: rgba(56, 189, 248, 0.16);
+    --dom-intel: #38bdf8;
+    --dom-intel-soft: rgba(56, 189, 248, 0.16);
+    --dom-text: #fbbf24;
+    --dom-text-soft: rgba(251, 191, 36, 0.16);
+    --dom-video: #fb7185;
+    --dom-video-soft: rgba(251, 113, 133, 0.16);
+    --dom-edit: #818cf8;
+    --dom-edit-soft: rgba(129, 140, 248, 0.16);
+    --dom-interactive: #c084fc;
+    --dom-interactive-soft: rgba(192, 132, 252, 0.16);
+
+    /* Legacy Bridge Dark */
+    --bg: #0b1120;
+    --panel: #141d31;
+    --panel2: #18233a;
+    --surface: #141d31;
+    --soft: #1c2944;
+    --line: rgba(56, 76, 114, 0.62);
+    --text: #f3f6fb;
+    --muted: #b7c5da;
+    --subtle: #7f91ab;
+    --workbench-sticky-surface: #141d31;
+    --accent2: #818cf8;
+    --neon: #38bdf8;
+    --cobalt: #60a5fa;
+    --iris: #818cf8;
+    --accent-hover: rgba(56, 189, 248, 0.22);
+    --accent-border: var(--moli-edge-line);
+    --on-accent: #ffffff;
+    --desktop-ink: #f3f6fb;
+    --desktop-rail: #0e1525;
+    --desktop-title: #0e1525;
+    --good: #34d399;
+    --danger: #fb7185;
+    --porcelain-command: #38bdf8;
+    --porcelain-command-hover: #7dd3fc;
+    --porcelain-paper: #141d31;
+    --porcelain-inset: #0e1525;
+    --porcelain-good-bg: rgba(52, 211, 153, 0.16);
+    --porcelain-danger-bg: rgba(251, 113, 133, 0.16);
+    --porcelain-warning: #fbbf24;
+    --porcelain-warning-bg: rgba(251, 191, 36, 0.16);
+    --porcelain-focus: #38bdf8;
+    --porcelain-lift: 0 8px 24px rgba(0, 0, 0, 0.36);
+    --porcelain-soft-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+    --porcelain-active-marker: none;
+    --porcelain-canvas: var(--bg-canvas-grad);
+    --porcelain-rail: #0e1525;
+    --porcelain-top: rgba(14, 21, 37, 0.96);
+    --rx-ink: #f3f6fb;
+    --rx-panel: #141d31;
+    --rx-rim: var(--moli-edge-line);
+    --rx-tint: rgba(56, 189, 248, 0.14);
+    --rx-light: rgba(56, 189, 248, 0.18);
+    --rx-reflect: rgba(129, 140, 248, 0.18);
+  }
+
+  /* ============================================================================
+   * 1. ROOT SHELL LAYOUT (ZERO DARK COSMIC BLEED, 50px TOPBAR + 218px SIDEBAR)
+   * ============================================================================ */
+  html,
+  body.reignix-desktop,
+  body.reignix-desktop[data-desktop-theme],
+  body.reignix-desktop[data-rx-department] {
+    font-family: var(--font-sans) !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+    color: var(--text-primary) !important;
+    background: var(--bg-canvas-grad) !important;
+    background-image: var(--bg-canvas-grad) !important;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-stroke-width: 0 !important;
+  }
+
+  body.reignix-desktop::before,
+  body.reignix-desktop::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+  }
+
+  body.reignix-desktop {
+    display: grid !important;
+    grid-template-columns: var(--moli-sidebar-w) minmax(0, 1fr) auto !important;
+    grid-template-rows: var(--moli-titlebar-h) minmax(0, 1fr) !important;
+    height: 100vh !important;
+    width: 100vw !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body.reignix-desktop.sidebar-collapsed {
+    --moli-sidebar-w: 64px !important;
+  }
+
+  body.reignix-desktop.assistant-collapsed {
+    grid-template-columns: var(--moli-sidebar-w) minmax(0, 1fr) 0px !important;
+  }
+
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) {
+    grid-template-columns: var(--assistant-resized-width, 420px) var(--moli-sidebar-w) minmax(0, 1fr) !important;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) .desktop-titlebar {
+    grid-column: 2 / -1 !important;
+    grid-row: 1 !important;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) #primary-sidebar.sidebar {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) #assistant-rail.assistant-rail {
+    grid-column: 1 !important;
+    grid-row: 1 / -1 !important;
+    height: 100vh !important;
+    border-left: none !important;
+    border-right: 1px solid var(--border-strong) !important;
+    box-shadow: 4px 0 22px rgba(15, 23, 42, 0.06) !important;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) .shell {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+  }
+
+  /* 50px Moli Aurora Topbar */
+  .desktop-titlebar {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    height: var(--moli-titlebar-h) !important;
+    min-height: var(--moli-titlebar-h) !important;
+    max-height: var(--moli-titlebar-h) !important;
+    background: var(--bg-topbar) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    position: relative !important;
+    z-index: 40 !important;
+    -webkit-app-region: drag;
+    user-select: none;
+  }
+
+  .desktop-titlebar-content {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 144px 0 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .desktop-identity {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: var(--moli-sidebar-w) !important;
+    height: 100% !important;
+    padding: 0 14px !important;
+    border-right: 1px solid var(--border) !important;
+    flex-shrink: 0 !important;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+    transition: width 0.26s var(--ease-out), padding 0.26s var(--ease-out);
+  }
+  body.reignix-desktop.sidebar-collapsed .desktop-identity {
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+  body.reignix-desktop.sidebar-collapsed .moli-brand-title {
+    display: none !important;
+  }
+
+  .moli-mascot-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    border: none !important;
+    overflow: visible;
+    flex-shrink: 0;
+  }
+  .moli-mascot-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.14));
+  }
+  .desktop-identity .moli-mascot-badge {
+    width: 34px;
+    height: 34px;
+  }
+  .moli-brand-title {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em !important;
+    color: var(--text-primary) !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  .desktop-release {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 100% !important;
+    -webkit-app-region: no-drag;
+  }
+
+  /* Zero-Border 26px Moon/Sun Toggle */
+  .moli-theme-btn {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-spring) !important;
+  }
+  .moli-theme-btn:hover {
+    transform: scale(1.12);
+    background: transparent !important;
+  }
+  .moli-theme-btn:active {
+    transform: scale(0.94);
+  }
+
+  /* Topbar Xiaoyu Agent Pill */
+  .moli-agent-pill {
+    height: 30px !important;
+    padding: 0 11px 0 5px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(2, 132, 199, 0.26) !important;
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-family: var(--font-sans) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-spring) !important;
+  }
+  .moli-agent-pill .moli-mascot-badge {
+    width: 20px;
+    height: 20px;
+  }
+  .moli-agent-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.24);
+  }
+  body[data-mode='dark'] .moli-agent-pill {
+    background: rgba(56, 189, 248, 0.14) !important;
+    border-color: rgba(56, 189, 248, 0.36) !important;
+    color: #e0f2fe !important;
+  }
+  .moli-agent-pill:hover,
+  .moli-agent-pill.active {
+    background: var(--btn-bg) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: var(--moli-edge-shadow) !important;
+  }
+  .moli-agent-pill:hover .moli-agent-dot,
+  .moli-agent-pill.active .moli-agent-dot {
+    background: #a7f3d0;
+  }
+
+  /* Update Button + Version Badge */
+  .desktop-release #check-updates {
+    height: 30px !important;
+    padding: 0 11px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(217, 119, 6, 0.34) !important;
+    background: linear-gradient(125deg, rgba(245, 158, 11, 0.14) 0%, rgba(234, 88, 12, 0.10) 100%) !important;
+    color: #b45309 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    box-shadow: none !important;
+  }
+  body[data-mode='dark'] .desktop-release #check-updates {
+    color: #fbbf24 !important;
+    border-color: rgba(251, 191, 36, 0.38) !important;
+  }
+  .desktop-release #check-updates:hover {
+    background: var(--bg-active) !important;
+    color: var(--moli-edge-focus) !important;
+    border-color: var(--moli-edge-line) !important;
+    box-shadow: var(--moli-edge-shadow) !important;
+  }
+  .desktop-release #check-updates .online-dot {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: #ea580c !important;
+    box-shadow: 0 0 0 2.5px rgba(234, 88, 12, 0.22) !important;
+  }
+  .desktop-release .version {
+    font-family: var(--font-mono) !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+    background: var(--bg-card-subtle) !important;
+    border: 1px solid var(--border) !important;
+    padding: 2px 8px !important;
+    border-radius: 999px !important;
+  }
+
+  /* ============================================================================
+   * 2. SIDEBAR (218px ↔ 64px, EDGE COLLAPSE PILL, 23 BARE ICONS, SINGLE-ROW FOOTER)
+   * ============================================================================ */
+  #primary-sidebar.sidebar {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: var(--moli-sidebar-w) !important;
+    min-width: var(--moli-sidebar-w) !important;
+    max-width: var(--moli-sidebar-w) !important;
+    height: calc(100vh - var(--moli-titlebar-h)) !important;
+    background: var(--bg-sidebar) !important;
+    border: none !important;
+    border-right: 1px solid var(--border) !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    z-index: 25 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+  /* Keep sidebar visible in 64px icon-rail when collapsed so edge toggle stays reachable */
+  #primary-sidebar.sidebar[hidden] {
+    display: flex !important;
+  }
+
+  .moli-sb-edge-toggle {
+    position: absolute !important;
+    right: -10px !important;
+    top: 46% !important;
+    transform: translateY(-50%) !important;
+    width: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--border-strong) !important;
+    background: var(--bg-card) !important;
+    color: var(--text-muted) !important;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.10) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 35 !important;
+    overflow: hidden !important;
+    transition: color 0.18s ease, border-color 0.18s ease, transform 0.22s var(--ease-spring) !important;
+  }
+  .moli-sb-edge-toggle .sidebar-toggle-label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  .moli-sb-edge-toggle:hover {
+    color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    transform: translateY(-50%) scale(1.06) !important;
+  }
+  .moli-sb-edge-toggle svg {
+    transition: transform 0.26s var(--ease-out);
+  }
+  body.reignix-desktop.sidebar-collapsed .moli-sb-edge-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  #primary-sidebar #nav {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 12px 10px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+  }
+  body.reignix-desktop.sidebar-collapsed #primary-sidebar #nav {
+    padding: 12px 8px 10px !important;
+  }
+
+  #primary-sidebar #nav button,
+  #primary-sidebar #nav summary {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    border: none !important;
+    background: transparent !important;
+    border-radius: 10px !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-sans) !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    list-style: none !important;
+    position: relative !important;
+    transition: background 0.16s ease, color 0.16s ease !important;
+  }
+  #primary-sidebar #nav summary::-webkit-details-marker {
+    display: none !important;
+  }
+  #primary-sidebar #nav > button,
+  #primary-sidebar #nav > details > summary {
+    height: 40px !important;
+    padding: 0 12px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+  }
+  #primary-sidebar #nav .nav-children > button,
+  #primary-sidebar #nav .nav-children > details > summary {
+    height: 34px !important;
+    padding: 0 12px 0 32px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+  }
+  #primary-sidebar #nav .nav-children .nav-children > button {
+    height: 31px !important;
+    padding: 0 12px 0 48px !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+  }
+
+  /* Subtle right chevron on collapsible groups */
+  #primary-sidebar #nav summary::after {
+    content: '›';
+    margin-left: auto;
+    font-size: 15px;
+    line-height: 1;
+    color: var(--text-muted);
+    transition: transform 0.22s var(--ease-out);
+  }
+  #primary-sidebar #nav details[open] > summary::after {
+    transform: rotate(90deg);
+    color: var(--accent);
+  }
+
+  #primary-sidebar #nav button:hover,
+  #primary-sidebar #nav summary:hover {
+    background: rgba(148, 163, 184, 0.11) !important;
+    color: var(--text-primary) !important;
+  }
+  #primary-sidebar #nav button.active {
+    background: var(--bg-active) !important;
+    color: var(--accent) !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+  }
+  #primary-sidebar #nav button.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    bottom: 7px;
+    width: 3.5px;
+    border-radius: 0 4px 4px 0;
+    background: var(--accent-grad);
+  }
+
+  #primary-sidebar #nav {
+    --nav-icon-box: 20px;
+  }
+  #primary-sidebar #nav .nav-children {
+    --nav-icon-box: 16px;
+  }
+  #primary-sidebar #nav .nav-children .nav-children {
+    --nav-icon-box: 14px;
+  }
+  #primary-sidebar #nav .moli-bare-ico {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: var(--nav-icon-box) !important;
+    height: var(--nav-icon-box) !important;
+    flex: 0 0 var(--nav-icon-box) !important;
+  }
+
+  /* Collapsed Sidebar 64px Icon-Rail */
+  body.reignix-desktop.sidebar-collapsed #primary-sidebar #nav .nav-label,
+  body.reignix-desktop.sidebar-collapsed #primary-sidebar #nav :is(button, summary)::after,
+  body.reignix-desktop.sidebar-collapsed .moli-sb-user-meta {
+    display: none !important;
+  }
+  body.reignix-desktop.sidebar-collapsed #primary-sidebar #nav > * {
+    flex-shrink: 0;
+  }
+  body.reignix-desktop.sidebar-collapsed #primary-sidebar #nav :is(button, summary) {
+    padding: 0 !important;
+    justify-content: center !important;
+    font-size: 0 !important;
+    gap: 0 !important;
+  }
+  body.reignix-desktop.sidebar-collapsed #primary-sidebar #nav details[open] > summary,
+  body.reignix-desktop.sidebar-collapsed #primary-sidebar #nav summary.has-current {
+    background: var(--bg-active) !important;
+  }
+  body.reignix-desktop.sidebar-collapsed #primary-sidebar #nav .nav-children {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  body.reignix-desktop.sidebar-collapsed #primary-sidebar #nav .nav-children :is(button, summary) {
+    height: 36px !important;
+    min-height: 36px !important;
+    margin-block: 1px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body.reignix-desktop.sidebar-collapsed #primary-sidebar #nav details[open] > .nav-children {
+      animation: moli-nav-reveal 140ms ease-out;
+    }
+  }
+  @keyframes moli-nav-reveal {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Bottom-Left Single-Row Utility Dock */
+  .sidebar-bottom.moli-sb-footer {
+    flex-shrink: 0 !important;
+    padding: 10px !important;
+    border-top: 1px solid var(--border) !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+  .sidebar-account.moli-sb-util-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  body.reignix-desktop.sidebar-collapsed .sidebar-account.moli-sb-util-row {
+    flex-direction: column !important;
+  }
+  .moli-sb-user-btn {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    padding: 0 8px 0 6px !important;
+    border-radius: 10px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+  .moli-sb-user-btn:hover,
+  .moli-sb-user-btn.active {
+    background: var(--bg-card-subtle) !important;
+    border-color: var(--border) !important;
+  }
+  body.reignix-desktop.sidebar-collapsed .moli-sb-user-btn {
+    flex: none !important;
+    width: 38px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+  .moli-sb-avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+  #moli-member-mark:not([hidden]) {
+    position: absolute;
+    right: -3px;
+    bottom: -2px;
+    box-sizing: border-box;
+    width: 13px;
+    height: 13px;
+    border: 1px solid var(--bg-paper, Canvas);
+    border-radius: 50%;
+    color: light-dark(#753e0b, #ffdc83);
+    background: light-dark(#ffe5a4, #583a0c);
+    pointer-events: none;
+  }
+  #moli-member-mark[hidden] { display: none; }
+  #moli-member-mark svg { display: block; width: 100%; height: 100%; }
+  .moli-sb-user-av {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--accent-grad);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .moli-sb-user-meta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.22;
+  }
+  .moli-sb-user-meta strong {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .moli-sb-user-meta span {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .moli-sb-set-btn {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+  .moli-sb-set-btn:hover,
+  .moli-sb-set-btn.active {
+    background: var(--bg-active) !important;
+    color: var(--accent) !important;
+    border-color: var(--border) !important;
+  }
+
+  /* ============================================================================
+   * 3. MAIN SHELL + CLEAN CONTEXTUAL TOPBAR (ZERO LEGACY MARGIN OFFSET!)
+   * ============================================================================ */
+  .shell {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: calc(100vh - var(--moli-titlebar-h)) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: var(--bg-canvas-grad) !important;
+  }
+
+  body.director-home .shell > .topbar {
+    display: none !important;
+  }
+
+  .shell > .topbar {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 0 20px !important;
+    background: var(--bg-topbar) !important;
+    border-bottom: 1px solid var(--border) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    z-index: 10 !important;
+    box-shadow: none !important;
+  }
+  .shell > .topbar #assistant-toggle {
+    display: none !important;
+  }
+  .shell > .topbar .breadcrumbs {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: var(--text-secondary) !important;
+  }
+
+  #main {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 18px 24px 40px !important;
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    box-sizing: border-box !important;
+  }
+
+  body.director-home #main {
+    padding: 18px 24px 44px !important;
+  }
+  #main:has(.lf-start-dialog.wr-start-page) {
+    padding: 0 24px !important;
+  }
+
+  #assistant-restore {
+    display: none !important;
+  }
+
+  /* ============================================================================
+   * 4. EXACT 墨鲤 BENTO HOMEPAGE (HERO + NOTICE + 星海星历 + 5 ART CARDS + TIMELINE)
+   * ============================================================================ */
+  .studio-home.moli-home-canvas {
+    max-width: 1380px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+
+  /* Slim Legacy Workspace Notice (tucked cleanly below Bento grid, never pushing hero down) */
+  #home-legacy-workspace.moli-legacy-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px !important;
+    margin: 18px 0 0 !important;
+    border-radius: 12px !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-card) !important;
+  }
+  #home-legacy-workspace.moli-legacy-strip[hidden] {
+    display: none !important;
+  }
+  #home-legacy-workspace.moli-legacy-strip h3 {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    color: var(--text-primary) !important;
+  }
+  #home-legacy-workspace.moli-legacy-strip p {
+    font-size: 12px !important;
+    margin: 2px 0 0 !important;
+    color: var(--text-secondary) !important;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+  }
+  .col-12 { grid-column: span 12; }
+  .col-7 { grid-column: span 7; }
+  .col-6 { grid-column: span 6; }
+  .col-5 { grid-column: span 5; }
+  .col-3 { grid-column: span 3; }
+  .row-2 { grid-row: span 2; }
+
+  .b-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.2s ease;
+  }
+  .b-card.clickable {
+    cursor: pointer;
+  }
+  .b-card.clickable:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+    border-color: var(--moli-edge-line);
+    box-shadow: var(--moli-edge-shadow);
+  }
+  .dom-settings { --card-accent: var(--dom-settings); --card-soft: var(--dom-settings-soft); }
+  .dom-intel    { --card-accent: var(--dom-intel); --card-soft: var(--dom-intel-soft); }
+  .dom-text     { --card-accent: var(--dom-text); --card-soft: var(--dom-text-soft); }
+  .dom-video    { --card-accent: var(--dom-video); --card-soft: var(--dom-video-soft); }
+  .dom-edit     { --card-accent: var(--dom-edit); --card-soft: var(--dom-edit-soft); }
+
+  /* Hero Card (执笔成篇，光影自生) */
+  .hero-card {
+    min-height: 314px;
+    padding: 24px 28px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    z-index: 0;
+  }
+  .hero-mask {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--hero-fade);
+  }
+  .hero-body {
+    position: relative;
+    z-index: 2;
+    max-width: 54%;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+  }
+  .hero-eyebrow .moli-mascot-badge {
+    width: 34px;
+    height: 34px;
+  }
+  .hero-eyebrow-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.28;
+  }
+  .hero-eyebrow-meta strong {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+  }
+  .hero-eyebrow-meta span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .hero-h1 {
+    font-size: clamp(32px, 3.1vw, 42px) !important;
+    font-weight: 900 !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--text-primary) !important;
+    margin: 24px 0 0 !important;
+  }
+  .hero-h1 em {
+    font-style: normal;
+    color: var(--accent);
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+    line-height: 1.5 !important;
+    margin: 12px 0 0 !important;
+    white-space: nowrap;
+  }
+  .hero-greet {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 5px 12px 5px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 2px 10px rgba(79, 70, 229, 0.06);
+  }
+  body[data-mode='dark'] .hero-greet {
+    background: rgba(15, 23, 42, 0.72);
+    border-color: rgba(148, 163, 184, 0.22);
+    color: var(--text-secondary);
+  }
+  .hero-greet-ico {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Notice Card */
+  .notice-card {
+    background: var(--notice-bg);
+    padding: 15px 20px;
+    min-height: 98px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid rgba(196, 212, 245, 0.75);
+  }
+  body[data-mode='dark'] .notice-card {
+    border-color: rgba(99, 102, 241, 0.28);
+  }
+  .notice-card h4 {
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+    margin: 0 0 4px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .notice-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-grad);
+    display: inline-block;
+    box-shadow: 0 0 8px rgba(79, 70, 229, 0.45);
+  }
+  .notice-card p {
+    font-size: 12px !important;
+    color: var(--text-secondary) !important;
+    margin: 0 !important;
+  }
+  .notice-link {
+    color: var(--accent) !important;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .notice-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(199, 214, 242, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.08);
+  }
+  body[data-mode='dark'] .notice-icon-box {
+    background: rgba(30, 41, 59, 0.76);
+    border-color: rgba(148, 163, 184, 0.22);
+  }
+
+  /* Signature 「星海星历」 Star-Crystal Almanac Card */
+  .stats-card {
+    padding: 16px 18px 15px;
+    min-height: 202px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    overflow: visible;
+    background:
+      radial-gradient(circle at 92% 84%, rgba(124, 58, 237, 0.10) 0%, transparent 48%),
+      radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.09) 0%, transparent 46%),
+      linear-gradient(148deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 248, 255, 0.94) 100%);
+  }
+  body[data-mode='dark'] .stats-card {
+    background:
+      radial-gradient(circle at 92% 84%, rgba(139, 92, 246, 0.16) 0%, transparent 48%),
+      radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.14) 0%, transparent 46%),
+      rgba(17, 24, 39, 0.94);
+  }
+  .almanac-orbit-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+  }
+  .almanac-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .almanac-kpis {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  .alm-stat {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    gap: 4px !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    font-family: var(--font-sans) !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .alm-lbl {
+    white-space: nowrap !important;
+  }
+  .alm-checkin-btn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  body.reignix-desktop:not(.assistant-collapsed):not(.moli-harness-float) .almanac-top {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  body.reignix-desktop:not(.assistant-collapsed):not(.moli-harness-float) .almanac-kpis {
+    gap: 8px;
+  }
+  body.reignix-desktop:not(.assistant-collapsed):not(.moli-harness-float) .alm-num {
+    font-size: 18px;
+  }
+  body.reignix-desktop:not(.assistant-collapsed):not(.moli-harness-float) .alm-lbl {
+    font-size: 11px;
+  }
+  body.reignix-desktop:not(.assistant-collapsed):not(.moli-harness-float) .alm-checkin-btn {
+    padding: 4px 9px !important;
+    font-size: 11px !important;
+  }
+  .alm-num {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .alm-lbl {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .alm-checkin-btn {
+    height: 27px !important;
+    padding: 0 10px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(79, 70, 229, 0.24) !important;
+    background: linear-gradient(125deg, rgba(2, 132, 199, 0.10) 0%, rgba(124, 58, 237, 0.11) 100%) !important;
+    color: #4f46e5 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  body[data-mode='dark'] .alm-checkin-btn {
+    color: #a5b4fc !important;
+    border-color: rgba(165, 180, 252, 0.30) !important;
+  }
+  .alm-checkin-btn.checked,
+  .alm-checkin-btn:hover:not(:disabled) {
+    background: var(--accent-grad) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+  }
+
+  .alm-checkin-btn.checked:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+
+  .almanac-body {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto minmax(105px, 1fr) 108px;
+    align-items: end;
+    gap: 12px;
+  }
+  body.reignix-desktop:not(.assistant-collapsed):not(.moli-harness-float) .stats-card {
+    overflow: hidden;
+  }
+  body.reignix-desktop:not(.assistant-collapsed):not(.moli-harness-float) .almanac-body {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+  }
+  body.reignix-desktop:not(.assistant-collapsed):not(.moli-harness-float) .almanac-koi-wrap {
+    display: none;
+  }
+  .star-cal-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .star-cal-wk {
+    display: grid;
+    grid-template-columns: repeat(7, 13px);
+    gap: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .star-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 13px);
+    gap: 5px;
+  }
+  .star-gem {
+    width: 13px !important;
+    height: 13px !important;
+    min-height: 0 !important;
+    border-radius: 50% !important;
+    position: relative;
+    cursor: pointer;
+    border: none !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: transform 0.2s var(--ease-spring);
+  }
+  .star-gem.lv0 {
+    background: rgba(148, 163, 184, 0.18) !important;
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.24) !important;
+  }
+  .star-gem.lv1 {
+    background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%) !important;
+  }
+  .star-gem.lv2 {
+    background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%) !important;
+  }
+  .star-gem.lv3 {
+    border-radius: 4.5px !important;
+    transform: rotate(45deg) scale(0.84);
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #8b5cf6 100%) !important;
+  }
+  .star-gem.lv4 {
+    border-radius: 4.5px !important;
+    transform: rotate(45deg) scale(0.88);
+    background: linear-gradient(135deg, #0284c7 0%, #6366f1 48%, #c084fc 100%) !important;
+    box-shadow: 0 0 9px rgba(139, 92, 246, 0.52) !important;
+  }
+  .star-gem.lv4::after {
+    content: '✦';
+    font-size: 8px;
+    color: #fff;
+    line-height: 1;
+    transform: rotate(-45deg);
+  }
+  .star-gem.today {
+    box-shadow: 0 0 0 2px var(--bg-paper), 0 0 0 3.5px var(--moli-edge-focus), 0 0 9px var(--moli-edge-line) !important;
+  }
+  .star-gem.pad {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .almanac-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .almanac-month {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+  .almanac-desc {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+  .almanac-desc strong {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 800;
+  }
+  .almanac-tip {
+    font-size: 10.5px;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .almanac-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4.5px;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .leg-dot.d0 { background: rgba(148, 163, 184, 0.24); }
+  .leg-dot.d1 { background: #7dd3fc; }
+  .leg-dot.d2 { background: #3b82f6; }
+  .leg-dot.d3 { background: #6366f1; border-radius: 2.5px; transform: rotate(45deg) scale(0.84); }
+  .leg-dot.d4 { background: linear-gradient(135deg, #0284c7, #a855f7); border-radius: 2.5px; transform: rotate(45deg) scale(0.88); }
+
+  .almanac-koi-wrap {
+    position: relative;
+    height: 110px;
+    width: 108px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .almanac-koi-glow {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.24) 0%, rgba(56, 189, 248, 0.12) 48%, transparent 74%);
+    filter: blur(4px);
+    pointer-events: none;
+  }
+  .almanac-koi-img {
+    height: 112px;
+    width: auto;
+    max-width: 112px;
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 6px 12px rgba(59, 130, 246, 0.20));
+    transition: transform 0.28s var(--ease-spring);
+  }
+  .almanac-koi-wrap:hover .almanac-koi-img {
+    transform: translateY(-5px) scale(1.06);
+  }
+
+  /* 5 Core Bento Feature Cards */
+  .v-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 192px;
+  }
+  .v-thumb {
+    height: 126px;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-card-subtle);
+  }
+  .v-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .v-card:hover .v-thumb img {
+    transform: scale(1.06);
+  }
+  .v-foot {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: 1;
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--card-soft, transparent) 160%);
+  }
+  .v-foot h4 {
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+    margin: 0 !important;
+  }
+  .v-card:is(:hover, :focus-visible) .v-foot h4 {
+    color: var(--moli-edge-focus) !important;
+  }
+  .v-foot p {
+    font-size: 11.5px !important;
+    color: var(--text-muted) !important;
+    margin: 3px 0 0 !important;
+  }
+
+  .wide-art-card {
+    min-height: 192px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+  .wide-art-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    z-index: 0;
+    transition: transform 0.55s var(--ease-out);
+  }
+  .b-card:hover.wide-art-card img {
+    transform: scale(1.05);
+  }
+  .wide-art-mask {
+    position: absolute;
+    inset: 0;
+    background: var(--wide-fade);
+    z-index: 1;
+  }
+  .wide-art-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 54%;
+  }
+  .wide-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--card-accent);
+    background: var(--card-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .wide-art-copy h4 {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+    margin: 0 0 5px !important;
+  }
+  .wide-art-card:is(:hover, :focus-visible) .wide-art-copy h4 {
+    color: var(--moli-edge-focus) !important;
+  }
+  .wide-art-copy p {
+    font-size: 12.5px !important;
+    color: var(--text-secondary) !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+  }
+
+  /* Vertical Changelog / Public Announcements Timeline */
+  .changelog-wrap {
+    margin-top: 26px;
+  }
+  .changelog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .changelog-head-l {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .changelog-head h2,
+  .changelog-head h3 {
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+    margin: 0 !important;
+  }
+  .changelog-head small,
+  .changelog-head span {
+    font-size: 12px !important;
+    color: var(--text-muted) !important;
+  }
+  .changelog-head-r {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .studio-home .v-timeline,
+  .studio-home .v-timeline.release-timeline,
+  .v-timeline {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    list-style: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .studio-home .v-tl-row,
+  .studio-home .v-tl-row.release-timeline-item,
+  .v-tl-row {
+    display: grid !important;
+    grid-template-columns: 92px 28px minmax(0, 1fr) !important;
+    gap: 0 !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .studio-home .v-tl-row[hidden],
+  .studio-home .v-tl-row.release-timeline-item[hidden],
+  .v-tl-row[hidden] {
+    display: none !important;
+  }
+  .studio-home .v-tl-date,
+  .studio-home .v-tl-date.release-timeline-date,
+  .v-tl-date {
+    display: block !important;
+    text-align: right !important;
+    padding: 15px 8px 0 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    min-inline-size: 0 !important;
+    background: transparent !important;
+    position: relative !important;
+  }
+  .studio-home .v-tl-date::before,
+  .studio-home .v-tl-date::after,
+  .studio-home .v-tl-date.release-timeline-date::before,
+  .studio-home .v-tl-date.release-timeline-date::after,
+  .v-tl-date::before,
+  .v-tl-date::after {
+    content: none !important;
+    display: none !important;
+  }
+  .studio-home .v-tl-date strong,
+  .v-tl-date strong {
+    display: block !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    font-family: var(--font-mono) !important;
+    color: var(--text-primary) !important;
+    line-height: 1.3 !important;
+  }
+  .studio-home .v-tl-date span,
+  .studio-home .v-tl-date time,
+  .v-tl-date span,
+  .v-tl-date time {
+    display: block !important;
+    font-size: 11px !important;
+    font-family: var(--font-mono) !important;
+    color: var(--text-muted) !important;
+    white-space: nowrap !important;
+    margin-top: 2px !important;
+  }
+  .studio-home .v-tl-rail,
+  .v-tl-rail {
+    position: relative !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    flex-shrink: 0 !important;
+  }
+  .studio-home .v-tl-rail::before,
+  .v-tl-rail::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 1.5px !important;
+    background: var(--border-strong) !important;
+  }
+  .studio-home .v-tl-row:nth-child(1 of :not([hidden])) .v-tl-rail::before,
+  .v-tl-row:nth-child(1 of :not([hidden])) .v-tl-rail::before { top: 22px !important; }
+  .studio-home .v-tl-row:last-child .v-tl-rail::before,
+  .v-tl-row:last-child .v-tl-rail::before { bottom: calc(100% - 22px) !important; }
+  .studio-home .v-tl-dot,
+  .v-tl-dot {
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 50% !important;
+    background: var(--dot-c, var(--accent)) !important;
+    margin-top: 18px !important;
+    position: relative !important;
+    z-index: 2 !important;
+    box-shadow: 0 0 0 4px var(--bg-canvas) !important;
+  }
+  .studio-home .v-tl-card-wrap,
+  .v-tl-card-wrap {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 0 0 12px 10px !important;
+    box-sizing: border-box !important;
+  }
+  .director-home #main .studio-home details.v-tl-card.release-entry,
+  .studio-home details.v-tl-card,
+  details.v-tl-card {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    padding: 14px 20px !important;
+    box-shadow: var(--shadow-card) !important;
+    overflow: hidden !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+  }
+  .director-home #main .studio-home details.v-tl-card.release-entry[open],
+  details.v-tl-card[open] {
+    border-color: var(--moli-edge-line) !important;
+  }
+  .director-home #main .studio-home details.v-tl-card.release-entry > summary,
+  .studio-home details.v-tl-card > summary,
+  details.v-tl-card > summary {
+    list-style: none !important;
+    cursor: pointer !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+  }
+  .director-home #main .studio-home details.v-tl-card.release-entry[open] > summary,
+  details.v-tl-card[open] > summary {
+    margin-bottom: 0 !important;
+    border-bottom: none !important;
+  }
+  details.v-tl-card > summary::-webkit-details-marker {
+    display: none !important;
+  }
+  .studio-home details.v-tl-card .v-tl-detail,
+  .v-tl-detail {
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+    border-top: 1px dashed var(--border) !important;
+    font-size: 13.5px !important;
+    color: var(--text-secondary) !important;
+    line-height: 1.75 !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+  .studio-home details.v-tl-card .v-tl-detail p,
+  .v-tl-detail p {
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: pre-line !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    color: var(--text-secondary) !important;
+    line-height: 1.75 !important;
+  }
+  .studio-home li[data-public-release-summary] details.v-tl-card summary h3 {
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+  }
+  .v-tl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .v-tl-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Right Sliding Workspace Drawer */
+  .moli-drawer-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.22);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+    z-index: 45;
+  }
+  .moli-drawer-scrim.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .moli-ws-drawer {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: 396px;
+    max-width: calc(100% - 24px);
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    box-shadow: -12px 20px 50px rgba(15, 23, 42, 0.18);
+    transform: translateX(calc(100% + 28px));
+    transition: transform 0.36s var(--ease-out);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .moli-ws-drawer.open {
+    transform: translateX(0);
+  }
+  .ws-drawer-hero {
+    height: 138px;
+    position: relative;
+    overflow: hidden;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .ws-drawer-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ws-drawer-hero-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.72) 100%);
+  }
+  .ws-drawer-hero-txt {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+  }
+  .ws-drawer-hero-txt h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .ws-drawer-hero-txt p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .ws-drawer-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.90) !important;
+    color: #0f172a !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+  }
+  .ws-drawer-body {
+    padding: 14px 16px 18px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ws-entry-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card-subtle);
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background 0.2s ease;
+  }
+  .ws-entry-item:hover {
+    transform: translateX(3px);
+    border-color: var(--moli-edge-line);
+    box-shadow: var(--moli-edge-shadow);
+    background: var(--bg-card);
+  }
+  .ws-entry-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ws-entry-top strong {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+  .ws-entry-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .ws-sub-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .ws-sub-chip {
+    border: 1px solid var(--border-strong) !important;
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    padding: 4px 10px !important;
+    border-radius: 8px !important;
+    cursor: pointer;
+  }
+  .ws-sub-chip:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    background: var(--accent-soft) !important;
+  }
+
+  /* ============================================================================
+   * 5. XIAOYU AGENT HARNESS MULTI-DOCK WINDOW (贴左 / 贴右 / 自由浮窗 / 收起大肥鱼)
+   * ============================================================================ */
+  body.reignix-desktop #assistant-rail.assistant-rail,
+  body.reignix-desktop.director-home #assistant-rail.assistant-rail {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+    width: var(--assistant-resized-width, 420px) !important;
+    min-width: 300px !important;
+    max-width: 720px !important;
+    height: calc(100vh - var(--moli-titlebar-h)) !important;
+    margin: 0 !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-left: 1px solid var(--border) !important;
+    border-radius: 0 !important;
+    color: var(--text-primary) !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    z-index: 30 !important;
+    overflow: hidden !important;
+  }
+  body[data-mode='dark'].reignix-desktop #assistant-rail.assistant-rail,
+  body[data-mode='dark'].reignix-desktop.director-home #assistant-rail.assistant-rail {
+    background: #101829 !important;
+  }
+  #assistant-rail .assistant-reasoning,
+  #assistant-rail #assistant-compact,
+  #assistant-rail [data-assistant-compact] {
+    display: none !important;
+  }
+  body.reignix-desktop #assistant-rail .assistant-head {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 8px 14px !important;
+  }
+  body[data-mode='dark'].reignix-desktop #assistant-rail .assistant-head {
+    background: #101829 !important;
+  }
+  body.reignix-desktop #assistant-rail .assistant-messages {
+    background: #ffffff !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+  }
+  body[data-mode='dark'].reignix-desktop #assistant-rail .assistant-messages {
+    background: #101829 !important;
+  }
+  #assistant-rail .assistant-composer {
+    background: var(--bg-card) !important;
+    border-top: 1px solid var(--border) !important;
+    padding: 10px 10px 12px !important;
+  }
+  body.reignix-desktop.assistant-collapsed #assistant-rail.assistant-rail,
+  body.reignix-desktop.director-home.assistant-collapsed #assistant-rail.assistant-rail {
+    display: none !important;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) {
+    grid-template-columns: var(--assistant-resized-width, 420px) var(--moli-sidebar-w) minmax(0, 1fr) !important;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) #assistant-rail.assistant-rail,
+  body.reignix-desktop.director-home.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) #assistant-rail.assistant-rail {
+    grid-column: 1 !important;
+    grid-row: 1 / -1 !important;
+    height: 100vh !important;
+    border-left: none !important;
+    border-right: 1px solid var(--border-strong) !important;
+    box-shadow: 4px 0 22px rgba(15, 23, 42, 0.06) !important;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) #assistant-rail .moli-harness-bar {
+    height: var(--moli-titlebar-h, 50px) !important;
+    box-sizing: border-box !important;
+    -webkit-app-region: drag;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) #assistant-rail .moli-harness-bar button {
+    -webkit-app-region: no-drag;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) #assistant-rail .assistant-resize-handle[data-assistant-resize='width'] {
+    inset: 0 0 0 auto !important;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) .desktop-titlebar {
+    grid-column: 2 / -1 !important;
+    grid-row: 1 !important;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) #primary-sidebar.sidebar {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+  body.reignix-desktop.moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float) .shell {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+  }
+  body.reignix-desktop:not(.assistant-collapsed):not(.moli-harness-dock-left):not(.moli-harness-float) #assistant-rail.assistant-rail {
+    border-left: 1px solid var(--border-strong) !important;
+    box-shadow: -4px 0 22px rgba(15, 23, 42, 0.05) !important;
+  }
+  body.reignix-desktop.moli-harness-float:not(.assistant-collapsed) {
+    grid-template-columns: var(--moli-sidebar-w) minmax(0, 1fr) 0px !important;
+  }
+  body.reignix-desktop.moli-harness-float:not(.assistant-collapsed) #assistant-rail.assistant-rail,
+  body.reignix-desktop.director-home.moli-harness-float:not(.assistant-collapsed) #assistant-rail.assistant-rail {
+    position: fixed !important;
+    top: 64px !important;
+    right: 22px !important;
+    width: 460px !important;
+    max-width: calc(100vw - 44px) !important;
+    height: calc(100vh - 88px) !important;
+    max-height: 780px !important;
+    background: #ffffff !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 26px 70px rgba(15, 23, 42, 0.24) !important;
+    overflow: hidden !important;
+    z-index: 160 !important;
+  }
+  body[data-mode='dark'].reignix-desktop.moli-harness-float:not(.assistant-collapsed) #assistant-rail.assistant-rail,
+  body[data-mode='dark'].reignix-desktop.director-home.moli-harness-float:not(.assistant-collapsed) #assistant-rail.assistant-rail {
+    background: #101829 !important;
+  }
+
+  /* Real OS-level detached multi-monitor floating window (?moliWindow=harness-float) */
+  body.reignix-desktop.moli-harness-detached-window {
+    display: flex !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+  }
+  body[data-mode='dark'].reignix-desktop.moli-harness-detached-window {
+    background: #101829 !important;
+  }
+  body.reignix-desktop.moli-harness-detached-window .desktop-titlebar,
+  body.reignix-desktop.moli-harness-detached-window #primary-sidebar,
+  body.reignix-desktop.moli-harness-detached-window .shell,
+  body.reignix-desktop.moli-harness-detached-window .moli-sb-edge-toggle,
+  body.reignix-desktop.moli-harness-detached-window #assistant-fold,
+  body.reignix-desktop.moli-harness-detached-window .assistant-resize-handle[data-assistant-resize='width'] {
+    display: none !important;
+  }
+  body.reignix-desktop.moli-harness-detached-window #assistant-rail.assistant-rail,
+  body.reignix-desktop.director-home.moli-harness-detached-window #assistant-rail.assistant-rail,
+  body.reignix-desktop.assistant-collapsed.moli-harness-detached-window #assistant-rail.assistant-rail {
+    display: flex !important;
+    position: relative !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    min-width: 0 !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    z-index: 10 !important;
+  }
+  body.reignix-desktop.moli-harness-detached-window .moli-harness-bar {
+    height: 46px !important;
+    padding: 6px 10px 6px 12px !important;
+    box-sizing: border-box !important;
+    -webkit-app-region: drag;
+    cursor: grab;
+  }
+  body.reignix-desktop.moli-harness-detached-window .moli-harness-bar button {
+    -webkit-app-region: no-drag;
+    cursor: pointer;
+  }
+  .moli-h-btn.moli-h-close {
+    width: 24px !important;
+    min-width: 24px !important;
+    padding: 0 !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    justify-content: center;
+  }
+  .moli-h-btn.moli-h-close:hover {
+    background: var(--bg-active) !important;
+    color: var(--moli-edge-focus) !important;
+    border-color: var(--moli-edge-line) !important;
+    box-shadow: var(--moli-edge-shadow) !important;
+  }
+
+  .moli-harness-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-topbar);
+    user-select: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  body.reignix-desktop.moli-harness-float .moli-harness-bar {
+    cursor: move;
+  }
+  .moli-harness-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+  .moli-harness-pill {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 1.5px 5px;
+    border-radius: 5px;
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+  }
+  .moli-harness-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .moli-h-btn {
+    height: 25px !important;
+    padding: 0 6px !important;
+    border-radius: 7px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    cursor: pointer;
+  }
+  .moli-h-btn:hover {
+    background: var(--bg-card-subtle) !important;
+    color: var(--text-primary) !important;
+  }
+  .moli-h-btn.active {
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    border-color: var(--accent-border) !important;
+  }
+  .moli-ext-agent-btn {
+    height: 25px !important;
+    padding: 0 9px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(2, 132, 199, 0.28) !important;
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    cursor: pointer;
+  }
+  .moli-ext-agent-btn:hover {
+    background: var(--accent) !important;
+    color: #ffffff !important;
+  }
+  .moli-ext-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+  }
+
+  /* Locked Official Circular Aurora Koi-Wing Send / 240° Spin Stop Button */
+  .moli-koi-send-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: var(--btn-bg) !important;
+    color: #ffffff !important;
+    box-shadow: var(--moli-edge-shadow) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+    transition: transform 0.18s var(--ease-spring), filter 0.16s ease !important;
+  }
+  .moli-koi-send-btn:hover {
+    transform: translateY(-1px) scale(1.05);
+    filter: brightness(1.06);
+  }
+  .moli-koi-send-btn.running {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1, #a855f7) !important;
+  }
+  .moli-spin-arc {
+    transform-origin: 12px 12px;
+    animation: moliSpin 1.1s linear infinite;
+  }
+  @keyframes moliSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Harness Upward Brain & Context Popovers */
+  .moli-harness-dock-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 0 2px;
+    position: relative;
+  }
+  .moli-brain-chip {
+    height: 28px !important;
+    padding: 0 10px !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(2, 132, 199, 0.24) !important;
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    cursor: pointer;
+  }
+  .moli-ctx-ring-btn {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--bg-card-subtle) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+  }
+  .moli-up-popover {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    width: 320px;
+    max-width: calc(100% - 8px);
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.18);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 80;
+  }
+  .moli-up-popover.open {
+    display: flex;
+  }
+  .moli-effort-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border);
+  }
+  .moli-effort-grid button {
+    border: none !important;
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 5px 4px !important;
+    border-radius: 7px !important;
+  }
+  .moli-effort-grid button.active {
+    background: var(--accent-grad) !important;
+    color: #ffffff !important;
+  }
+
+  /* ============================================================================
+   * 6. 情报网「晶幕研报」 BORDERLESS CRYSTAL STYLING (7 书城 + 6 站 + 作品分析研报)
+   *    1:1 对标 design-system/module-01-intel\index.html
+   * ============================================================================ */
+  .rank-workbench.moli-crystal-report {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    max-width: 1380px;
+    margin: 0 auto;
+    gap: 14px;
+  }
+  .rank-workbench.moli-crystal-report .rank-header {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line-hair) !important;
+    align-items: center;
+  }
+  .rank-workbench.moli-crystal-report .rank-header h2 {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.015em;
+    color: var(--text-primary) !important;
+  }
+  .rank-workbench.moli-crystal-report .rank-platforms {
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px !important;
+    padding: 0 2px !important;
+    border-bottom: 1px solid var(--line-hair) !important;
+    background: transparent !important;
+  }
+  body.reignix-desktop[data-rx-department] #main .rank-workbench.moli-crystal-report .rank-platforms button.moli-crystal-tab,
+  .rank-workbench.moli-crystal-report .rank-platforms button.moli-crystal-tab {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 2px 12px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+  }
+  body.reignix-desktop[data-rx-department] #main .rank-workbench.moli-crystal-report .rank-platforms button.moli-crystal-tab:hover,
+  .rank-workbench.moli-crystal-report .rank-platforms button.moli-crystal-tab:hover {
+    color: var(--text-primary) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  body.reignix-desktop[data-rx-department] #main .rank-workbench.moli-crystal-report .rank-platforms button.moli-crystal-tab[aria-pressed='true'],
+  .rank-workbench.moli-crystal-report .rank-platforms button.moli-crystal-tab[aria-pressed='true'] {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    font-weight: 800 !important;
+    box-shadow: none !important;
+  }
+  .rank-workbench.moli-crystal-report .rank-platforms button.moli-crystal-tab[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--accent-line);
+  }
+  .rank-workbench.moli-crystal-report .rank-results {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--shadow-card) !important;
+    padding: 6px 16px 10px !important;
+  }
+  .rank-workbench.moli-crystal-report .rank-index-row:hover .rank-entry-title,
+  .rank-workbench.moli-crystal-report .rank-table tbody tr:hover .rank-entry-title {
+    color: var(--accent) !important;
+  }
+  .rank-workbench.moli-crystal-report .rank-table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(14, 165, 233, 0.085) 0%, rgba(129, 140, 248, 0.04) 70%, transparent 100%) !important;
+  }
+  body[data-mode='dark'] .rank-workbench.moli-crystal-report .rank-index-row:nth-child(1) .rank-number.is-top,
+  body[data-mode='dark'] .rank-workbench.moli-crystal-report .rank-table tbody tr:nth-child(1) .rank-number.is-top {
+    background: linear-gradient(135deg, #fde68a 0%, #f59e0b 65%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  body[data-mode='dark'] .rank-workbench.moli-crystal-report .rank-index-row:nth-child(2) .rank-number.is-top,
+  body[data-mode='dark'] .rank-workbench.moli-crystal-report .rank-table tbody tr:nth-child(2) .rank-number.is-top {
+    background: linear-gradient(135deg, #7dd3fc 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  body[data-mode='dark'] .rank-workbench.moli-crystal-report .rank-index-row:nth-child(3) .rank-number.is-top,
+  body[data-mode='dark'] .rank-workbench.moli-crystal-report .rank-table tbody tr:nth-child(3) .rank-number.is-top {
+    background: linear-gradient(135deg, #c4b5fd 0%, #e879f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .moli-platform-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  /* ---- 作品分析深度研报 (dialog.rank-book-dialog.is-dossier) 1:1 晶幕研报 ---- */
+  /* 永远保持左侧 218px/64px 导航栏与顶部 50px 标题栏完整清晰可见、不覆盖不变暗 */
+  body.reignix-desktop:has(#primary-sidebar) #main dialog.rank-book-dialog[open].is-dossier {
+    position: fixed !important;
+    top: var(--moli-titlebar-h, 50px) !important;
+    left: var(--moli-sidebar-w, 218px) !important;
+    right: auto !important;
+    bottom: 0 !important;
+    width: calc(100vw - var(--moli-sidebar-w, 218px)) !important;
+    max-width: none !important;
+    height: calc(100dvh - var(--moli-titlebar-h, 50px)) !important;
+    max-height: calc(100dvh - var(--moli-titlebar-h, 50px)) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: var(--bg-canvas-grad) !important;
+    color: var(--text-primary) !important;
+    overflow: hidden !important;
+  }
+  body.reignix-desktop:has(#primary-sidebar):not(.assistant-collapsed):not(.moli-harness-float):not(.moli-harness-dock-left)
+    #main dialog.rank-book-dialog[open].is-dossier {
+    width: calc(100vw - var(--moli-sidebar-w, 218px) - var(--assistant-resized-width, 420px)) !important;
+  }
+  body.reignix-desktop:has(#primary-sidebar).moli-harness-dock-left:not(.assistant-collapsed):not(.moli-harness-float)
+    #main dialog.rank-book-dialog[open].is-dossier {
+    left: calc(var(--moli-sidebar-w, 218px) + var(--assistant-resized-width, 420px)) !important;
+    width: calc(100vw - var(--moli-sidebar-w, 218px) - var(--assistant-resized-width, 420px)) !important;
+  }
+  body.reignix-desktop dialog.rank-book-dialog.is-dossier::backdrop {
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-header {
+    height: 52px !important;
+    min-height: 52px !important;
+    padding: 0 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    background: var(--bg-topbar) !important;
+    border-bottom: 1px solid var(--border) !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.03) !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-header .dossier-close {
+    height: 32px !important;
+    padding: 0 12px !important;
+    border-radius: 9px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--bg-card-subtle) !important;
+    color: var(--text-primary) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-header .dossier-close:focus:not(:focus-visible),
+  body.reignix-desktop #main .rank-workbench .rank-entry-title:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-header .dossier-close:focus-visible,
+  body.reignix-desktop #main .rank-workbench .rank-entry-title:focus-visible {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 2px !important;
+    border-radius: 6px !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-header .dossier-close:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    background: var(--accent-soft) !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-scroll {
+    padding: 20px 28px 56px !important;
+    background: transparent !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-hero {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    padding: 24px 26px !important;
+    box-shadow: var(--shadow-card) !important;
+    margin-bottom: 14px !important;
+    gap: 24px !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-cover {
+    width: 112px !important;
+    border-radius: 10px !important;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.20) !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-heading h2 {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.015em !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 6px !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-kpi {
+    border-inline-start: 1px solid var(--line-hair) !important;
+    padding-inline-start: 24px !important;
+    min-width: 180px;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-kpi strong {
+    font-family: var(--font-num) !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-heading .rank-book-actions {
+    margin-top: 14px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid var(--line-hair) !important;
+    gap: 8px 10px !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-heading .rank-book-actions button {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 13px !important;
+    border-radius: 9px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--bg-card-subtle) !important;
+    color: var(--text-primary) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-heading .rank-book-actions button:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    background: var(--accent-soft) !important;
+    text-decoration: none !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-heading .rank-book-actions button.dossier-command,
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-heading .rank-book-actions button.primary {
+    background: var(--btn-bg) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: var(--moli-edge-shadow) !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-section-nav {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    padding: 4px 18px !important;
+    margin-bottom: 18px !important;
+    box-shadow: var(--shadow-card) !important;
+    gap: 4px 18px !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-section-nav button {
+    border: none !important;
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    padding: 6px 2px !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-section-nav button:hover {
+    color: var(--accent) !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-layout {
+    grid-template-columns: minmax(0, 1.68fr) minmax(290px, 1fr) !important;
+    gap: 18px !important;
+    align-items: start !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-section {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    padding: 20px 24px !important;
+    box-shadow: var(--shadow-card) !important;
+    margin-bottom: 16px !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-section > h3 {
+    font-size: 16.5px !important;
+    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 12px !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-trend .dossier-trend-summary {
+    background: var(--bg-card-subtle) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    padding: 13px 16px !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-trend .trend-period-options {
+    background: var(--bg-card-subtle) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    padding: 3px !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-trend .trend-period-options button.trend-option[aria-pressed='true'] {
+    background: var(--btn-bg) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    border-radius: 7px !important;
+    box-shadow: var(--moli-edge-shadow) !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-trend .trend-metric-options button.trend-option[aria-pressed='true'] {
+    color: var(--accent) !important;
+    border-bottom: 2px solid var(--accent) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-chapters .dossier-chapter {
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  @media (max-width: 980px) {
+    body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-layout {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+
+  /* ============================================================================
+   * 7. GLOBAL HIGH-CONTRAST COMPONENT NORMALIZATION (ALL 9 EXISTING PAGES + FORMS)
+   * ============================================================================ */
+  .panel,
+  .card,
+  .studio-card,
+  .works-card,
+  .settings-card,
+  .setting-group,
+  .video-card,
+  .downstream-card,
+  .interactive-card,
+  .screenplay-card,
+  .writing-card,
+  .topic-card,
+  .longform-card,
+  .membership-card,
+  dialog {
+    background: var(--bg-card) !important;
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+  }
+  .wr-start-page,
+  .wr-start-dialog,
+  .wr-start-head,
+  .wr-start-footer {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+  body[data-mode='dark'] .wr-start-page,
+  body[data-mode='dark'] .wr-start-dialog,
+  body[data-mode='dark'] .wr-start-head,
+  body[data-mode='dark'] .wr-start-footer {
+    background-color: #101829 !important;
+    color: #f1f5f9 !important;
+  }
+  .wr-start-page .wr-lead,
+  .wr-start-dialog .wr-lead {
+    color: #334155 !important;
+  }
+  body[data-mode='dark'] .wr-start-page .wr-lead,
+  body[data-mode='dark'] .wr-start-dialog .wr-lead {
+    color: #cbd5e1 !important;
+  }
+
+  /* Module 02 (辅助选题 / 中长篇创作 / 中短篇创作) Moli Aurora Polish */
+  .novel-topic {
+    --panel: var(--bg-card);
+    --panel2: var(--bg-card-subtle);
+    --text: var(--text-primary);
+    --muted: var(--text-muted);
+  }
+  .novel-topic .nt-head-ghost {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--text-secondary) !important;
+    box-shadow: none !important;
+  }
+  .novel-topic .nt-head-ghost:hover {
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+  }
+  .novel-topic .nt-dir-pill,
+  .novel-topic .nt-len-btn {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .novel-topic .nt-dir-pill[aria-pressed='true'],
+  .novel-topic .nt-dir-pill.is-active,
+  .novel-topic .nt-len-btn[aria-pressed='true'],
+  .novel-topic .nt-len-btn.is-active {
+    background: var(--bg-paper) !important;
+    color: var(--accent) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+  }
+  body[data-mode='dark'] .novel-topic .nt-dir-pill[aria-pressed='true'],
+  body[data-mode='dark'] .novel-topic .nt-dir-pill.is-active,
+  body[data-mode='dark'] .novel-topic .nt-len-btn[aria-pressed='true'],
+  body[data-mode='dark'] .novel-topic .nt-len-btn.is-active {
+    background: rgba(56, 189, 248, 0.18) !important;
+    color: #f8fafc !important;
+  }
+  .novel-topic .novel-topic-primary {
+    background: var(--btn-bg) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: var(--btn-shadow) !important;
+  }
+  .novel-topic .nt-nav-item {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: none !important;
+  }
+  .novel-topic .nt-nav-item.is-active {
+    background: var(--accent-soft) !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px var(--accent-soft) !important;
+  }
+  .novel-topic .nt-quick-chip {
+    background: transparent !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-secondary) !important;
+    box-shadow: none !important;
+  }
+  .novel-topic .nt-quick-chip:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    background: var(--accent-soft) !important;
+  }
+  .wr-start-page .wr-dialog-head h2 {
+    font-size: 21px !important;
+    font-weight: 850 !important;
+    letter-spacing: -0.015em;
+  }
+  .wr-start-page .wr-short-step {
+    border-radius: 10px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--bg-card-subtle) !important;
+    color: var(--text-secondary) !important;
+  }
+  .wr-start-page .wr-short-step.is-active,
+  .wr-start-page .wr-short-step[aria-current='step'] {
+    background: var(--accent-soft) !important;
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    font-weight: 750 !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+  }
+  p, li, td, th, label, span {
+    color: inherit;
+  }
+  .muted, small, .subtle-text, .hint {
+    color: var(--text-muted) !important;
+  }
+
+  body.reignix-desktop[data-rx-department]:not(.garden-focus) #main
+    :is(.document-editor, .lfw-chapter-body, .lib-reader, textarea),
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  textarea,
+  select {
+    background: var(--bg-card-subtle) !important;
+    background-color: var(--bg-card-subtle) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 10px !important;
+    font-family: var(--font-sans) !important;
+  }
+  input:focus,
+  textarea:focus,
+  select:focus {
+    background: var(--bg-card) !important;
+    background-color: var(--bg-card) !important;
+    border-color: var(--accent) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px var(--accent-soft) !important;
+  }
+
+  /* Neutralize legacy workspace-interactions curved inset crescent & light-bleed in Dark Mode */
+  body.reignix-desktop[data-rx-department]:not(.garden-focus)
+    :is(#workspace-tabs, #main, .top-actions)
+    :is(.active, .is-active, [aria-selected='true'], [aria-pressed='true']):is(button, .id-scene):not(.primary):not(.works-primary):not(.lib-btn-primary):not(.lfw-btn-primary):not(.is-done):not(.moli-crystal-tab):not(.nt-dir-pill):not(.nt-len-btn):not(.trend-option) {
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    border-color: var(--accent-border) !important;
+    box-shadow: none !important;
+  }
+
+  /* Crisp straight Aurora indicator on active Works row */
+  .works-page .works-row.is-active {
+    position: relative !important;
+    box-shadow: none !important;
+    border-left-color: transparent !important;
+  }
+  .works-page .works-row.is-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--accent-grad);
+  }
+
+  /* Dark Mode global secondary button & toast immunity (prevents bright-gray button bleed!) */
+  html[data-moli-theme='dark'] body.reignix-desktop
+    :is(#main, .shell > .topbar, dialog)
+    button:not(.primary):not(.btn-primary):not(.works-primary):not(.lib-btn-primary):not(.lfw-btn-primary):not(.dossier-command):not(.moli-crystal-tab):not(.dossier-source):not(.rank-entry-title):not(.moli-koi-send-btn):not(.moli-settings-nav-btn):not(.moli-subtab):not(.nt-dir-pill):not(.nt-len-btn):not(.nt-head-ghost):not(.nt-nav-item):not(.nt-quick-chip):not(.trend-text-button):not(.trend-date-button):not(.trend-option):not([aria-pressed='true']):not([aria-selected='true']):not(.active):not(.is-active):not(.danger):not(.wr-danger) {
+    background: var(--bg-card-subtle) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-strong) !important;
+  }
+  html[data-moli-theme='dark'] body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-section-nav button {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--text-secondary) !important;
+  }
+  html[data-moli-theme='dark'] body.reignix-desktop #main dialog.rank-book-dialog.is-dossier .dossier-section-nav button:hover {
+    color: var(--accent) !important;
+    background: transparent !important;
+  }
+  html[data-moli-theme='dark'] body.reignix-desktop
+    :is(#main, .shell > .topbar, dialog)
+    button:not(.primary):not(.btn-primary):not(.works-primary):not(.lib-btn-primary):not(.lfw-btn-primary):not(.dossier-command):not(.moli-crystal-tab):not(.dossier-source):not(.rank-entry-title):not(.moli-koi-send-btn):not(.moli-settings-nav-btn):not(.moli-subtab):not(.nt-dir-pill):not(.nt-len-btn):not(.nt-head-ghost):not(.nt-nav-item):not(.nt-quick-chip):not(.trend-text-button):not(.trend-date-button):not(.trend-option):not(.danger):not(.wr-danger):hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.14) !important;
+    border-color: var(--accent) !important;
+    color: #f8fafc !important;
+  }
+  html[data-moli-theme='dark'] #toast,
+  html[data-moli-theme='dark'] .toast {
+    background: #18233a !important;
+    color: #f1f5f9 !important;
+    border-color: #324468 !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
+  }
+  html[data-moli-theme='dark'] #toast.error,
+  html[data-moli-theme='dark'] .toast.error {
+    background: #3b1c2a !important;
+    color: #fecdd3 !important;
+    border-color: rgba(251, 113, 133, 0.45) !important;
+  }
+
+  /* Unified Moli Aurora Primary Gradient across ALL Modules */
+  button.primary,
+  .btn-primary,
+  body.reignix-desktop .works-page button.works-primary,
+  body.reignix-desktop .lib-page .lib-btn-primary,
+  body.reignix-desktop .lfw-btn-primary,
+  body.reignix-desktop .rank-workbench .rank-ai-pick {
+    background: var(--btn-bg) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: var(--moli-edge-shadow) !important;
+  }
+  button.primary:hover,
+  .btn-primary:hover,
+  body.reignix-desktop .works-page button.works-primary:hover:not(:disabled),
+  body.reignix-desktop .lib-page .lib-btn-primary:hover:not(:disabled),
+  body.reignix-desktop .lfw-btn-primary:hover:not(:disabled),
+  body.reignix-desktop .rank-workbench .rank-ai-pick:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+
+  button.subtle,
+  .btn-subtle {
+    background: var(--bg-card-subtle) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+  }
+  button.subtle:hover,
+  .btn-subtle:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+  }
+
+  /* 12 Video Capability Colored SVG Tiles (Normal Editing) */
+  .video-capability-icon {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    border: 1px solid transparent;
+  }
+  .vc-ico-ai-smart-mix { color: #6366f1; background: rgba(99, 102, 241, 0.12); border-color: rgba(99, 102, 241, 0.24); }
+  .vc-ico-video-effects { color: #8b5cf6; background: rgba(139, 92, 246, 0.12); border-color: rgba(139, 92, 246, 0.24); }
+  .vc-ico-video-mix { color: #0ea5e9; background: rgba(14, 165, 233, 0.12); border-color: rgba(14, 165, 233, 0.24); }
+  .vc-ico-category-mix { color: #06b6d4; background: rgba(6, 182, 212, 0.12); border-color: rgba(6, 182, 212, 0.24); }
+  .vc-ico-text-rewrite { color: #f59e0b; background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.24); }
+  .vc-ico-live-clip { color: #ec4899; background: rgba(236, 72, 153, 0.12); border-color: rgba(236, 72, 153, 0.24); }
+  .vc-ico-drama-mix { color: #e11d48; background: rgba(225, 29, 72, 0.12); border-color: rgba(225, 29, 72, 0.24); }
+  .vc-ico-jianying-draft { color: #10b981; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.24); }
+  .vc-ico-file-rename { color: #3b82f6; background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.24); }
+  .vc-ico-subtitle { color: #14b8a6; background: rgba(20, 184, 166, 0.12); border-color: rgba(20, 184, 166, 0.24); }
+  .vc-ico-poster { color: #f97316; background: rgba(249, 115, 22, 0.12); border-color: rgba(249, 115, 22, 0.24); }
+  .vc-ico-image-to-video { color: #a855f7; background: rgba(168, 85, 247, 0.12); border-color: rgba(168, 85, 247, 0.24); }
+
+  /* 8-Module Global Settings Layout */
+  .moli-settings-layout {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .moli-settings-nav {
+    position: sticky;
+    top: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: var(--shadow-card);
+  }
+  .moli-settings-nav-btn {
+    width: 100% !important;
+    height: 38px !important;
+    padding: 0 12px !important;
+    border-radius: 10px !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    text-align: left !important;
+    cursor: pointer;
+    box-shadow: none !important;
+  }
+  .moli-settings-nav-btn:hover {
+    background: var(--bg-card-subtle) !important;
+    color: var(--text-primary) !important;
+  }
+  .moli-settings-nav-btn.active {
+    background: var(--bg-active) !important;
+    color: var(--accent) !important;
+    font-weight: 800 !important;
+  }
+  .moli-settings-pane {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .moli-subtabs {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding-bottom: 10px !important;
+  }
+  .moli-settings-layout .studio-model-tabs > button:last-child {
+    margin-inline-start: 0 !important;
+  }
+  .moli-subtab {
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+  }
+  .moli-subtab.active {
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    border-color: var(--accent-border) !important;
+  }
+  .moli-set-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border);
+  }
+  .moli-set-card strong {
+    font-size: 13.5px;
+    color: var(--text-primary);
+    display: block;
+  }
+  .moli-set-card small {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Login / Access Lock Moli Two-Column Glass Shell */
+  .access-lock-overlay,
+  .access-lock-backdrop {
+    background: var(--bg-canvas-grad) !important;
+  }
+  .access-lock-card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 32px 80px rgba(15, 23, 42, 0.14) !important;
+    color: var(--text-primary) !important;
+  }
+  .moli-login-shell {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.05fr) minmax(320px, 1fr);
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 24px 60px rgba(79, 70, 229, 0.10);
+    margin-bottom: 18px;
+  }
+  .moli-login-art {
+    position: relative;
+    min-height: 360px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 26px;
+    color: #ffffff;
+  }
+  .moli-login-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .moli-login-art-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.72) 100%);
+  }
+  .moli-login-art-copy {
+    position: relative;
+    z-index: 2;
+  }
+  .moli-login-art-copy h2 {
+    margin: 0 0 6px !important;
+    font-size: 24px !important;
+    font-weight: 900 !important;
+    color: #ffffff !important;
+    letter-spacing: 0.04em;
+  }
+  .moli-login-art-copy p {
+    margin: 0 !important;
+    font-size: 13px !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+    line-height: 1.6;
+  }
+  .moli-login-pane {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .moli-login-pane h2 {
+    margin: 0 0 4px !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+  }
+  .moli-login-pane form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .moli-login-pane label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    width: 100%;
+  }
+  .moli-login-pane input {
+    width: 100% !important;
+    height: 40px !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+  }
+  .moli-login-pane .membership-password,
+  .moli-login-pane .membership-code {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .moli-login-pane .membership-password > label,
+  .moli-login-pane .membership-code > label {
+    flex: 1 1 auto;
+  }
+  .moli-login-pane .membership-password > button,
+  .moli-login-pane .membership-code > button {
+    height: 40px !important;
+    flex-shrink: 0;
+  }
+  .moli-login-pane .membership-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  @media (max-width: 860px) {
+    .moli-login-shell {
+      grid-template-columns: 1fr;
+    }
+    .moli-login-art {
+      min-height: 180px;
+    }
+  }
+
+  /* Ctrl+K Quick Palette */
+  #cyber-cmd-dialog {
+    width: min(560px, calc(100vw - 32px));
+    padding: 0;
+    border-radius: 16px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
+    overflow: hidden;
+  }
+  .cyber-cmd-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  #cyber-cmd-input {
+    flex: 1;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 14px;
+  }
+  .cyber-cmd-list {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cyber-cmd-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  .cyber-cmd-item:hover {
+    background: var(--bg-active);
+    color: var(--accent);
+  }
+  .cyber-cmd-route {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  body.reignix-desktop :is(button, a, summary, input, select, textarea, [role='button']):focus-visible {
+    outline: 2px solid var(--moli-edge-focus) !important;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .b-card.clickable, .b-card.clickable img, .ws-entry-item, .ws-sub-chip, .moli-koi-send-btn {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 1140px) {
+    .bento-grid .col-7,
+    .bento-grid .col-5,
+    .bento-grid .col-6,
+    .bento-grid .col-3 {
+      grid-column: span 12;
+      grid-row: auto;
+    }
+    .almanac-koi-wrap {
+      display: none;
+    }
+    .moli-settings-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+}

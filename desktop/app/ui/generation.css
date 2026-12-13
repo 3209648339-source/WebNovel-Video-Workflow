@@ -1,0 +1,319 @@
+.mg-settings {
+  margin-top: 24px;
+}
+.mg-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.mg-settings-head h3,
+.mg-settings-head h4 {
+  margin: 0 0 8px;
+}
+.mg-settings p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.mg-setting-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.mg-provider-section {
+  padding: 20px;
+  border: 1px solid #45465c;
+  border-radius: 16px;
+  background: var(--panel2);
+}
+.mg-provider-card {
+  padding: 14px 0;
+  border-bottom: 1px solid #373e54;
+}
+.mg-provider-card:last-child {
+  border: 0;
+}
+.mg-provider-card h4 {
+  margin: 8px 0;
+}
+.mg-address {
+  overflow-wrap: anywhere;
+}
+.mg-badge {
+  font-size: 11px;
+  background: var(--accent-soft);
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: var(--good);
+}
+.mg-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mg-dialog {
+  width: min(720px, calc(100vw - 36px));
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid #646078;
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 22px 80px #1d273333;
+}
+.mg-dialog::backdrop {
+  background: #1d273361;
+}
+.mg-dialog form {
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+}
+.mg-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #3e4458;
+}
+.mg-dialog h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.mg-dialog h3 {
+  font-size: 16px;
+}
+.mg-dialog .mg-body {
+  padding: 8px 24px 20px;
+  overflow: auto;
+}
+.mg-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.mg-dialog input,
+.mg-dialog select,
+.mg-dialog textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid #4c566e;
+  color: var(--text);
+  padding: 10px;
+  border-radius: 8px;
+  font: inherit;
+}
+.mg-dialog textarea {
+  resize: vertical;
+}
+.mg-dialog .mg-check {
+  flex-direction: row;
+  align-items: center;
+}
+.mg-dialog .mg-check input {
+  width: auto;
+}
+.mg-dialog button,
+.mg-settings button {
+  cursor: pointer;
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid #505972;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font: inherit;
+}
+.mg-dialog button:disabled,
+.mg-settings button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.mg-dialog .mg-primary,
+.mg-settings .mg-primary {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+.mg-dialog .mg-close {
+  padding: 6px 12px;
+}
+.mg-dialog p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.mg-dialog a {
+  color: var(--accent);
+}
+.mg-dialog footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #3e4458;
+  padding: 17px 24px;
+}
+.mg-dialog .mg-feedback {
+  margin: 0;
+  padding: 0 24px 12px;
+  min-height: 24px;
+  overflow-wrap: anywhere;
+}
+.mg-error,
+.mg-dialog .mg-error {
+  color: var(--danger) !important;
+}
+.mg-key {
+  display: flex;
+  gap: 7px;
+}
+.mg-key button {
+  flex: none;
+}
+.mg-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.mg-dialog .mg-ref {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 135px auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mg-dialog details {
+  margin: 16px 0;
+  padding: 12px;
+  background: var(--panel);
+  border-radius: 8px;
+}
+.mg-dialog summary {
+  cursor: pointer;
+}
+.mg-dialog .mg-external-note,
+.mg-dialog .mg-cost-note {
+  padding: 12px;
+  border-left: 3px solid #aa92cc;
+  background: var(--panel2);
+}
+.mg-dialog dd {
+  margin: 6px 0 14px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.mg-result {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  margin: 12px auto;
+  background: #0b101c;
+  border-radius: 10px;
+}
+.sj-canvas .sc-node .sc-generation {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 34px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--good);
+}
+.sj-canvas .sc-node .sc-generation.error {
+  color: var(--danger);
+}
+.sj-canvas .sc-node-generate {
+  position: absolute;
+  right: 54px;
+  bottom: 6px;
+  padding: 3px 7px;
+  font-size: 11px;
+}
+.sj-canvas .sc-node-task {
+  position: absolute;
+  left: 57px;
+  bottom: 6px;
+  padding: 3px 7px;
+  font-size: 11px;
+}
+.sj-canvas .sc-node.media-generation p {
+  max-height: 40px;
+}
+.sj-canvas .sc-node.media-generation small {
+  font-size: 10px;
+}
+.sj-canvas .sc-node.media-generation .sc-node-open {
+  font-size: 10px;
+}
+.sj-canvas .sc-node.media-generation .sc-node-generate {
+  font-size: 10px;
+}
+.mg-dialog [hidden] {
+  display: none !important;
+}
+@media (max-width: 850px) {
+  .mg-setting-grid {
+    grid-template-columns: 1fr;
+  }
+  .mg-options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mg-dialog .mg-ref {
+    grid-template-columns: minmax(0, 1fr) 110px;
+  }
+  .mg-ref button {
+    grid-column: 1/-1;
+  }
+  .mg-dialog header,
+  .mg-dialog footer {
+    padding: 16px;
+  }
+  .mg-dialog .mg-body {
+    padding: 8px 16px;
+  }
+}
+.mg-dialog .mg-ref-link {
+  grid-column: 1/-1;
+  margin: 0 0 14px;
+  font-size: 12px;
+}
+.mg-dialog .mg-ref-link small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.mg-dialog .mg-ref {
+  padding: 12px;
+  border: 1px solid #3e475d;
+  border-radius: 10px;
+}
+.mg-dialog .mg-size-hint {
+  padding: 10px 12px;
+  margin: 0 0 14px;
+  background: var(--panel2);
+  border-left: 3px solid #7db9b1;
+  border-radius: 5px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.mg-dialog .mg-custom-size {
+  min-width: 0;
+}
+.mg-provider-fields > small {
+  display: block;
+  margin: 8px 0 14px;
+  line-height: 1.6;
+}
+.mg-account-models {
+  margin: 10px 0;
+}
+.mg-account-models ul {
+  max-height: 180px;
+  overflow: auto;
+  padding-left: 22px;
+  line-height: 1.7;
+}

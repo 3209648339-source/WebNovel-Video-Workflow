@@ -1,0 +1,86 @@
+.runtime-selfcheck .section-heading {
+  align-items: flex-start;
+  gap: 18px;
+}
+.runtime-selfcheck .section-heading p {
+  margin: 8px 0 0;
+}
+.runtime-selfcheck-status {
+  margin: 20px 0;
+}
+.runtime-selfcheck-list {
+  display: grid;
+  gap: 14px;
+}
+.runtime-check-row {
+  border: 1px solid var(--line, #b9cce0);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--panel, #f8fbff);
+}
+.runtime-check-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.runtime-check-row h4 {
+  margin: 0;
+  font-size: 16px;
+}
+.runtime-check-row p {
+  margin: 8px 0;
+  line-height: 1.55;
+}
+.runtime-check-badge {
+  flex-shrink: 0;
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #192f49);
+  background: var(--soft, #e6effa);
+}
+.runtime-check-badge[data-status='ready'] {
+  color: #155d4a;
+  background: #e1f3eb;
+}
+.runtime-check-badge[data-status='error'],
+.runtime-check-badge[data-status='missing'] {
+  color: #8d302e;
+  background: #fbe6e3;
+}
+.runtime-check-badge[data-status='warning'],
+.runtime-check-badge[data-status='unavailable'] {
+  color: #6a4c13;
+  background: #f8edcf;
+}
+.runtime-check-guidance {
+  font-weight: 500;
+}
+.runtime-check-location summary,
+.runtime-check-optional summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+.runtime-check-location code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px 0;
+}
+.runtime-check-optional {
+  margin-top: 20px;
+}
+@media (max-width: 760px) {
+  .runtime-selfcheck .section-heading {
+    flex-wrap: wrap;
+  }
+  .runtime-check-row {
+    padding: 15px;
+  }
+  .runtime-check-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

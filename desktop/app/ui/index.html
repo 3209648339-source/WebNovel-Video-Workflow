@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN" data-ui-theme="garden" data-moli-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>墨鲤</title>
+    <link rel="icon" href="assets/icon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="creation.css" />
+    <link rel="stylesheet" href="onboarding.css" />
+    <link rel="stylesheet" href="writing-ui.css" />
+    <link rel="stylesheet" href="longform-ui.css" />
+    <link rel="stylesheet" href="long-workbench-ui.css" />
+    <link rel="stylesheet" href="library-ui.css" />
+    <link rel="stylesheet" href="writing-article-preview.css" />
+    <link rel="stylesheet" href="writing-reading-view.css" />
+    <link rel="stylesheet" href="generation.css" />
+    <link rel="stylesheet" href="canvas-inspector.css" />
+    <link rel="stylesheet" href="intelligence-ranking-ui.css" />
+    <link rel="stylesheet" href="screenplay-ui.css" />
+    <link rel="stylesheet" href="maintenance-ui.css" />
+    <link rel="stylesheet" href="assistant-knowledge.css" />
+    <link rel="stylesheet" href="membership-ui.css" />
+    <link rel="stylesheet" href="update-ui.css" />
+    <link rel="stylesheet" href="access-lock.css" />
+    <link rel="stylesheet" href="garden-theme.css" />
+    <link rel="stylesheet" href="companion-ui.css" />
+    <link rel="stylesheet" href="companion-voice-ui.css" />
+    <link rel="stylesheet" href="assistant-layout.css" />
+    <link rel="stylesheet" href="home-directions.css" />
+    <link rel="stylesheet" href="reignix-brand.css" />
+    <link rel="stylesheet" href="desktop-shell.css" />
+    <link rel="stylesheet" href="studio-settings.css" />
+    <link rel="stylesheet" href="runtime-selfcheck.css" />
+    <link rel="stylesheet" href="agent-access-settings.css" />
+    <link rel="stylesheet" href="works-ui.css" />
+    <link rel="stylesheet" href="novel-topic-ui.css" />
+    <link rel="stylesheet" href="video-workspace.css" />
+    <link rel="stylesheet" href="downstream-drama.css" />
+    <link rel="stylesheet" href="interactive-drama.css" />
+    <link rel="stylesheet" href="porcelain-theme.css" />
+    <link rel="stylesheet" href="porcelain-motion.css" />
+    <link rel="stylesheet" href="team-conversation.css" />
+    <link rel="stylesheet" href="director-home.css" />
+    <link rel="stylesheet" href="workspace-interactions.css" />
+    <link rel="stylesheet" href="assistant-resize.css" />
+    <link rel="stylesheet" href="assistant-market-ui.css" />
+    <link rel="stylesheet" href="home-studio.css" />
+    <link rel="stylesheet" href="home-chrome.css" />
+    <link rel="stylesheet" href="writing-craft-kit.css" />
+    <link rel="stylesheet" href="moli-aurora-theme.css" />
+    <link rel="stylesheet" href="credit-preview.css" />
+    <link rel="stylesheet" href="desktop-login.css" />
+    <link rel="stylesheet" href="agent-workspace.css" />
+    <script src="membership-ui.js" data-desktop-entry></script>
+    <script src="desktop-login-ripples.js" defer></script>
+  </head>
+  <body class="reignix-desktop" data-desktop-theme="opal" data-palette="aurora" data-mode="light">
+    <div id="desktop-auth" aria-label="墨鲤账户入口"><p role="status">正在打开墨鲤…</p></div>
+    <header class="desktop-titlebar" aria-label="墨鲤窗口栏">
+      <div class="desktop-titlebar-content">
+        <div class="desktop-identity" data-route="home" role="button" tabindex="0" title="返回墨鲤首页">
+          <span class="moli-mascot-badge"><img src="assets/icon.png" alt="墨鲤" width="36" height="36" /></span>
+          <strong class="moli-brand-title">墨鲤</strong>
+        </div>
+        <div class="desktop-release">
+          <button
+            id="moli-theme-toggle"
+            class="moli-theme-btn"
+            type="button"
+            aria-label="切换到暗夜星海模式"
+            title="切换到暗夜星海模式"
+            data-access-view
+          ></button>
+          <button
+            id="moli-topbar-agent"
+            class="moli-agent-pill"
+            type="button"
+            aria-controls="assistant-rail"
+            title="展开或收起小鱼助手"
+            data-access-view
+          >
+            <span class="moli-mascot-badge"><img src="assets/icon.png" alt="" width="20" height="20" /></span>
+            <span>小鱼助手</span>
+            <span class="moli-agent-dot" aria-hidden="true"></span>
+          </button>
+          <button id="check-updates" type="button" aria-label="检查更新" data-access-view>
+            <span class="online-dot" aria-hidden="true"></span>检查更新
+          </button>
+          <span class="version"></span>
+        </div>
+      </div>
+    </header>
+    <aside id="primary-sidebar" class="sidebar" aria-label="主导航">
+      <button
+        id="sidebar-toggle"
+        type="button"
+        class="moli-sb-edge-toggle"
+        aria-controls="primary-sidebar"
+        aria-expanded="true"
+        aria-label="收起左侧导航"
+        title="收起左侧导航"
+        data-access-view
+      >
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        <span class="sidebar-toggle-label sr-only">收起导航</span>
+      </button>
+      <nav id="nav"></nav>
+      <div class="sidebar-bottom moli-sb-footer">
+        <div class="sidebar-account moli-sb-util-row">
+          <button id="account-entry" class="moli-sb-user-btn" type="button" data-route="membership" title="个人资料与会员账户">
+            <span class="moli-sb-avatar-wrap" aria-hidden="true"><span class="moli-sb-user-av">鲤</span>
+              <span id="moli-member-mark" hidden><svg viewBox="0 0 20 20" focusable="false"><path d="M3 6.2 7.1 9l2.9-5 2.9 5L17 6.2l-1.7 7.2H4.7z" fill="currentColor"/><path d="M5.5 16h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            </span>
+            <span class="moli-sb-user-meta">
+              <strong id="moli-user-display-name">我的工作台</strong>
+              <span id="moli-user-display-sub">创作会员账号</span>
+            </span>
+          </button>
+          <button
+            id="sidebar-settings-btn"
+            class="moli-sb-set-btn"
+            type="button"
+            data-route="settings"
+            aria-label="全局设置"
+            title="全局设置"
+          >⚙</button>
+          <button type="button" data-route="integrations" hidden>Agent 设置</button>
+        </div>
+        <button id="garden-comfort-toggle" type="button" data-access-view hidden>阅读与护眼</button>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <div class="breadcrumbs" id="breadcrumbs">墨鲤 / 首页</div>
+        <div class="top-actions">
+          <button
+            id="return-long-project"
+            type="button"
+            class="subtle"
+            data-route="long-workbench"
+            hidden
+          >
+            返回当前长篇
+          </button>
+          <button
+            type="button"
+            id="home-tutorial"
+            class="subtle"
+            data-action="open-tutorial"
+            data-access-view
+            hidden
+          >
+            使用教程 ↗
+          </button>
+          <button type="button" class="subtle" data-route="exports">任务与结果</button>
+          <button
+            id="assistant-toggle"
+            class="subtle"
+            aria-controls="assistant-rail"
+            aria-expanded="true"
+          >
+            ✧ 创作助手</button
+          ><span id="save-status" class="save-status">正在连接</span
+          ><button id="history-btn" class="subtle">版本记录</button
+          ><button id="import-project" class="subtle">导入项目包</button
+          ><button id="new-project" class="primary">＋ 新建作品</button>
+        </div>
+      </header>
+      <div class="projectbar">
+        <label for="project-select">当前作品</label
+        ><select id="project-select" aria-label="当前作品"></select
+        ><span id="project-meta"></span><button id="rename-project" class="subtle">项目设置</button>
+      </div>
+      <div id="workspace-tabs" hidden></div>
+      <div id="notice" role="status" hidden></div>
+      <main id="main"></main>
+      <div class="moli-drawer-scrim" id="moli-drawer-scrim"></div>
+      <aside class="moli-ws-drawer" id="moli-ws-drawer" role="dialog" aria-modal="true" inert aria-hidden="true" aria-label="工作台快捷入口"></aside>
+    </div>
+    <button
+      id="assistant-restore"
+      type="button"
+      aria-controls="assistant-rail"
+      aria-expanded="false"
+      title="展开创作助手"
+    >
+      ‹ 展开助手
+    </button>
+    <aside
+      data-director-compact="true"
+      id="assistant-rail"
+      class="assistant-rail"
+      aria-label="内置创作助手"
+    >
+      <div
+        class="assistant-resize-handle"
+        data-assistant-resize="width"
+        role="separator"
+        tabindex="0"
+        aria-orientation="vertical"
+        aria-label="调整助手窗口宽度"
+        aria-controls="assistant-rail"
+        title="向左拖宽，向右拖窄"
+      ></div>
+      <div class="assistant-head">
+        <div><strong>小鱼 · 创作助手</strong><small>能扫榜出题，也能操作当前作品</small></div>
+        <button
+          id="director-rail-settings"
+          type="button"
+          class="small subtle director-rail-settings"
+          data-access-view
+          aria-expanded="false"
+          aria-controls="assistant-tabs rail-team-controls assistant-session assistant-session-tools assistant-settings"
+        >
+          对话选项
+        </button>
+        <button id="assistant-fold" class="subtle" title="收起创作助手">»</button>
+      </div>
+      <div id="rail-team-controls" data-team-controls></div>
+      <small data-team-switch-status role="status" hidden></small>
+      <div class="assistant-session-bar">
+        <label for="assistant-session" class="sr-only">项目与会话</label
+        ><select id="assistant-session" aria-label="项目与会话" data-access-view>
+          <option value="">新会话</option></select
+        ><button id="assistant-new-session" type="button">＋ 新会话</button
+        ><button
+          id="assistant-rename-session"
+          type="button"
+          title="重命名当前会话"
+          aria-label="重命名当前会话"
+        >
+          ✎
+        </button>
+        <button
+          id="assistant-session-tools"
+          type="button"
+          title="管理会话"
+          aria-label="管理会话"
+          aria-haspopup="dialog"
+        >
+          ⋯
+        </button>
+      </div>
+      <div class="assistant-selectors">
+        <label
+          >工作作品<select id="assistant-project">
+            <option value="">暂未绑定作品</option>
+          </select></label
+        ><label
+          >执行模型<select id="assistant-provider">
+            <option value="">正在读取配置</option>
+          </select></label
+        ><button
+          type="button"
+          class="small subtle"
+          id="assistant-team-model-choice"
+          data-access-view
+          hidden
+        >
+          指定上方模型</button
+        ><small id="assistant-context">先选择作品，再开始对话。</small
+        ><button class="small subtle" data-assistant-configure data-access-view>配置模型 API</button
+        ><button type="button" class="small subtle" data-garden-voice data-access-view>
+          语音设置
+        </button>
+      </div>
+      <div class="assistant-reasoning" role="group" aria-label="助手思考强度">
+        <span>思考强度</span>
+        <button type="button" data-reasoning-level="chat">chat</button>
+        <button type="button" data-reasoning-level="low">low</button>
+        <button type="button" data-reasoning-level="high">high</button>
+        <button type="button" data-reasoning-level="max">max</button>
+        <small>生效档位取决于模型。</small>
+      </div>
+      <div id="assistant-plan" class="assistant-plan" hidden></div>
+      <div id="assistant-messages" class="assistant-messages">
+        <div class="assistant-welcome">
+          <img
+            class="brand-mark brand-character"
+            src="assets/icon.png"
+            alt="REIGNIX 星蓝"
+            width="68"
+            height="68"
+          />
+          <h3>把想法告诉我</h3>
+          <p>选择作品，告诉助手要写什么，或贴出需要修改的一段。</p>
+        </div>
+      </div>
+      <div id="assistant-events" class="assistant-events"></div>
+      <section id="assistant-record-dock" aria-label="本次执行记录" hidden>
+        <div
+          class="assistant-resize-handle"
+          data-assistant-resize="record"
+          role="separator"
+          tabindex="0"
+          aria-orientation="horizontal"
+          aria-label="调整执行记录高度"
+          aria-controls="assistant-record-lines"
+          title="向上拖高，向下拖低"
+        ></div>
+        <div id="assistant-record-view"></div>
+      </section>
+      <div class="assistant-composer">
+        <section
+          id="assistant-longform"
+          class="assistant-longform"
+          aria-label="当前长篇任务"
+          hidden
+        ></section>
+        <div class="assistant-status-line">
+          <div id="assistant-status" role="status">正在连接</div>
+          <button id="assistant-queue" type="button" class="small" hidden>加入队列</button>
+        </div>
+        <div data-team-files></div>
+        <div id="assistant-attachments" class="assistant-attachment-list"></div>
+        <div
+          class="assistant-resize-handle"
+          data-assistant-resize="sideInput"
+          role="separator"
+          tabindex="0"
+          aria-orientation="horizontal"
+          aria-label="调整助手输入框高度"
+          aria-controls="assistant-input"
+          title="向上拖高，向下拖低"
+        ></div>
+        <textarea
+          id="assistant-input"
+          aria-label="给创作助手的指令"
+          placeholder="例如：查看当前作品，告诉我下一步该做什么。"
+        ></textarea>
+        <div class="actions">
+          <select id="fish-speaker" data-team-speaker title="选择本轮回复成员" aria-label="本轮回复成员" hidden></select>
+          <button id="assistant-team-add" type="button" title="添加文件" aria-label="添加文件" hidden>＋ 文件</button>
+          <button id="assistant-attach" type="button">＋ 图片 / 视频 / 声音</button
+          ><button
+            type="button"
+            class="small subtle assistant-enter-send"
+            data-assistant-enter-send
+            data-access-view
+            aria-pressed="true"
+          >
+            回车发送</button
+          ><button
+            id="assistant-cancel"
+            type="button"
+            class="primary"
+            title="暂停当前执行，保留已保存的结果"
+            hidden
+          >
+            运行中 · 暂停</button
+          ><button id="assistant-send" type="button" class="primary">发送</button>
+        </div>
+      </div>
+    </aside>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="modal"><form method="dialog" id="modal-form"></form></dialog>
+    <script src="cyber-prism-icons.js"></script>
+    <script src="team-materials.ui.js"></script>
+    <script src="preferences-storage.js"></script>
+    <script src="editor-recovery-ui.js"></script>
+    <script src="assistant-keyboard.js"></script>
+    <script src="assistant-resize.js"></script>
+    <script src="access-lock.js"></script>
+    <script src="credit-catalog.js"></script>
+    <script src="credit-preview.js"></script>
+    <script src="generation-ui.js"></script>
+    <script src="model-settings-ui.js"></script>
+    <script src="canvas-tools-ui.js"></script>
+    <script src="canvas-inspector.js"></script>
+    <script src="canvas.js"></script>
+    <script src="video-capabilities.js"></script>
+    <script src="video-effect-cards.js"></script>
+    <script src="video-processing.js"></script>
+    <script src="poster-presets.js"></script>
+    <script src="poster-designer.js"></script>
+    <script src="video-plan.js"></script>
+    <script src="video-batch.js"></script>
+    <script src="video-external.js"></script>
+    <script src="runtime-selfcheck-ui.js"></script>
+    <script src="agent-access-settings.js"></script>
+    <script src="interactive-model.js"></script>
+    <script src="interactive-player.js"></script>
+    <script src="interactive-drama.js"></script>
+    <script src="pet-settings-ui.js"></script>
+    <script src="workspace-ui.js"></script>
+    <script src="downstream-drama-ui.js"></script>
+    <script src="works-ui.js"></script>
+    <script src="novel-topic-ui.js"></script>
+    <script src="writing-article-preview.js"></script>
+    <script src="writing-reading-view.js"></script>
+    <script src="writing-craft-kit.js"></script>
+    <script src="longform-ui.js"></script>
+    <script src="long-workbench-ui.js"></script>
+    <script src="library-ui.js"></script>
+    <script src="writing-ui.js"></script>
+    <script src="platform-login-ui.js"></script>
+    <script src="research-web-search-ui.js"></script>
+    <script src="ranking-organization.js"></script>
+    <script src="fanqie-trend-plot.js"></script>
+    <script src="bookstore-chart-cursor.js"></script>
+    <script src="bookstore-period-view.js"></script>
+    <script src="bookstore-observation-view.js"></script>
+    <script src="fanqie-book-view.js"></script>
+    <script src="qidian-book-view.js"></script>
+    <script src="intelligence-ranking-ui.js"></script>
+    <script src="screenplay-ui.js"></script>
+    <script src="screenplay-intake-ui.js"></script>
+    <script src="video-jianying-ui.js"></script>
+    <script src="video-edit-ui.js"></script>
+    <script src="maintenance-ui.js"></script>
+    <script src="manual-ui.js"></script>
+    <script src="activation-ui.js"></script>
+    <script src="update-ui.js"></script>
+    <script src="writing-drafts-ui.js"></script>
+    <script src="app.js"></script>
+    <script src="assistant-market-ui.js"></script>
+    <script src="assistant-task-intent.js"></script>
+    <script src="assistant-ui.js"></script>
+    <script src="team-conversation.js"></script>
+    <script src="longform-assistant-ui.js"></script>
+    <script src="assistant-permissions-ui.js"></script>
+    <script src="assistant-knowledge-ui.js"></script>
+    <script src="companion-voice-ui.js"></script>
+    <script src="starship-ui.js"></script>
+    <script src="garden-ui.js"></script>
+    <script src="desktop-glass.js"></script>
+    <script src="porcelain-motion.js"></script>
+    <script src="workspace-interactions.js"></script>
+    <script src="moli-harness-ui.js"></script>
+    <script src="cyber-prism-motion.js"></script>
+  </body>
+</html>

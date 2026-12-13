@@ -1,0 +1,78 @@
+/* REIGNIX identity. The selected Xinglan cutout remains transparent. */
+.brand .brand-copy {
+  min-width: 0;
+}
+.brand .brand-wordmark {
+  display: block;
+  white-space: nowrap;
+}
+.brand-character,
+html[data-ui-theme='garden'] body.garden-scene .brand-character {
+  display: block;
+  flex: none;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.brand > .brand-character,
+html[data-ui-theme='garden'] body.garden-scene .brand > .brand-character {
+  width: 52px;
+  height: 52px;
+}
+html[data-ui-theme='garden'] body.garden-scene .brand .brand-wordmark {
+  font-family: 'Segoe UI', Arial, sans-serif !important;
+  font-weight: 400 !important;
+  color: #000 !important;
+  letter-spacing: 0.6px;
+}
+body.desktop-companion .brand-wordmark {
+  font-family: 'Segoe UI', Arial, sans-serif !important;
+  font-weight: 800 !important;
+  color: #a5f3fc !important;
+  letter-spacing: 0.9px;
+}
+html[data-ui-theme='garden'] body.garden-scene .brand .brand-wordmark {
+  font-size: 20px;
+  line-height: 1.2;
+}
+html[data-ui-theme='garden'] body.garden-scene .brand {
+  gap: 9px;
+}
+html[data-ui-theme='garden'] body.garden-scene .brand small {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+.assistant-welcome > .brand-character {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+}
+@media (max-width: 1250px) {
+  html[data-ui-theme='garden'] body.garden-scene .brand {
+    gap: 7px;
+  }
+  html[data-ui-theme='garden'] body.garden-scene .brand > .brand-character {
+    width: 44px;
+    height: 44px;
+  }
+  html[data-ui-theme='garden'] body.garden-scene .brand .brand-wordmark {
+    font-size: 18px;
+    letter-spacing: 0.3px;
+  }
+  html[data-ui-theme='garden'] body.garden-scene .brand small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) {
+  html[data-ui-theme='garden'] body.garden-scene .brand > .brand-character {
+    width: 38px;
+    height: 38px;
+  }
+  html[data-ui-theme='garden'] body.garden-scene .brand .brand-wordmark {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+}
